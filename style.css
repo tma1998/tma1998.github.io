@@ -352,3 +352,11 @@ footer { background: var(--red); }
 .hint button { font: inherit; color: var(--ink); font-weight: 600; background: none; border: 0; padding: 0; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; cursor: pointer; }
 .direct .soon { display: inline-block; width: auto; margin-left: 10px; padding: 3px 10px; border: 1px solid #55534f; border-radius: 999px; font-size: 12px; font-weight: 600; color: #d9d6d0; vertical-align: 3px; }
 #status a { color: inherit; font-weight: 600; }
+
+/* Hero compare: real screenshot on the finished side, matching wireframe on the other */
+.layer.done img { display: block; width: 100%; height: auto; }
+.wf { display: block; width: 100%; height: 100%; }
+.wf rect, .wf circle { fill: #dcdad5; }
+.wf .d { fill: none; stroke: #b4b1ab; stroke-width: 2; stroke-dasharray: 6 5; }
+.wf .l { stroke: #d6d3ce; stroke-width: 2; fill: none; }
+.wf .bg { fill: #f6f6f4; }
