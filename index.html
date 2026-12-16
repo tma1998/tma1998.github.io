@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mako II · The what-if web studio · Harare</title>
+<meta name="description" content="Mako II designs logos, flyers and distinctive, fast websites for businesses, creatives and causes. Based in Harare, Zimbabwe, working worldwide.">
+<meta property="og:title" content="Mako II · The what-if web studio">
+<meta property="og:description" content="Distinctive, fast websites for businesses, creatives and causes. Harare, Zimbabwe.">
+<meta name="theme-color" content="#ff4a1c">
+<link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- The Mako II mark: an M that turns into a question mark ("what if?") -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <path d="M15 44V21l12 14 9.5-11.5c1.5-3 4.5-4.5 7.5-4 4 .6 6.5 3.8 6 7.6-.5 3.2-3 5-6.3 5.7v4.2" fill="none" stroke="var(--line-c, #ff4a1c)" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="43.7" cy="44" r="2.9" fill="var(--dot-c, #fff)"/>
+  </symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap navin">
+    <a class="logo" href="#top" aria-label="Mako II, home">
+      <span class="tile"><svg><use href="#mark"/></svg></span>
+      <span>Mako&nbsp;II</span>
+    </a>
+    <nav id="links" aria-label="Main">
+      <a href="#case">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a class="pill" href="#contact">Start a project</a>
+    </nav>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="links"><span></span>Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <svg class="sky" id="sky" aria-hidden="true"></svg>
+  <div class="wrap heroin">
+    <div class="htext">
+      <p class="where"><span class="dot"></span>Web &amp; brand design studio · Harare, Zimbabwe</p>
+      <h1>Your what&nbsp;if, built.</h1>
+      <p class="lead">Every business, shop and cause starts with a "what if". I turn yours into a brand and a website that people trust and remember: logos, flyers and fast, distinctive sites. Drag the handle to watch a sketch become a finished site.</p>
+      <div class="ctas">
+        <a class="btn black" href="#contact">Get a free quote <span aria-hidden="true">→</span></a>
+        <a class="btn line" href="#case">See real work</a>
+      </div>
+    </div>
+
+    <figure class="compare" id="compare" style="--x:50%">
+      <div class="chrome"><i></i><i></i><i></i><span>mbarebakes.co.zw</span></div>
+      <div class="stage">
+        <div class="layer done" id="siteDone"></div>
+        <div class="layer wire" id="siteWire" aria-hidden="true"></div>
+        <div class="wa-user" aria-hidden="true"><span>⇆</span></div>
+        <input type="range" id="slider" min="0" max="100" value="50" aria-label="Compare wireframe and finished design">
+      </div>
+      <figcaption><span>Wireframe</span><span>Finished</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<!-- ================= CASE STUDY (real work) ================= -->
+<section id="case" class="sec">
+  <div class="wrap">
+    <div class="split">
+      <h2>Sparkle &amp; Shine</h2>
+      <p class="intro">A home cleaning service in Harare came to me with an idea and a phone number. I created everything else: the logo, the pictures, every word and the website itself.</p>
+    </div>
+
+    <div class="case">
+      <div class="shots">
+        <figure class="browser light"><div class="chrome"><i></i><i></i><i></i><span>Sparkle &amp; Shine · Home</span></div>
+          <img src="images/sparkle-home.jpg" alt="Sparkle &amp; Shine home page: A cleaner home, a happier you, with WhatsApp booking buttons" width="790" height="502" loading="lazy"></figure>
+        <figure class="browser light back"><div class="chrome"><i></i><i></i><i></i><span>Made for busy homes</span></div>
+          <img src="images/sparkle-audience.jpg" alt="Sparkle &amp; Shine section showing customer situations it was made for" width="790" height="522" loading="lazy"></figure>
+      </div>
+
+      <div class="facts">
+        <dl>
+          <div><dt>Client</dt><dd>Home cleaning service, Harare</dd></div>
+          <div><dt>Built with</dt><dd>Wix</dd></div>
+          <div><dt>I made</dt><dd>Logo, imagery, copy, website</dd></div>
+        </dl>
+        <h3>The thinking</h3>
+        <ul class="moves" id="moves"></ul>
+        <a class="btn black" href="https://ethelmaziya97.wixsite.com/sparkle" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONCEPTS ================= -->
+<section id="work" class="sec dark">
+  <div class="wrap">
+    <div class="head">
+      <h2>More ideas, built</h2>
+      <div class="arrows">
+        <button class="arrow" id="prev" aria-label="Previous concept">←</button>
+        <button class="arrow" id="next" aria-label="Next concept">→</button>
+      </div>
+    </div>
+    <p class="note">Concept sites I designed to explore different industries. Each one could be yours.</p>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Concept projects, scroll sideways"></div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" class="sec">
+  <div class="wrap">
+    <div class="split">
+      <h2>What I make</h2>
+      <p class="intro">One designer for your whole look: the logo, the flyers and the website, all made to match. Everything starts from a blank page and is shaped around your business. No templates.</p>
+    </div>
+    <ul class="svc" id="svc"></ul>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process" class="sec red">
+  <div class="wrap">
+    <div class="split">
+      <h2>From what if to live, in a week</h2>
+      <p class="intro">You always know where we are and what comes next. Most sites go live in about seven days.</p>
+    </div>
+    <div class="path" aria-hidden="true"><svg id="pathSvg" preserveAspectRatio="none"></svg></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing" class="sec">
+  <div class="wrap">
+    <div class="split">
+      <h2>Clear prices, no monthly fees</h2>
+      <p class="intro">One-off prices in US dollars. Hosting on GitHub Pages is free, so you only pay again if you want changes or your own domain.</p>
+    </div>
+    <div class="plans" id="plans"></div>
+    <div class="payway">
+      <div><h3>Pay your way</h3><p>50% to start, 50% at launch.</p></div>
+      <ul><li>Cash</li><li>EcoCash</li><li>InnBucks</li><li>Bank transfer</li><li>International</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="sec soft">
+  <div class="wrap about">
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 300 360" id="emblem">
+        <rect width="300" height="360" rx="28" fill="#111110"/>
+        <path d="M0 312l25-28 25 28 25-28 25 28 25-28 25 28 25-28 25 28 25-28 25 28 25-28 25 28V360H0z" fill="#ff4a1c"/>
+        <circle cx="150" cy="150" r="104" fill="#ff4a1c"/><use href="#mark" x="46" y="46" width="208" height="208" style="--line-c:#111110;--dot-c:#fff"/>
+      </svg>
+    </div>
+    <div class="atext">
+      <h2>Behind Mako&nbsp;II</h2>
+      <p class="big">Mako isn't my first name. It's my family name, and I carry it into everything I make. The II is my next chapter.</p>
+      <p>I'm half logic, half feeling, and good design needs both. I'm a self-taught designer and builder based in Harare. My ideas have always started as "what if" questions, and building websites is how I answer them. The logical half of me plans structure, speed and the numbers that matter to a business. The feeling half makes sure your site sounds like you and moves the people who visit it.</p>
+      <p>I care most about the businesses and causes that haven't found their voice online yet. That's why I set aside places every month to build free websites for schools, churches and community groups.</p>
+      <ul class="tenets" id="tenets"></ul>
+      <div class="personal">
+        <p>Everything on this site was made for me: the name, the logo, the words, every line of code. <b>Why not make yours personal too?</b></p>
+        <a class="btn red" href="#contact">Make mine personal <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" class="sec">
+  <div class="wrap faqwrap">
+    <h2>Good questions</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="sec black">
+  <div class="wrap contact">
+    <div>
+      <h2>What if we started today?</h2>
+      <p class="lead">Tell me about your business or idea. I reply within one working day with thoughts and a fixed quote.</p>
+      <ul class="direct">
+        <li><span>Email</span><a href="mailto:tinashemako.tm@gmail.com">tinashemako.tm@gmail.com</a></li>
+        <li><span>WhatsApp</span><div class="wa-box"><button type="button" class="wa-user" id="handle" data-copy="@Starr_MK" title="Copy username">@Starr_MK <em id="copied">Copy</em></button><span class="soon">Coming soon</span><small>We're waiting for WhatsApp to clear us. When it's live, search this username in WhatsApp to chat with me. Your number stays private, and so does mine. MK is short for Mako.</small></div></li>
+        <li><span>Studio</span>Harare, Zimbabwe · working worldwide</li>
+        <li><span>Meet</span>Your place, mine, or over coffee somewhere neutral</li>
+        <li><span>Reply time</span>Within one working day</li>
+      </ul>
+    </div>
+
+    <!-- Enquiries are delivered to Gmail by Web3Forms (free). The access key is public by design. -->
+    <form id="form" action="https://api.web3forms.com/submit" method="POST" novalidate data-email="tinashemako.tm@gmail.com">
+      <input type="hidden" name="access_key" value="a3eb4270-8989-492d-9fc3-cbc304f82dcc">
+      <label for="name">Your name</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <fieldset class="reach" id="reach">
+        <legend>How can I reach you? <span class="opt">Fill in at least one. Calls and texts are for Zim lines only.</span></legend>
+        <div class="row3">
+          <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@mail.com"></div>
+          <div><label for="wa">WhatsApp</label><input id="wa" name="whatsapp" type="tel" inputmode="tel" placeholder="Any country"></div>
+          <div><label for="call">Calls or texts 🇿🇼</label><input id="call" name="call" type="tel" inputmode="tel" autocomplete="tel" placeholder="077 123 4567"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>What do you need?</legend>
+        <div class="chips" id="chips"></div>
+      </fieldset>
+      <label for="budget">Budget</label>
+      <select id="budget" name="budget">
+        <option>Not sure yet</option>
+        <option>Free (community project)</option>
+        <option>Under $150</option>
+        <option>$150 to $400</option>
+        <option>$400+</option>
+      </select>
+      <label for="msg">Tell me about your project</label>
+      <textarea id="msg" name="message" rows="5" required placeholder="Pick a budget above and I'll start this for you."></textarea>
+      <p class="hint" id="hint" hidden>I started it for you. Click into the box and replace each [bracket] with your details, or rewrite it your way.</p>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn red" type="submit">Send enquiry <span aria-hidden="true">→</span></button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="chev" aria-hidden="true"></div>
+  <div class="wrap foot">
+    <div class="megarow"><svg class="megamark" aria-hidden="true"><use href="#mark"/></svg><p class="mega">Mako&nbsp;II</p></div>
+    <div class="fmeta">
+      <span>© <span id="year"></span> Mako II · Harare, Zimbabwe</span>
+      <span>Every website starts with a question.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
