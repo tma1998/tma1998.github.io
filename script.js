@@ -106,7 +106,7 @@ const tipSlides = [
   "3. Real photos of your work",
   "4. Your prices, or from prices",
   "5. Made for phones first",
-  "Missing one? Let's fix it. Sites from $60, paid once, no monthly fees."
+  "Missing one? Let's fix it. Sites from $120, paid once, no monthly fees."
 ];
 
 const tenets = [
