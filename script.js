@@ -195,7 +195,7 @@ const socials = [
    Paste your Google Analytics 4 measurement ID here (it looks like "G-AB12CD34EF").
    While it's empty, no stats are collected. Visitors choose Allow or No thanks in the cookie notice:
    with No thanks, Google only gets anonymous visit counts with no cookies. */
-const analyticsId = "";
+const analyticsId = "G-7YH3NZVT0Q";
 
 /* Live social feeds shown in the studio section */
 const liveFeeds = {
@@ -644,7 +644,18 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
     gtag("consent", "default", { analytics_storage: getChoice() === "yes" ? "granted" : "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
     gtag("set", "ads_data_redaction", true);
     gtag("js", new Date());
-    gtag("config", analyticsId, { allow_google_signals: false });
+    // Where visitors came from. Links tagged with utm_source win; otherwise Facebook and TikTok's
+    // in-app browsers often hide the referrer, so read their click IDs to name the source.
+    const qs = new URLSearchParams(location.search), ref = document.referrer;
+    let from = null;
+    if (!qs.has("utm_source")) {
+      if (qs.has("fbclid") || /(^|\.)(facebook\.com|fb\.me|fb\.com)\//.test(ref.replace(/^https?:\/\//, ""))) from = "facebook";
+      else if (qs.has("ttclid") || /tiktok\.com/.test(ref)) from = "tiktok";
+      else if (/\/\/(t\.co|x\.com|twitter\.com)\//.test(ref)) from = "x";
+      else if (/whatsapp\.com|wa\.me/.test(ref)) from = "whatsapp";
+    }
+    gtag("config", analyticsId, Object.assign({ allow_google_signals: false },
+      from ? { campaign_source: from, campaign_medium: from === "whatsapp" ? "referral" : "social" } : {}));
     const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
     document.head.appendChild(g);
   }
