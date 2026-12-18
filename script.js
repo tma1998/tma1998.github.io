@@ -3,7 +3,7 @@
    Change the words between the quotes. Keep the quotes, commas and brackets.
    ===================================================================== */
 
-const tickerWords = ["Websites", "Logos", "Flyers", "Online shops", "Brand identity", "Social media graphics", "Free community sites", "Harare to the world"];
+const tickerWords = ["Websites", "Logos", "Flyers", "Online shops", "Brand identity", "Social media graphics", "Free community sites", "Motion logos", "Video reels", "Harare to the world"];
 
 /* Case study: the key decisions behind Sparkle & Shine */
 const caseMoves = [
@@ -57,15 +57,168 @@ const steps = [
   { title: "Launch", text: "Your site goes live. I show you how to update it and stay on hand for questions.", from: 7, to: 7 }
 ];
 
+/* PRICING
+   Each plan: who it's for, what you get (with a plain explanation of each item),
+   and what comes free. The comparison table below the cards reads from `comparison`. */
 const plans = [
-  { name: "Community", price: "Free", per: "for schools, churches & NGOs",
-    items: ["1-page website", "Mobile friendly", "Contact form", "Limited places each month"], cta: "Apply", need: "Free community site" },
-  { name: "Starter", price: "$120", per: "one-off",
-    items: ["Up to 3 pages", "WhatsApp button & contact form", "Google-ready setup", "1 round of changes"], cta: "Choose Starter", need: "Website" },
-  { name: "Business", price: "$280", per: "one-off", best: true,
-    items: ["Up to 6 pages", "Gallery or menu", "Google Maps & reviews", "3 rounds of changes", "1 month free support"], cta: "Choose Business", need: "Website" },
-  { name: "Shop", price: "$450+", per: "one-off",
-    items: ["Product catalogue (30 items)", "Order by WhatsApp or payments", "Stock-friendly editing", "Training video"], cta: "Choose Shop", need: "Online shop" }
+  { id: "three-page", name: "Three-page", price: "$40", per: "one-off · live in 3 to 5 days",
+    who: "For a small business or side hustle that needs an honest, professional home online, fast.",
+    items: [
+      ["3 pages: Home, Services and Contact", "Home says what you do in one line. Services lists what you offer. Contact shows how to reach you."],
+      ["Looks right on every phone", "Built for phones first, then tablets and computers. Pages open fast, even on small data bundles."],
+      ["WhatsApp button and contact form", "Visitors tap once to chat with you on WhatsApp, or send a message that lands in your email."],
+      ["Links to your socials", "Buttons to your Facebook, TikTok and Instagram, so people can follow you."],
+      ["1 round of changes", "You review the finished site and send me one list of changes. I make them all."]
+    ],
+    free: ["Hosting, forever", "Secure padlock (https)", "Google-ready setup", "7 days of fixes after launch"],
+    cta: "Choose Three-page", need: "Website", budget: "Under $50" },
+
+  { id: "starter", name: "Starter", price: "$60", per: "one-off · live in about 5 days",
+    who: "For a business that wants to show its work and be easy to find on a map.",
+    items: [
+      ["Everything in Three-page", ""],
+      ["Up to 5 pages", "Room for About us, a gallery or menu and a page for each main service."],
+      ["Photo gallery or menu", "Your best photos or your full menu or price list, neat and easy to scroll."],
+      ["Google Maps location", "A map on your Contact page, so customers can find you in one tap."],
+      ["2 rounds of changes", "Two rounds of feedback before launch instead of one."]
+    ],
+    free: ["Everything free in Three-page", "Visitor stats set up for you", "Launch graphic for your WhatsApp status", "14 days of support after launch"],
+    cta: "Choose Starter", need: "Website", budget: "$50 to $100" },
+
+  { id: "business", name: "Business", price: "$120", per: "one-off · live in about 7 days", tag: "Recommended", style: "best",
+    who: "For an established business that wants customers to trust it, find it on Google and see what's new.",
+    items: [
+      ["Everything in Starter", ""],
+      ["Up to 8 pages", "Enough for every service, a team or story page, FAQs and more."],
+      ["Your latest posts on your site", "Your newest Facebook and TikTok posts show up on your website by themselves, so it never looks out of date."],
+      ["Google Business Profile", "I set up or tidy your free Google listing, so you show on Google Maps and Search with your hours and photos."],
+      ["Search basics", "Page titles, descriptions and wording chosen so the right people find you on Google."],
+      ["Launch flyer and 3 social posts", "A flyer for print and status, plus three posts to announce your new site."],
+      ["3 rounds of changes", ""]
+    ],
+    free: ["Everything free in Starter", "First-month visitor report: who visited, from where, and what they clicked", "1 month of support after launch"],
+    cta: "Choose Business", need: "Website", budget: "$100 to $200" },
+
+  { id: "brand-web", name: "Brand + Web", price: "$220", per: "one-off · live in about 10 days", tag: "The whole look", style: "full",
+    who: "For a new or growing business that wants a logo, cards, posts and a website that all match.",
+    items: [
+      ["Everything in Business", ""],
+      ["Logo, brand colours and fonts", "A logo made for you from a blank page, with the colours and fonts to use everywhere."],
+      ["Business card and letterhead", "Print-ready files with bleed and crop marks, ready for any print shop."],
+      ["9 social media posts with captions", "A full grid of posts in your new look, with the words written for you."],
+      ["Motion logo with sound", "A short animated logo for your videos, reels and status."],
+      ["Editable source files", "You get the original files, so the brand stays yours."]
+    ],
+    free: ["Everything free in Business", "One-page brand guide", "Profile picture and cover for Facebook and TikTok"],
+    cta: "Choose Brand + Web", need: "Logo / brand", budget: "$200 to $300" },
+
+  { id: "shop", name: "Shop", price: "$280+", per: "one-off · live in 2 to 3 weeks",
+    who: "For anyone selling products who wants customers to browse, choose and order without a long chat.",
+    items: [
+      ["Everything in Business", ""],
+      ["Catalogue of up to 30 products", "Each product with photos, price, sizes or colours. More products cost a little more, which is the +."],
+      ["Order by WhatsApp or pay online", "Customers tap Order and their choice arrives in your WhatsApp, or they pay with a payment link."],
+      ["Product photos tidied", "I crop, brighten and size your photos so the shop looks consistent."],
+      ["Training video", "A short video showing you how to add products and change prices yourself."]
+    ],
+    free: ["Everything free in Business", "Easy stock and price updates", "1 month of support after launch"],
+    cta: "Choose Shop", need: "Online shop", budget: "$300+" }
+];
+
+/* Bespoke: a blend of any plans and extras, priced around what the client really wants */
+const bespoke = {
+  title: "Bespoke: <em>your own blend</em>",
+  text: "Not every business fits a box. Maybe you want the Three-page site with a logo, or a shop without the posts. Tell me what you really want and we'll build a package around it together. We agree the work and a fixed price before I start, so there are no surprises. The price moves with what you choose: add more and it goes up, leave things out and it comes down.",
+  points: ["Mix anything from any plan", "Talk it through: in person, WhatsApp or a call", "A fixed price agreed before I start", "Pay in parts if that helps"],
+  cta: "Build my blend", need: "Website", budget: "Bespoke / let's talk"
+};
+
+/* Comparison table. One value per plan, in the order of `plans` above.
+   true = included, false = not included, text = included with detail. */
+const comparison = [
+  ["Pages", ["3", "Up to 5", "Up to 8", "Up to 8", "Shop + 8"]],
+  ["Works on phones, tablets and computers", [true, true, true, true, true]],
+  ["WhatsApp button and contact form", [true, true, true, true, true]],
+  ["Links to your socials", [true, true, true, true, true]],
+  ["Free hosting and secure padlock", [true, true, true, true, true]],
+  ["Google-ready setup", [true, true, true, true, true]],
+  ["Photo gallery or menu", [false, true, true, true, true]],
+  ["Google Maps location", [false, true, true, true, true]],
+  ["Visitor stats", [false, "Set up", "Set up + report", "Set up + report", "Set up + report"]],
+  ["Launch graphic for your status", [false, true, true, true, true]],
+  ["Latest Facebook and TikTok posts on your site", [false, false, true, true, true]],
+  ["Google Business Profile", [false, false, true, true, true]],
+  ["Search basics (titles and wording)", [false, false, true, true, true]],
+  ["Social media posts", [false, false, "3", "9 with captions", "3"]],
+  ["Logo, colours and fonts", [false, false, false, true, false]],
+  ["Business card and letterhead", [false, false, false, true, false]],
+  ["Motion logo with sound", [false, false, false, true, false]],
+  ["Editable source files", [false, false, false, true, false]],
+  ["Product catalogue and ordering", [false, false, false, false, "Up to 30"]],
+  ["Rounds of changes", ["1", "2", "3", "3", "3"]],
+  ["Support after launch", ["7 days", "14 days", "1 month", "1 month", "1 month"]],
+  ["Time to go live", ["3 to 5 days", "About 5 days", "About 7 days", "About 10 days", "2 to 3 weeks"]]
+];
+
+/* Free with every website, whichever plan */
+const freebies = [
+  ["Hosting", "Your site lives on GitHub Pages, which is free. No monthly hosting bill, ever."],
+  ["Secure padlock", "Every site runs on https, so browsers show it as safe."],
+  ["Google-ready", "I tell Google your site exists and send it a map of your pages."],
+  ["Domain help", "If you buy your own .com or .co.zw, I connect it for you at no charge."],
+  ["Fixes after launch", "If something I built doesn't work as agreed, I fix it free."]
+];
+
+/* Community: free sites for schools, churches, NGOs and youth groups */
+const community = { price: "Free", text: "A one-page website for schools, churches, NGOs and youth or community groups. Mobile friendly, with a contact form. Limited places each month.", cta: "Apply", need: "Free community site", budget: "Free (community project)" };
+
+/* Design work on its own: [what, price] */
+const extras = [
+  ["Logo, brand colours & fonts", "$60"],
+  ["Flyer: print, square & status", "$20"],
+  ["Business card & letterhead", "$25"],
+  ["9 social media posts with captions", "$45"],
+  ["Short video reel (15 to 30 s)", "$25"],
+  ["Motion logo with sound", "$35"],
+  ["Website care: monthly updates (optional)", "$20/month"]
+];
+
+/* Where people can find you. Leave url empty ("") to show "Coming soon". */
+const socials = [
+  { name: "Facebook", handle: "Mako II", url: "https://www.facebook.com/profile.php?id=61595311077231" },
+  { name: "TikTok", handle: "@makoii.studio", url: "https://www.tiktok.com/@makoii.studio" },
+  { name: "WhatsApp", handle: "Chat now", url: "https://wa.me/263774759835?text=" + encodeURIComponent("Hi Mako II! I found you on your website.") },
+  { name: "X", handle: "@makoiistudio", url: "https://x.com/makoiistudio" }
+];
+
+/* VISITOR STATS
+   Paste your Google Analytics 4 measurement ID here (it looks like "G-AB12CD34EF").
+   While it's empty, no stats are collected. Visitors choose Allow or No thanks in the cookie notice:
+   with No thanks, Google only gets anonymous visit counts with no cookies. */
+const analyticsId = "";
+
+/* Live social feeds shown in the studio section */
+const liveFeeds = {
+  facebook: "https://www.facebook.com/profile.php?id=61595311077231",
+  tiktok: "makoii.studio"
+};
+
+/* Studio videos (files in media/) */
+const reels = [
+  { file: "reel-what-if", title: "What if?", text: "The question every business starts with." },
+  { file: "reel-myths", title: "3 website myths", text: "What keeps small businesses off Google." },
+  { file: "reel-week", title: "What if to live, in a week", text: "How a site comes together in seven days." }
+];
+
+/* Tip carousel slides: images/carousel/slide-1.jpg to slide-7.jpg */
+const tipSlides = [
+  "5 things every small-business website needs",
+  "1. Say what you do in the first line",
+  "2. A WhatsApp button",
+  "3. Real photos of your work",
+  "4. Your prices, or from prices",
+  "5. Made for phones first",
+  "Missing one? Let's fix it. Sites from $40, paid once, no monthly fees."
 ];
 
 const tenets = [
@@ -79,9 +232,11 @@ const faqs = [
   ["Do I need to pay for hosting?", "No. I host sites on GitHub Pages, which is free. You only pay yearly for a custom domain if you want one (about $10 to $15 for a .com)."],
   ["How do I pay?", "50% to start and 50% at launch. I accept cash, EcoCash, InnBucks, bank transfer and international payments."],
   ["Where do we meet?", "Wherever you prefer. I can come to your shop or office, you can come to me, or we can meet over coffee somewhere neutral. If you're far away, a call or WhatsApp chat works just as well."],
-  ["Can I message you on WhatsApp?", "Soon. My WhatsApp username is @Starr_MK (MK is short for Mako), and we're waiting for WhatsApp to switch usernames on for us. Once it's live, you'll search @Starr_MK and chat with me without either of us seeing the other's phone number: your number stays private, and so does mine. Until then, send the form with your WhatsApp number and I'll message you."],
+  ["Can I message you on WhatsApp?", "Yes. Tap Chat on WhatsApp in the contact section and a chat with me opens straight away. You can also find me on Facebook (Mako II) and TikTok (@makoii.studio)."],
   ["Do you also design logos and flyers?", "Yes. I design logos, brand colours, flyers, posters and social media graphics, on their own or together with your website so everything matches."],
   ["Can I update the site myself?", "Yes. I show you how to change text, prices and photos. Or I can handle updates for you each month."],
+  ["What if no plan fits me exactly?", "Choose Bespoke. Tell me what you really want, mixed from any plan, and we agree the work and a fixed price before I start. Add more and the price goes up, leave things out and it comes down."],
+  ["What's free, and what costs extra?", "Hosting, the secure padlock, Google setup, help connecting your own domain and fixes after launch are free with every website. The only extra cost you might have is your own domain name, which you pay to the domain company each year."],
   ["Who qualifies for a free website?", "Schools, churches, NGOs and youth or community groups. Send an enquiry and choose Free community site."]
 ];
 
@@ -90,11 +245,14 @@ const faqs = [
 const starters = {
   "Not sure yet": "Hi! I run [business name] in [town], and we [what you do]. I'd like help with my {needs}, but I'm not sure what it should cost. Could you suggest what would suit me best?",
   "Free (community project)": "Hi! I'm writing for [school / church / group name] in [town]. We help [who you serve], and we'd love a free one-page website so people can find us and get in touch.",
-  "Under $150": "Hi! I run [business name] in [town]. I'd like a simple, clean {needs} that shows what we do, our prices and how to reach us on WhatsApp. Something like the Starter package.",
-  "$150 to $400": "Hi! I run [business name] in [town]. We need a professional {needs} with a few pages: about us, our services, photos and contact. I want customers to trust us and book easily.",
-  "$400+": "Hi! I run [business name]. We're ready for the full package: {needs}, with everything made to match. I'd like to [sell online / take orders / grow the brand], and I want it to feel like us."
+  "Under $50": "Hi! I run [business name] in [town]. I'd like a simple three-page {needs} that says what we do and lets customers reach us on WhatsApp.",
+  "$50 to $100": "Hi! I run [business name] in [town]. I'd like a {needs} with a gallery of our work and a map, so customers can see what we do and find us.",
+  "$100 to $200": "Hi! I run [business name] in [town]. We need a professional {needs} with a few pages: about us, our services, photos and contact. I want customers to trust us and find us on Google.",
+  "$200 to $300": "Hi! I run [business name] in [town]. We're ready for the whole look: {needs}, logo, cards and social posts, all made to match. I want it to feel like us.",
+  "$300+": "Hi! I run [business name]. We'd like {needs} where customers can [see our products / order online / pay], with everything made to match our brand.",
+  "Bespoke / let's talk": "Hi! I run [business name] in [town]. I'd like a blend that fits us: [what you want, e.g. a three-page site plus a logo]. Can we talk it through and agree a price?"
 };
-const planBudget = { Community: "Free (community project)", Starter: "Under $150", Business: "$150 to $400", Shop: "$400+" };
+const planBudget = Object.fromEntries([...plans.map(p => [p.name, p.budget]), ["Bespoke", bespoke.budget], ["Community", community.budget]]);
 const needWords = { "Website": "website", "Logo / brand": "logo", "Flyers / graphics": "flyers and graphics", "Online shop": "online shop", "Redesign": "website redesign", "Free community site": "community website" };
 
 const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "Redesign", "Free community site"];
@@ -241,15 +399,97 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
   pathIO.observe(pathBox);
 
   /* ---------- Pricing ---------- */
+  const yesIc = '<svg class="ic yes" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const noIc = '<svg class="ic no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  $("freebies").innerHTML = freebies.map(f => `<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join("");
   $("plans").innerHTML = plans.map(p => `
-    <article class="plan rv${p.best ? " best" : ""}">
-      ${p.best ? '<span class="pop">Most chosen</span>' : ""}
+    <article class="plan rv${p.style ? " " + p.style : ""}" id="plan-${p.id}">
+      ${p.tag ? `<span class="pop">${p.tag}</span>` : ""}
       <h3>${p.name}</h3>
       <p class="price">${p.price}</p>
       <p class="per">${p.per}</p>
-      <ul>${p.items.map(i => `<li>${i}</li>`).join("")}</ul>
-      <a class="btn ${p.best ? "black" : "line"}" href="#contact" data-need="${p.need}" data-plan="${p.name}">${p.cta}</a>
+      <p class="who">${p.who}</p>
+      <ul>${p.items.map(i => `<li>${i[0]}</li>`).join("")}</ul>
+      <div class="gift"><b>Free with this plan</b><ul>${p.free.map(f => `<li>${f}</li>`).join("")}</ul></div>
+      <details class="exact">
+        <summary>What exactly do I get?</summary>
+        <dl>${p.items.filter(i => i[1]).map(i => `<dt>${i[0]}</dt><dd>${i[1]}</dd>`).join("")}</dl>
+      </details>
+      <a class="btn ${p.style === "best" ? "black" : p.style === "full" ? "red" : "line"}" href="#contact" data-need="${p.need}" data-plan="${p.name}">${p.cta}</a>
     </article>`).join("");
+
+  $("besTitle").innerHTML = bespoke.title;
+  $("besText").textContent = bespoke.text;
+  $("besPoints").innerHTML = bespoke.points.map(x => `<li>${x}</li>`).join("");
+  const besCta = $("besCta"); besCta.innerHTML = `${bespoke.cta} <span aria-hidden="true">→</span>`; besCta.dataset.need = bespoke.need;
+  $("commText").textContent = community.text;
+  const commCta = $("commCta"); commCta.textContent = community.cta; commCta.dataset.need = community.need;
+
+  // Comparison table: rows where every plan is the same are marked, so "only differences" can hide them
+  const cell = v => v === true ? `${yesIc}<span class="sr">Included</span>` : v === false ? `${noIc}<span class="sr">Not included</span>` : `<span class="val">${v}</span>`;
+  $("cmpTable").innerHTML = `
+    <caption class="sr">What each plan includes</caption>
+    <thead><tr><th scope="col">What you get</th>${plans.map(p => `<th scope="col"${p.style === "best" ? ' class="hl"' : ""}><span>${p.name}</span><b>${p.price}</b></th>`).join("")}</tr></thead>
+    <tbody>${comparison.map(([label, vals]) => `
+      <tr${vals.every(v => v === vals[0]) ? ' class="same"' : ""}><th scope="row">${label}</th>${vals.map((v, i) => `<td${plans[i].style === "best" ? ' class="hl"' : ""}>${cell(v)}</td>`).join("")}</tr>`).join("")}
+    </tbody>
+    <tfoot><tr><th scope="row"></th>${plans.map(p => `<td><a class="mini" href="#contact" data-need="${p.need}" data-plan="${p.name}">Choose</a></td>`).join("")}</tr></tfoot>`;
+  $("onlyDiff").addEventListener("change", e => $("cmpTable").classList.toggle("diffs", e.target.checked));
+
+  $("extras").innerHTML = extras.map(x => `<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join("");
+
+  /* ---------- Socials ---------- */
+  const icons = {
+    Facebook: '<path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/>',
+    TikTok: '<path d="M16.6 3h-3.4v12.6a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6.4 6.4 0 1 0 5.4 6.3V9.4a8 8 0 0 0 4.4 1.3V7.3a4.6 4.6 0 0 1-4.4-4.3z"/>',
+    WhatsApp: '<path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zm0 17.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.7zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.3z"/>',
+    X: '<path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.4L1.9 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/>'
+  };
+  const socialItem = s => {
+    const ic = `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[s.name] || ""}</svg>`;
+    return s.url
+      ? `<li><a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}: ${s.handle}">${ic}<span><b>${s.name}</b><small>${s.handle}</small></span></a></li>`
+      : `<li><span class="off" aria-label="${s.name}: coming soon">${ic}<span><b>${s.name}</b><small>${s.handle}</small></span></span></li>`;
+  };
+  ["follow", "footSocials"].forEach(id => { $(id).innerHTML = socials.map(socialItem).join(""); });
+  $("contactSocials").innerHTML = socials.filter(s => s.name !== "WhatsApp").map(socialItem).join("");
+  const wa = socials.find(s => s.name === "WhatsApp");
+  if (wa && wa.url) $("waLink").href = wa.url;
+  else $("waLink").closest("li").remove();
+  const check = $("checkLink");
+  if (wa && wa.url) { check.href = wa.url.split("?")[0] + "?text=" + encodeURIComponent("Hi Mako II! Please do a free 5-point check of my website: "); check.target = "_blank"; check.rel = "noopener"; }
+
+  /* ---------- Studio videos: play muted while on screen, tap for sound ---------- */
+  $("reels").innerHTML = reels.map(r => `
+    <figure class="phone rv">
+      <div class="screen">
+        <video class="autoplay" src="media/${r.file}.mp4" poster="media/${r.file}.jpg" muted loop playsinline preload="none" aria-label="${r.title}"></video>
+        <button class="sound" type="button" aria-label="Play ${r.title} with sound">Sound</button>
+      </div>
+      <figcaption><b>${r.title}</b>${r.text}</figcaption>
+    </figure>`).join("");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vids = [...document.querySelectorAll("video.autoplay")];
+  const vIO = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !still) { v.preload = "auto"; v.play().catch(() => {}); }
+    else if (!e.isIntersecting) { v.pause(); if (!v.muted) { v.muted = true; v.parentElement.classList.remove("loud"); } }
+  }), { threshold: .45 });
+  vids.forEach(v => vIO.observe(v));
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".sound"); if (!b) return;
+    const v = b.parentElement.querySelector("video");
+    const on = v.muted;
+    vids.forEach(o => { o.muted = true; o.parentElement.classList.remove("loud"); });
+    if (on) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); b.parentElement.classList.add("loud"); }
+  });
+
+  /* ---------- Tips carousel ---------- */
+  const rail = $("tiprail");
+  rail.innerHTML = tipSlides.map((t, i) => `<img src="images/carousel/slide-${i + 1}.jpg" alt="${t}" width="720" height="900" loading="lazy">`).join("");
+  const tipW = () => rail.querySelector("img").getBoundingClientRect().width + 16;
+  $("tprev").addEventListener("click", () => rail.scrollBy({ left: -tipW(), behavior: "smooth" }));
+  $("tnext").addEventListener("click", () => rail.scrollBy({ left: tipW(), behavior: "smooth" }));
 
   /* ---------- About, FAQ ---------- */
   $("tenets").innerHTML = tenets.map(t => `<li><b>${t[0]}</b>${t[1]}</li>`).join("");
@@ -379,6 +619,7 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || j.success === false) throw new Error(j.message || "failed");
+      track("generate_lead", { budget: $("budget").value, needs: picked });
       form.reset(); shown = ""; tpl = ""; live = true; filled = {}; hint.hidden = true;
       status.textContent = "Thank you! Your enquiry is in. I'll reply within one working day.";
       status.className = "ok";
@@ -391,12 +632,73 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
     }
   });
 
-  /* ---------- WhatsApp username: tap to copy ---------- */
-  $("handle").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText($("handle").dataset.copy); $("copied").textContent = "Copied"; }
-    catch { $("copied").textContent = "Search it in WhatsApp"; }
-    setTimeout(() => $("copied").textContent = "Copy", 2200);
+  /* ---------- Visitor stats, cookie choice and live social feeds ---------- */
+  const CHOICE = "mako-cookies";              // "yes" or "no", remembered on this device
+  const getChoice = () => { try { return localStorage.getItem(CHOICE); } catch { return null; } };
+  const setChoice = v => { try { localStorage.setItem(CHOICE, v); } catch {} };
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  const track = (name, params = {}) => { if (analyticsId) gtag("event", name, params); };
+  if (analyticsId) {
+    // Consent mode: nothing is stored until the visitor allows it. No ads features at all.
+    gtag("consent", "default", { analytics_storage: getChoice() === "yes" ? "granted" : "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    gtag("set", "ads_data_redaction", true);
+    gtag("js", new Date());
+    gtag("config", analyticsId, { allow_google_signals: false });
+    const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
+    document.head.appendChild(g);
+  }
+
+  const loaded = {};
+  const loadFeed = kind => {
+    if (loaded[kind]) return; loaded[kind] = true;
+    if (kind === "facebook") {
+      const slot = $("fbSlot"), w = Math.max(180, Math.min(500, Math.floor(slot.clientWidth)));
+      slot.innerHTML = `<iframe title="Latest posts from Mako II on Facebook" loading="lazy" width="${w}" height="640" style="border:0" allow="encrypted-media; clipboard-write"
+        src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(liveFeeds.facebook)}&tabs=timeline&width=${w}&height=640&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false"></iframe>`;
+    } else {
+      $("ttSlot").innerHTML = `<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@${liveFeeds.tiktok}" data-unique-id="${liveFeeds.tiktok}" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0">
+        <section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@${liveFeeds.tiktok}?refer=creator_embed">@${liveFeeds.tiktok} on TikTok</a></section></blockquote>`;
+      const t = document.createElement("script"); t.async = true; t.src = "https://www.tiktok.com/embed.js"; document.body.appendChild(t);
+    }
+    track("social_feed_view", { network: kind });
+  };
+  // Feeds load when they scroll into view if the visitor allowed cookies, or when they tap the button
+  const feedIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && getChoice() === "yes") { loadFeed(e.target.dataset.feed); feedIO.unobserve(e.target); }
+  }), { rootMargin: "300px" });
+  document.querySelectorAll(".feed").forEach(f => feedIO.observe(f));
+  document.addEventListener("click", e => { const b = e.target.closest("[data-load]"); if (b) loadFeed(b.dataset.load); });
+
+  const consent = $("consent");
+  const decide = v => {
+    setChoice(v); consent.hidden = true;
+    if (analyticsId) gtag("consent", "update", { analytics_storage: v === "yes" ? "granted" : "denied" });
+    if (v === "yes") document.querySelectorAll(".feed").forEach(f => { if (f.getBoundingClientRect().top < innerHeight + 300) loadFeed(f.dataset.feed); });
+  };
+  $("cYes").addEventListener("click", () => decide("yes"));
+  $("cNo").addEventListener("click", () => decide("no"));
+  $("cookieSettings").addEventListener("click", () => { consent.hidden = false; $("cYes").focus(); });
+  if (!getChoice()) setTimeout(() => { consent.hidden = false; }, 1200);
+
+  // What visitors do, so you can see what works: plan picks, WhatsApp taps, social clicks, videos, sections seen
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a, button"); if (!a) return;
+    if (a.dataset.plan) track("select_plan", { plan: a.dataset.plan, place: a.classList.contains("mini") ? "table" : "card" });
+    const href = a.getAttribute("href") || "";
+    if (href.includes("wa.me")) track("contact_whatsapp", { place: a.closest("section, footer")?.id || "footer" });
+    else if (/facebook\.com|tiktok\.com|x\.com/.test(href)) track("social_click", { network: href.includes("facebook") ? "Facebook" : href.includes("tiktok") ? "TikTok" : "X" });
+    else if (href.startsWith("mailto:")) track("contact_email");
   });
+  document.querySelectorAll("details.exact").forEach(d => d.addEventListener("toggle", () => {
+    if (d.open) track("plan_details", { plan: d.closest(".plan").querySelector("h3").textContent });
+  }));
+  $("onlyDiff").addEventListener("change", e => track("compare_differences", { on: e.target.checked }));
+  document.querySelectorAll("video").forEach(v => v.addEventListener("volumechange", () => { if (!v.muted) track("video_sound_on", { video: v.getAttribute("aria-label") }); }));
+  const secIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { track("section_view", { section: e.target.id }); secIO.unobserve(e.target); }
+  }), { threshold: .35 });
+  document.querySelectorAll("main section[id]").forEach(sec => secIO.observe(sec));
 
   /* ---------- Navigation ---------- */
   const nav = $("nav"), menu = $("menu"), links = $("links");
