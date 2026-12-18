@@ -3,7 +3,7 @@
    Change the words between the quotes. Keep the quotes, commas and brackets.
    ===================================================================== */
 
-const tickerWords = ["Websites", "Logos", "Flyers", "Online shops", "Brand identity", "Social media graphics", "Free community sites", "Harare to the world"];
+const tickerWords = ["Websites", "Logos", "Flyers", "Online shops", "Brand identity", "Social media graphics", "Free community sites", "Motion logos", "Video reels", "Harare to the world"];
 
 /* Case study: the key decisions behind Sparkle & Shine */
 const caseMoves = [
@@ -58,14 +58,55 @@ const steps = [
 ];
 
 const plans = [
-  { name: "Community", price: "Free", per: "for schools, churches & NGOs",
-    items: ["1-page website", "Mobile friendly", "Contact form", "Limited places each month"], cta: "Apply", need: "Free community site" },
+  { name: "One page", price: "$60", per: "one-off",
+    items: ["1-page website", "WhatsApp chat button", "Links to your Facebook & TikTok", "Google-ready setup", "Live in 3 days"], cta: "Choose One page", need: "Website" },
   { name: "Starter", price: "$120", per: "one-off",
-    items: ["Up to 3 pages", "WhatsApp button & contact form", "Google-ready setup", "1 round of changes"], cta: "Choose Starter", need: "Website" },
-  { name: "Business", price: "$280", per: "one-off", best: true,
-    items: ["Up to 6 pages", "Gallery or menu", "Google Maps & reviews", "3 rounds of changes", "1 month free support"], cta: "Choose Business", need: "Website" },
+    items: ["Up to 3 pages", "WhatsApp button & contact form", "Google-ready setup", "Launch post for your status & socials", "2 rounds of changes"], cta: "Choose Starter", need: "Website" },
+  { name: "Business", price: "$280", per: "one-off", tag: "Most chosen", style: "best",
+    items: ["Up to 6 pages", "Gallery or menu", "Google Maps & reviews", "Launch flyer for print & status", "3 social media posts", "3 rounds of changes", "1 month free support"], cta: "Choose Business", need: "Website" },
+  { name: "Brand + Web", price: "$395", per: "one-off", tag: "Save $50", style: "full",
+    items: ["Everything in Business", "Logo, brand colours & fonts", "Business card & letterhead, print-ready", "9 social media posts with captions", "Motion logo with sound", "Editable source files"], cta: "Choose Brand + Web", need: "Logo / brand" },
   { name: "Shop", price: "$450+", per: "one-off",
-    items: ["Product catalogue (30 items)", "Order by WhatsApp or payments", "Stock-friendly editing", "Training video"], cta: "Choose Shop", need: "Online shop" }
+    items: ["Product catalogue (30 items)", "Order by WhatsApp or payments", "Product photos tidied & formatted", "Stock-friendly editing", "Training video"], cta: "Choose Shop", need: "Online shop" },
+  { name: "Community", price: "Free", per: "for schools, churches & NGOs",
+    items: ["1-page website", "Mobile friendly", "Contact form", "Limited places each month"], cta: "Apply", need: "Free community site" }
+];
+
+/* Design work on its own: [what, price] */
+const extras = [
+  ["Logo, brand colours & fonts", "$60"],
+  ["Flyer: print, square & status", "$20"],
+  ["Business card & letterhead", "$25"],
+  ["9 social media posts with captions", "$45"],
+  ["Short video reel (15 to 30 s)", "$25"],
+  ["Motion logo with sound", "$35"],
+  ["Website care: monthly updates (optional)", "$20/month"]
+];
+
+/* Where people can find you. Leave url empty ("") to show "Coming soon". */
+const socials = [
+  { name: "Facebook", handle: "Mako II", url: "https://www.facebook.com/profile.php?id=61595311077231" },
+  { name: "TikTok", handle: "@makoii.studio", url: "https://www.tiktok.com/@makoii.studio" },
+  { name: "WhatsApp", handle: "Chat now", url: "https://wa.me/263774759835?text=" + encodeURIComponent("Hi Mako II! I found you on your website.") },
+  { name: "X", handle: "Coming soon", url: "" }
+];
+
+/* Studio videos (files in media/) */
+const reels = [
+  { file: "reel-what-if", title: "What if?", text: "The question every business starts with." },
+  { file: "reel-myths", title: "3 website myths", text: "What keeps small businesses off Google." },
+  { file: "reel-week", title: "What if to live, in a week", text: "How a site comes together in seven days." }
+];
+
+/* Tip carousel slides: images/carousel/slide-1.jpg to slide-7.jpg */
+const tipSlides = [
+  "5 things every small-business website needs",
+  "1. Say what you do in the first line",
+  "2. A WhatsApp button",
+  "3. Real photos of your work",
+  "4. Your prices, or from prices",
+  "5. Made for phones first",
+  "Missing one? Let's fix it. Sites from $60, paid once, no monthly fees."
 ];
 
 const tenets = [
@@ -79,7 +120,7 @@ const faqs = [
   ["Do I need to pay for hosting?", "No. I host sites on GitHub Pages, which is free. You only pay yearly for a custom domain if you want one (about $10 to $15 for a .com)."],
   ["How do I pay?", "50% to start and 50% at launch. I accept cash, EcoCash, InnBucks, bank transfer and international payments."],
   ["Where do we meet?", "Wherever you prefer. I can come to your shop or office, you can come to me, or we can meet over coffee somewhere neutral. If you're far away, a call or WhatsApp chat works just as well."],
-  ["Can I message you on WhatsApp?", "Soon. My WhatsApp username is @Starr_MK (MK is short for Mako), and we're waiting for WhatsApp to switch usernames on for us. Once it's live, you'll search @Starr_MK and chat with me without either of us seeing the other's phone number: your number stays private, and so does mine. Until then, send the form with your WhatsApp number and I'll message you."],
+  ["Can I message you on WhatsApp?", "Yes. Tap Chat on WhatsApp in the contact section and a chat with me opens straight away. You can also find me on Facebook (Mako II) and TikTok (@makoii.studio)."],
   ["Do you also design logos and flyers?", "Yes. I design logos, brand colours, flyers, posters and social media graphics, on their own or together with your website so everything matches."],
   ["Can I update the site myself?", "Yes. I show you how to change text, prices and photos. Or I can handle updates for you each month."],
   ["Who qualifies for a free website?", "Schools, churches, NGOs and youth or community groups. Send an enquiry and choose Free community site."]
@@ -90,11 +131,12 @@ const faqs = [
 const starters = {
   "Not sure yet": "Hi! I run [business name] in [town], and we [what you do]. I'd like help with my {needs}, but I'm not sure what it should cost. Could you suggest what would suit me best?",
   "Free (community project)": "Hi! I'm writing for [school / church / group name] in [town]. We help [who you serve], and we'd love a free one-page website so people can find us and get in touch.",
-  "Under $150": "Hi! I run [business name] in [town]. I'd like a simple, clean {needs} that shows what we do, our prices and how to reach us on WhatsApp. Something like the Starter package.",
-  "$150 to $400": "Hi! I run [business name] in [town]. We need a professional {needs} with a few pages: about us, our services, photos and contact. I want customers to trust us and book easily.",
-  "$400+": "Hi! I run [business name]. We're ready for the full package: {needs}, with everything made to match. I'd like to [sell online / take orders / grow the brand], and I want it to feel like us."
+  "Under $100": "Hi! I run [business name] in [town]. I'd like a simple one-page {needs} that says what we do and lets customers reach us on WhatsApp.",
+  "$100 to $300": "Hi! I run [business name] in [town]. We need a professional {needs} with a few pages: about us, our services, photos and contact. I want customers to trust us and book easily.",
+  "$300 to $450": "Hi! I run [business name] in [town]. We're ready for the whole look: {needs}, logo, cards and social posts, all made to match. I want it to feel like us.",
+  "$450+": "Hi! I run [business name]. We'd like {needs} where customers can [see our products / order online / pay], with everything made to match our brand."
 };
-const planBudget = { Community: "Free (community project)", Starter: "Under $150", Business: "$150 to $400", Shop: "$400+" };
+const planBudget = { Community: "Free (community project)", "One page": "Under $100", Starter: "$100 to $300", Business: "$100 to $300", "Brand + Web": "$300 to $450", Shop: "$450+" };
 const needWords = { "Website": "website", "Logo / brand": "logo", "Flyers / graphics": "flyers and graphics", "Online shop": "online shop", "Redesign": "website redesign", "Free community site": "community website" };
 
 const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "Redesign", "Free community site"];
@@ -242,14 +284,69 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
 
   /* ---------- Pricing ---------- */
   $("plans").innerHTML = plans.map(p => `
-    <article class="plan rv${p.best ? " best" : ""}">
-      ${p.best ? '<span class="pop">Most chosen</span>' : ""}
+    <article class="plan rv${p.style ? " " + p.style : ""}" id="plan-${p.name.toLowerCase().replace(/[^a-z]+/g, "-")}">
+      ${p.tag ? `<span class="pop">${p.tag}</span>` : ""}
       <h3>${p.name}</h3>
       <p class="price">${p.price}</p>
       <p class="per">${p.per}</p>
       <ul>${p.items.map(i => `<li>${i}</li>`).join("")}</ul>
-      <a class="btn ${p.best ? "black" : "line"}" href="#contact" data-need="${p.need}" data-plan="${p.name}">${p.cta}</a>
+      <a class="btn ${p.style === "best" ? "black" : p.style === "full" ? "red" : "line"}" href="#contact" data-need="${p.need}" data-plan="${p.name}">${p.cta}</a>
     </article>`).join("");
+
+  $("extras").innerHTML = extras.map(x => `<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join("");
+
+  /* ---------- Socials ---------- */
+  const icons = {
+    Facebook: '<path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/>',
+    TikTok: '<path d="M16.6 3h-3.4v12.6a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6.4 6.4 0 1 0 5.4 6.3V9.4a8 8 0 0 0 4.4 1.3V7.3a4.6 4.6 0 0 1-4.4-4.3z"/>',
+    WhatsApp: '<path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zm0 17.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.7zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.3z"/>',
+    X: '<path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.4L1.9 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/>'
+  };
+  const socialItem = s => {
+    const ic = `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[s.name] || ""}</svg>`;
+    return s.url
+      ? `<li><a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}: ${s.handle}">${ic}<span><b>${s.name}</b><small>${s.handle}</small></span></a></li>`
+      : `<li><span class="off" aria-label="${s.name}: coming soon">${ic}<span><b>${s.name}</b><small>${s.handle}</small></span></span></li>`;
+  };
+  ["follow", "footSocials"].forEach(id => { $(id).innerHTML = socials.map(socialItem).join(""); });
+  $("contactSocials").innerHTML = socials.filter(s => s.name !== "WhatsApp").map(socialItem).join("");
+  const wa = socials.find(s => s.name === "WhatsApp");
+  if (wa && wa.url) $("waLink").href = wa.url;
+  else $("waLink").closest("li").remove();
+  const check = $("checkLink");
+  if (wa && wa.url) { check.href = wa.url.split("?")[0] + "?text=" + encodeURIComponent("Hi Mako II! Please do a free 5-point check of my website: "); check.target = "_blank"; check.rel = "noopener"; }
+
+  /* ---------- Studio videos: play muted while on screen, tap for sound ---------- */
+  $("reels").innerHTML = reels.map(r => `
+    <figure class="phone rv">
+      <div class="screen">
+        <video class="autoplay" src="media/${r.file}.mp4" poster="media/${r.file}.jpg" muted loop playsinline preload="none" aria-label="${r.title}"></video>
+        <button class="sound" type="button" aria-label="Play ${r.title} with sound">Sound</button>
+      </div>
+      <figcaption><b>${r.title}</b>${r.text}</figcaption>
+    </figure>`).join("");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vids = [...document.querySelectorAll("video.autoplay")];
+  const vIO = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !still) { v.preload = "auto"; v.play().catch(() => {}); }
+    else if (!e.isIntersecting) { v.pause(); if (!v.muted) { v.muted = true; v.parentElement.classList.remove("loud"); } }
+  }), { threshold: .45 });
+  vids.forEach(v => vIO.observe(v));
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".sound"); if (!b) return;
+    const v = b.parentElement.querySelector("video");
+    const on = v.muted;
+    vids.forEach(o => { o.muted = true; o.parentElement.classList.remove("loud"); });
+    if (on) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); b.parentElement.classList.add("loud"); }
+  });
+
+  /* ---------- Tips carousel ---------- */
+  const rail = $("tiprail");
+  rail.innerHTML = tipSlides.map((t, i) => `<img src="images/carousel/slide-${i + 1}.jpg" alt="${t}" width="720" height="900" loading="lazy">`).join("");
+  const tipW = () => rail.querySelector("img").getBoundingClientRect().width + 16;
+  $("tprev").addEventListener("click", () => rail.scrollBy({ left: -tipW(), behavior: "smooth" }));
+  $("tnext").addEventListener("click", () => rail.scrollBy({ left: tipW(), behavior: "smooth" }));
 
   /* ---------- About, FAQ ---------- */
   $("tenets").innerHTML = tenets.map(t => `<li><b>${t[0]}</b>${t[1]}</li>`).join("");
@@ -389,13 +486,6 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
       status.className = "warn";
       $("viaMail").addEventListener("click", ev => { ev.preventDefault(); mailtoFallback(); });
     }
-  });
-
-  /* ---------- WhatsApp username: tap to copy ---------- */
-  $("handle").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText($("handle").dataset.copy); $("copied").textContent = "Copied"; }
-    catch { $("copied").textContent = "Search it in WhatsApp"; }
-    setTimeout(() => $("copied").textContent = "Copy", 2200);
   });
 
   /* ---------- Navigation ---------- */

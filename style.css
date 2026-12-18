@@ -360,3 +360,112 @@ footer { background: var(--red); }
 .wf .d { fill: none; stroke: #b4b1ab; stroke-width: 2; stroke-dasharray: 6 5; }
 .wf .l { stroke: #d6d3ce; stroke-width: 2; fill: none; }
 .wf .bg { fill: #f6f6f4; }
+
+/* =====================================================================
+   Dec 18 upgrade: brand case study, studio videos, tips, socials, pricing
+   ===================================================================== */
+
+/* ---------- Pricing: six plans ---------- */
+.plans { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 34px; }
+.plan.full { background: var(--ink); color: #fff; border-color: var(--ink); }
+.plan.full li { border-top-color: rgba(255,255,255,.16); }
+.plan.full li::before { border-color: var(--red); }
+.plan.full .pop { background: var(--red); color: var(--ink); }
+.plan.full .per { color: #a9a6a0; }
+.plan:target { outline: 4px solid var(--red); outline-offset: 6px; }
+.extras { margin-top: 22px; display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 18px 40px; padding: 30px; border-radius: 24px; border: 2px solid var(--ink); }
+.extras h3 { font-size: 22px; }
+.extras p { margin: 6px 0 0; color: var(--muted); }
+.extras ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.extras li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.extras li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.extras li b { font: 800 17px var(--display); white-space: nowrap; }
+
+/* ---------- Brand case study bento ---------- */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(120px, auto); gap: 18px; }
+.bento figure { margin: 0; position: relative; border-radius: 22px; overflow: hidden; background: #fff; display: grid; }
+.bento img, .bento video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bento figcaption { position: absolute; left: 14px; bottom: 14px; background: rgba(17,17,16,.86); color: #fff; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; }
+.bento { grid-template-areas: "logo logo logo sting sting sting" "card card flyer flyer grid grid" "cover cover flyer flyer grid grid"; grid-auto-rows: auto; }
+.b-logo { grid-area: logo; padding: 48px 40px 70px; place-items: center; }
+.b-logo img { object-fit: contain; max-height: 150px; }
+.b-sting { grid-area: sting; background: var(--ink) !important; place-items: center; }
+.b-sting video { aspect-ratio: 1; height: min(340px, 70vw); width: auto; max-width: 100%; }
+.b-card { grid-area: card; aspect-ratio: 964 / 624; }
+.b-cover { grid-area: cover; aspect-ratio: 1640 / 624; }
+.b-flyer { grid-area: flyer; }
+.b-grid { grid-area: grid; }
+.b-flyer img, .b-grid img { position: absolute; inset: 0; }
+.b-grid img { object-position: top; }
+.brandcta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.brandcta p { margin: 0; font-size: 18px; max-width: 36em; }
+
+/* ---------- Sound buttons on videos ---------- */
+.sound { position: absolute; top: 12px; right: 12px; z-index: 2; border: 0; cursor: pointer; font: 600 13px var(--body); color: #fff; background: rgba(17,17,16,.8);
+  padding: 8px 14px 8px 34px; border-radius: 999px; min-height: 36px; }
+.sound::before { content: ""; position: absolute; left: 12px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%);
+  background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 8l6 8M22 8l-6 8' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 8l6 8M22 8l-6 8' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; }
+.loud .sound { background: var(--red); color: var(--ink); }
+.loud .sound::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
+
+/* ---------- Studio: phone-framed reels ---------- */
+.reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); }
+.phone { margin: 0; }
+.phone .screen { position: relative; aspect-ratio: 9 / 16; border-radius: 34px; overflow: hidden; border: 8px solid #2a2927; background: var(--red); box-shadow: 0 30px 60px rgba(0,0,0,.35); transition: transform .3s; }
+.phone:hover .screen { transform: translateY(-6px) rotate(-.6deg); }
+.phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.phone figcaption { margin-top: 16px; color: #a9a6a0; font-size: 15px; }
+.phone figcaption b { display: block; color: #fff; font: 800 20px var(--display); margin-bottom: 2px; }
+
+/* ---------- Studio: tips rail ---------- */
+.tips { margin-top: clamp(64px, 8vw, 110px); }
+.tips h3 { font-size: clamp(26px, 3vw, 38px); max-width: 18em; }
+.tips h3 span { display: block; font: 400 16px var(--body); color: #a9a6a0; margin-top: 10px; letter-spacing: 0; }
+.tiprail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 30px; padding-bottom: 14px; scrollbar-color: #444 transparent; }
+.tiprail img { flex: 0 0 min(300px, 72vw); height: auto; border-radius: 16px; scroll-snap-align: start; }
+.check { margin: 18px 0 0; color: #d9d6d0; }
+.check a { color: #fff; font-weight: 600; text-decoration: none; background: linear-gradient(var(--red), var(--red)) 0 100% / 100% 2px no-repeat; }
+
+/* ---------- Socials ---------- */
+.socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.socials a, .socials .off { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; padding: 8px 16px 8px 10px; border-radius: 999px; border: 1px solid #3a3936; min-height: 44px; transition: background .2s, border-color .2s, color .2s; }
+.socials a:hover { background: var(--red); border-color: var(--red); color: var(--ink); }
+.socials svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.socials b { font-size: 15px; font-weight: 600; }
+.socials small { display: none; }
+.socials .off { opacity: .55; }
+.direct .socials span { width: auto; padding: 0; color: inherit; font-size: inherit; }
+.direct .socials a { background-image: none; }
+.socials.big a, .socials.big .off { padding: 12px 22px 12px 14px; border-color: #44423e; }
+.socials.big a > span, .socials.big .off > span { display: grid; line-height: 1.25; }
+.socials.big small { display: block; font-size: 13px; opacity: .7; }
+.socials.big svg { width: 28px; height: 28px; }
+.follow { margin-top: clamp(56px, 7vw, 90px); padding-top: 34px; border-top: 1px solid #33322f; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.follow > p { margin: 0; font: 800 clamp(26px, 3vw, 38px) var(--display); }
+footer .socials a, footer .socials .off { border-color: rgba(17,17,16,.25); }
+.wa-go { display: inline-flex; align-items: center; gap: 10px; font: 700 20px var(--display); color: var(--ink); background: #25d366; padding: 10px 20px; border-radius: 999px; text-decoration: none; }
+.wa-go:hover { background: #fff; }
+
+@media (max-width: 1020px) {
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .extras { grid-template-columns: minmax(0, 1fr); }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "logo logo" "sting sting" "card cover" "flyer grid"; }
+  .b-cover { aspect-ratio: auto; }
+  .b-flyer, .b-grid { aspect-ratio: 4 / 5; }
+}
+@media (max-width: 760px) {
+  .reels { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 68vw; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+  .phone { scroll-snap-align: start; }
+  .extras ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "logo" "sting" "card" "flyer" "grid" "cover"; }
+  .b-cover { aspect-ratio: 1640 / 624; }
+}
+.direct .wa-go { color: var(--ink); background: #25d366; }
+.direct .wa-go:hover { background: #fff; }
+.direct .socials li { border: 0; padding: 0; font-size: 15px; display: block; }
+.direct .socials { flex: 1 1 260px; }
