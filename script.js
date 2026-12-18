@@ -127,7 +127,7 @@ const plans = [
 
 /* Bespoke: a blend of any plans and extras, priced around what the client really wants */
 const bespoke = {
-  title: "Bespoke: your own blend",
+  title: "Bespoke: <em>your own blend</em>",
   text: "Not every business fits a box. Maybe you want the Three-page site with a logo, or a shop without the posts. Tell me what you really want and we'll build a package around it together. We agree the work and a fixed price before I start, so there are no surprises. The price moves with what you choose: add more and it goes up, leave things out and it comes down.",
   points: ["Mix anything from any plan", "Talk it through: in person, WhatsApp or a call", "A fixed price agreed before I start", "Pay in parts if that helps"],
   cta: "Build my blend", need: "Website", budget: "Bespoke / let's talk"
@@ -418,7 +418,7 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
       <a class="btn ${p.style === "best" ? "black" : p.style === "full" ? "red" : "line"}" href="#contact" data-need="${p.need}" data-plan="${p.name}">${p.cta}</a>
     </article>`).join("");
 
-  $("besTitle").textContent = bespoke.title;
+  $("besTitle").innerHTML = bespoke.title;
   $("besText").textContent = bespoke.text;
   $("besPoints").innerHTML = bespoke.points.map(x => `<li>${x}</li>`).join("");
   const besCta = $("besCta"); besCta.innerHTML = `${bespoke.cta} <span aria-hidden="true">→</span>`; besCta.dataset.need = bespoke.need;
