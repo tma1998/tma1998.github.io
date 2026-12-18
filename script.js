@@ -88,7 +88,7 @@ const socials = [
   { name: "Facebook", handle: "Mako II", url: "https://www.facebook.com/profile.php?id=61595311077231" },
   { name: "TikTok", handle: "@makoii.studio", url: "https://www.tiktok.com/@makoii.studio" },
   { name: "WhatsApp", handle: "Chat now", url: "https://wa.me/263774759835?text=" + encodeURIComponent("Hi Mako II! I found you on your website.") },
-  { name: "X", handle: "Coming soon", url: "" }
+  { name: "X", handle: "@makoiistudio", url: "https://x.com/makoiistudio" }
 ];
 
 /* Studio videos (files in media/) */
