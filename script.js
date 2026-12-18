@@ -638,7 +638,15 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
   const setChoice = v => { try { localStorage.setItem(CHOICE, v); } catch {} };
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
-  const track = (name, params = {}) => { if (analyticsId) gtag("event", name, params); };
+  // Key actions also go to the cookieless counter (GoatCounter), so they are counted for every visitor
+  const COUNT_ALL = { generate_lead: 1, contact_whatsapp: 1, contact_email: 1, select_plan: 1, social_click: 1 };
+  const track = (name, params = {}) => {
+    if (analyticsId) gtag("event", name, params);
+    if (COUNT_ALL[name] && window.goatcounter && window.goatcounter.count) {
+      const detail = params.plan || params.network || params.place || "";
+      try { window.goatcounter.count({ path: name + (detail ? "-" + String(detail).toLowerCase().replace(/[^a-z0-9]+/g, "-") : ""), title: name, event: true }); } catch {}
+    }
+  };
   if (analyticsId) {
     // Consent mode: nothing is stored until the visitor allows it. No ads features at all.
     gtag("consent", "default", { analytics_storage: getChoice() === "yes" ? "granted" : "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
