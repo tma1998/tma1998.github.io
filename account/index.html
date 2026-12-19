@@ -199,22 +199,36 @@ function doc(go){
 function sendForm(kind='',ref=''){
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='send'));
   const docs=[...A.quotes.map(q=>q.no),...A.invoices.map(i=>i.no),...A.payments.map(p=>p.no)];
-  const kinds=['Accept a quote',"I've made a payment",'Ask a question','Request a change','Something else'];
+  const kinds=['Accept a quote',"I've made a payment",'My business details','Ask a question','Request a change','Something else'];
+  const DET=[['d_name','Business name',A.business||''],['d_what','What you do or sell',''],['d_where','Address or area you serve',A.location||''],['d_phone','Phone or WhatsApp to show customers',''],['d_email','Email to show customers',''],['d_hours','Opening hours',''],['d_social','Facebook, TikTok or other pages',''],['d_style','Colours, style or websites you like','']];
+  const subj=encodeURIComponent(`Files for my account ${A.code} (${A.name})`);
+  const body=encodeURIComponent(`Hi Tinashe,\n\nHere are my files (photos, logo or documents).\n\nAccount: ${A.code}\nName: ${A.name}\n`);
   $('app').innerHTML=`<form class="card" id="sf" novalidate style="margin:0 auto"><h1 style="font-size:26px">Send to Mako II</h1><p class="hint">This goes straight to Tinashe's email. You'll get a reply within one working day.</p>
    <label for="sk">What is it about?</label><select id="sk">${kinds.map(k=>`<option${k===kind?' selected':''}>${esc(k)}</option>`).join('')}</select>
-   <label for="sd">Which document?</label><select id="sd"><option value="">None</option>${docs.map(d=>`<option${d===ref?' selected':''}>${esc(d)}</option>`).join('')}</select>
-   <label for="sm">Your message</label><textarea id="sm" placeholder="For a payment, include how you paid and the reference number. For a quote, say which option you'd like." required></textarea>
+   <div id="detf" hidden>${DET.map(([id,l,v])=>`<label for="${id}">${esc(l)}</label><input id="${id}" value="${esc(v)}">`).join('')}</div>
+   <div id="docf"><label for="sd">Which document?</label><select id="sd"><option value="">None</option>${docs.map(d=>`<option${d===ref?' selected':''}>${esc(d)}</option>`).join('')}</select></div>
+   <label for="sm" id="sml">Your message</label><textarea id="sm" placeholder="For a payment, include how you paid and the reference number. For a quote, say which option you'd like."></textarea>
    <label for="sr">How should I reply? (email or WhatsApp number)</label><input id="sr" value="${esc(A.email||A.phone||'')}">
    <input type="checkbox" id="bot" tabindex="-1" autocomplete="off" style="display:none">
-   <div class="bar"><button class="btn red" type="submit" id="sb">Send</button></div><p class="msg" id="smsg" role="status"></p></form>`;
+   <div class="bar"><button class="btn red" type="submit" id="sb">Send</button></div><p class="msg" id="smsg" role="status"></p></form>
+   <section class="card" style="margin:20px auto 0"><h2 style="font-size:22px">Pictures, logo or documents</h2>
+   <p class="hint">Send files by email and they go straight to Tinashe, already marked with your account. Or send them on WhatsApp to @Starr_MK and mention your account code ${esc(A.code)}.</p>
+   <div class="bar"><a class="btn red" href="mailto:${B.email}?subject=${subj}&body=${body}">Email my files</a></div>
+   <p class="hint">If the button doesn't open your email, send them to <b>${B.email}</b> with your account code in the subject.</p></section>`;
+  const sync=()=>{const det=$('sk').value==='My business details';$('detf').hidden=!det;$('docf').hidden=det;$('sml').textContent=det?'Anything else I should know?':'Your message';$('sm').placeholder=det?'For example: your story, prices, or what makes you different.':"For a payment, include how you paid and the reference number. For a quote, say which option you'd like."};
+  $('sk').addEventListener('change',sync);sync();
   $('sf').addEventListener('submit',async e=>{e.preventDefault();if($('bot').checked)return;
-    const m=$('sm').value.trim();if(!m){$('smsg').textContent='Please write a short message.';$('smsg').className='msg err';return}
+    const det=$('sk').value==='My business details';const m=$('sm').value.trim();
+    if(!m&&!(det&&DET.some(([id])=>$(id).value.trim()))){$('smsg').textContent='Please write a short message.';$('smsg').className='msg err';return}
     const sb=$('sb');if(sb.disabled)return;sb.disabled=true;$('smsg').textContent='Sending…';$('smsg').className='msg';
     const reply=$('sr').value.trim();
-    const data={access_key:ACCESS_KEY,subject:`Client portal: ${A.name} (${A.code}) · ${$('sk').value}${$('sd').value?' · '+$('sd').value:''}`,from_name:'Mako II client portal','1. Client':A.name+(A.business?' · '+A.business:''),'2. Account':A.code,'3. About':$('sk').value,'4. Document':$('sd').value||'None','5. Message':m,'6. Reply to':reply||'Not given'};
-    if(/@/.test(reply))data.replyto=reply;
-    try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
-      $('sm').value='';$('smsg').textContent='Sent. Thank you! Tinashe will get back to you soon.';$('smsg').className='msg ok'}
+    const data={access_key:ACCESS_KEY,subject:`Client portal: ${A.name} (${A.code}) · ${$('sk').value}${!det&&$('sd').value?' · '+$('sd').value:''}`,from_name:'Mako II client portal','1. Client':A.name+(A.business?' · '+A.business:''),'2. Account':A.code,'3. About':$('sk').value};
+    if(det)DET.forEach(([id,l],i)=>{data[`${4+i}. ${l}`]=$(id).value.trim()||'—'});else data['4. Document']=$('sd').value||'None';
+    data[det?'12. Anything else':'5. Message']=m||'—';data[det?'13. Reply to':'6. Reply to']=reply||'Not given';
+    const post=d=>fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'failed')});
+    if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(reply))data.replyto=reply;
+    try{try{await post(data)}catch(err){if(!data.replyto)throw err;delete data.replyto;await post(data)}
+      $('sf').querySelectorAll('textarea,#detf input').forEach(x=>x.value='');$('smsg').textContent='Sent. Thank you! Tinashe will get back to you soon.';$('smsg').className='msg ok'}
     catch{$('smsg').textContent='Sorry, that didn\'t go through. Your message is still here, so please try again in a moment, or WhatsApp @Starr_MK.';$('smsg').className='msg err'}
     finally{sb.disabled=false}});
   scrollTo({top:0});
