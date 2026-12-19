@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account · Mako II</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ff4a1c">
+<link rel="icon" href="../images/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ff4a1c;--ink:#111110;--soft:#f2f1ef;--muted:#5d5b57;--line:#e3e1dd;--ok:#11734b;--warn:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--ink);color:#fff}
+.in{max-width:960px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.top a.logo{display:flex;gap:10px;align-items:center;text-decoration:none;margin-inline-end:auto}
+.top svg{width:34px;height:34px}
+.top b{font:800 20px Syne,sans-serif}
+.top small{color:#c9c7c2}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border-color:#3a3936}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,tr.row:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;color:#c9c7c2;padding:12px 14px;font-weight:600;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:#fff;border-color:var(--red)}
+main.in{padding-top:28px;padding-bottom:64px}
+.card{max-width:440px;margin:6vh auto;background:var(--soft);border-radius:16px;padding:28px}
+.card h1{font-size:30px;margin-bottom:8px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #cfccc6;border-radius:10px;background:#fff;font-size:16px}
+textarea{min-height:120px}
+.msg{margin-top:12px;font-size:15px}.msg.err{color:var(--warn)}.msg.ok{color:var(--ok)}
+.hello{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;margin-bottom:28px}
+@media(max-width:720px){.hello{grid-template-columns:minmax(0,1fr)}}
+.big{background:var(--red);color:#fff;border-radius:16px;padding:24px}
+.big .num{font:800 clamp(40px,8vw,60px)/1 Syne,sans-serif;margin:8px 0}
+.facts{display:grid;gap:10px}
+.fact{background:var(--soft);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px}
+.fact b{font:800 20px Syne,sans-serif}
+h2{font-size:24px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-size:13px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:end;white-space:nowrap}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--soft)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--soft);white-space:nowrap}
+.pill.good{color:var(--ok)}.pill.bad{color:var(--warn)}
+.empty{color:var(--muted)}
+.hint{color:var(--muted);font-size:14px}
+.doc{border:1px solid var(--line);border-radius:12px;padding:clamp(18px,4vw,40px);margin-top:12px}
+.doc .dh{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:4px solid var(--red);padding-bottom:14px;margin-bottom:18px}
+.doc .dh a{display:flex;gap:10px;align-items:center;text-decoration:none}
+.doc .dh svg{width:40px;height:40px}
+.doc .meta{text-align:end;color:var(--muted);font-size:14px}.doc .meta b{display:block;color:var(--ink);font:800 20px Syne,sans-serif}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font-size:14px;margin-bottom:18px}
+.two h3{font:600 12px Inter;color:var(--muted);margin-bottom:4px}
+.det{font-size:13px;color:var(--muted)}
+.tot td{font-weight:700;font-size:17px;border-bottom:0}
+.foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer{background:var(--ink);color:#c9c7c2;padding:18px 0;font-size:14px}
+footer .in{display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:12px}.stack td:empty{display:none}.two{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="30" fill="#ff4a1c"/>
+    <path d="M15 44V21l12 14 9.5-11.5c1.5-3 4.5-4.5 7.5-4 4 .6 6.5 3.8 6 7.6-.5 3.2-3 5-6.3 5.7v4.2" fill="none" stroke="#111110" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="43.7" cy="44" r="2.9" fill="#fff"/>
+  </symbol>
+</svg>
+<header>
+  <div class="in top">
+    <a class="logo" href="https://tma1998.github.io/"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>Mako II</b><br><small>Your account</small></span></a>
+    <button class="btn ghost" id="out" hidden>Sign out</button>
+  </div>
+  <div class="in"><nav id="nav" hidden>
+    <button data-v="home" class="on">Overview</button><button data-v="quotes">Quotes</button><button data-v="invoices">Invoices</button><button data-v="receipts">Receipts</button><button data-v="statement">Statement</button><button data-v="send">Send to Mako II</button>
+  </nav></div>
+</header>
+
+<main class="in" id="main">
+  <form class="card" id="login" novalidate>
+    <h1>Your Mako II account</h1>
+    <p class="hint">See your quotes, invoices, receipts and statement.</p>
+    <label for="code">Account code</label>
+    <input id="code" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="MK-XXXX" required>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <div class="bar"><button class="btn red" type="submit" id="go">Open my account</button></div>
+    <p class="msg" id="lmsg" role="status"></p>
+    <p class="hint">Forgot your details? Contact Mako II to reset them: WhatsApp @Starr_MK or <a href="mailto:tinashemako.tm@gmail.com">tinashemako.tm@gmail.com</a>.</p>
+  </form>
+  <div id="app" hidden></div>
+</main>
+
+<footer><div class="in"><a href="https://tma1998.github.io/">tma1998.github.io</a><a href="mailto:tinashemako.tm@gmail.com">tinashemako.tm@gmail.com</a><span>WhatsApp @Starr_MK</span><a href="tel:+263774759835">+263 77 475 9835</a></div></footer>
+
+<script>
+{
+const ACCESS_KEY='a3eb4270-8989-492d-9fc3-cbc304f82dcc';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=n=>'$'+(Math.round((+n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:(n%1)?2:0,maximumFractionDigits:2});
+const pd=s=>{const m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const fd=s=>{const d=pd(s);return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):esc(s)};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const norm=s=>String(s||'').trim().toUpperCase().replace(/\s+/g,'');
+let A=null,view='home';
+
+async function sha(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function open(code,pw){
+  const r=await fetch('data/'+(await sha(code))+'.json',{cache:'no-store'});
+  if(!r.ok)throw new Error('nf');
+  const e=await r.json();
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.salt),iterations:e.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv)},key,b64(e.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+try{const c=new URLSearchParams(location.search).get('c')||localStorage.getItem('mk-code');if(c)$('code').value=c}catch{}
+$('login').addEventListener('submit',async ev=>{
+  ev.preventDefault();const code=norm($('code').value),pw=$('pw').value.trim();
+  if(!code||!pw){$('lmsg').textContent='Please type your account code and password.';$('lmsg').className='msg err';return}
+  $('go').disabled=true;$('lmsg').textContent='Opening your account…';$('lmsg').className='msg';
+  try{A=await open(code,pw);try{localStorage.setItem('mk-code',code)}catch{}
+    $('pw').value='';$('login').hidden=true;$('app').hidden=false;$('nav').hidden=false;$('out').hidden=false;show('home');
+  }catch{$('lmsg').textContent='That account code and password don\'t match. Contact Mako II if you need them reset.';$('lmsg').className='msg err'}
+  finally{$('go').disabled=false}
+});
+$('out').addEventListener('click',()=>{A=null;$('app').innerHTML='';$('app').hidden=true;$('nav').hidden=true;$('out').hidden=true;$('login').hidden=false});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+
+function table(h,rows,go,numCols=[]){
+  if(!rows.length)return'<p class="empty">Nothing here yet.</p>';
+  return`<table class="stack"><thead><tr>${h.map((x,i)=>`<th class="${numCols.includes(i)?'n':''}">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${go?` class="row" tabindex="0" data-go="${esc(go[ri])}"`:''}>${r.map((c,i)=>`<td data-l="${esc(h[i])}" class="${numCols.includes(i)?'n':''}">${c&&c.html?c.html:esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+const pill=s=>({html:`<span class="pill ${/paid|accept/i.test(s)?'good':/overdue|expired/i.test(s)?'bad':''}">${esc(s)}</span>`});
+function owing(){return A.invoices.reduce((s,i)=>s+(+i.balance||0),0)}
+function lines(){
+  const L=[...A.invoices.map(i=>({d:i.date,ref:i.no,what:(i.type?i.type+': ':'')+(i.description||'Invoice'),dr:+i.amount||0,cr:0,go:'inv:'+i.no})),...A.payments.map(p=>({d:p.date,ref:p.no,what:'Payment, '+(p.method||''),dr:0,cr:+p.usd||0,go:'rcpt:'+p.no}))].sort((a,b)=>(pd(a.d)||0)-(pd(b.d)||0));
+  let bal=0;L.forEach(l=>{bal+=l.dr-l.cr;l.bal=bal});return L;
+}
+function show(v){
+  view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  const app=$('app');
+  if(v==='home'){const o=owing();const openQ=A.quotes.filter(q=>/sent|open|waiting/i.test(q.status)&&!(pd(q.valid_until)&&pd(q.valid_until)<new Date(new Date().toDateString())));
+    app.innerHTML=`<div class="hello"><div class="big"><div>Hello ${esc(A.name)}</div><div class="num">${usd(o)}</div><div>${o>0?'is due on your account':'Nothing to pay right now. Thank you!'}</div></div>
+    <div class="facts"><div class="fact"><span>Quotes</span><b>${A.quotes.length}</b></div><div class="fact"><span>Invoices</span><b>${A.invoices.length}</b></div><div class="fact"><span>Paid so far</span><b>${usd(A.payments.reduce((s,p)=>s+(+p.usd||0),0))}</b></div></div></div>
+    ${openQ.length?'<h2>Waiting for your answer</h2>'+table(['Quote','Date','For','Valid until'],openQ.map(q=>[q.no,fd(q.date),q.service,fd(q.valid_until)]),openQ.map(q=>'quote:'+q.no))+'<div style="height:24px"></div>':''}
+    <h2>Statement</h2>${stmt()}<p class="hint">Updated ${fd(A.updated)}. Tap any line to open it.</p>`}
+  if(v==='quotes')app.innerHTML='<h2>Your quotes</h2>'+table(['Quote','Date','For','Status'],A.quotes.map(q=>[q.no,fd(q.date),q.service,pill(q.status)]),A.quotes.map(q=>'quote:'+q.no));
+  if(v==='invoices')app.innerHTML='<h2>Your invoices</h2>'+table(['Invoice','Date','For','Amount','Still due'],A.invoices.map(i=>[i.no,fd(i.date),i.type||i.description,usd(i.amount),{html:(+i.balance>0?usd(i.balance):'<span class="pill good">Paid</span>')}]),A.invoices.map(i=>'inv:'+i.no),[3,4]);
+  if(v==='receipts')app.innerHTML='<h2>Your receipts</h2>'+table(['Receipt','Date','Paid by','Amount'],A.payments.map(p=>[p.no,fd(p.date),p.method,(p.currency&&p.currency!=='USD'?p.currency+' '+p.amount+' = ':'')+usd(p.usd)]),A.payments.map(p=>'rcpt:'+p.no),[3]);
+  if(v==='statement'){app.innerHTML=docHead('Statement','Account '+A.code,A.updated,'')+'<p class="hint">Tap a line to open that invoice or receipt.</p>'+stmt()+`<table><tr class="tot"><td>Balance due</td><td class="n">${usd(Math.max(0,owing()))}</td></tr></table>`+docFoot()+'</div>'}
+  if(v==='send')sendForm();
+  app.querySelectorAll('[data-go]').forEach(r=>{const f=()=>doc(r.dataset.go);r.addEventListener('click',f);r.addEventListener('keydown',e=>{if(e.key==='Enter')f()})});
+  scrollTo({top:0});
+}
+function stmt(){const L=lines();return table(['Date','Ref','Details','Charged','Paid','Balance'],L.map(l=>[fd(l.d),l.ref,l.what,l.dr?usd(l.dr):'',l.cr?usd(l.cr):'',usd(l.bal)]),L.map(l=>l.go),[3,4,5])}
+const B={url:'https://tma1998.github.io/',email:'tinashemako.tm@gmail.com',tel:'+263774759835',phone:'+263 77 475 9835'};
+function docHead(title,no,date,extra){
+  return`<div class="doc"><div class="dh"><a href="${B.url}"><svg aria-hidden="true"><use href="#mark"/></svg><span><b style="font:800 26px Syne">Mako II</b><br><span class="det">Your what if, built.</span></span></a><div class="meta"><b>${esc(title)}</b>${esc(no)}<br>${fd(date)}${extra?'<br>'+extra:''}</div></div>
+  <div class="two"><div><h3>From</h3>Tinashe Mako<br>Web &amp; brand designer, Harare, Zimbabwe<br><a href="mailto:${B.email}">${B.email}</a><br>WhatsApp @Starr_MK · <a href="tel:${B.tel}">${B.phone}</a><br><a href="${B.url}">tma1998.github.io</a></div><div><h3>For</h3><b>${esc(A.name)}</b>${A.business?'<br>'+esc(A.business):''}${A.location?'<br>'+esc(A.location):''}<br>Account ${esc(A.code)}</div></div>`;
+}
+function docFoot(){return`<div class="foot">50% to start, 50% at launch. Cash, EcoCash, InnBucks, bank transfer or international payment. Prices in US dollars. <a href="${B.url}">tma1998.github.io</a></div>`}
+function doc(go){
+  const[t,...r]=go.split(':');const id=r.join(':');let h='',actions='';
+  if(t==='quote'){const q=A.quotes.find(x=>x.no===id);if(!q)return;const opt=/option/i.test(q.mode);
+    h=docHead('Quotation',q.no,q.date,'Valid until '+fd(q.valid_until))+(q.intro?`<p>${esc(q.intro)}</p>`:'')+`<p class="det">These prices are a guide, not a fixed bill. If your budget is different, tell me and we will shape a package that fits it.</p>`+
+      table(['',opt?'Option':'Item','Price'],q.items.map((it,i)=>[opt?'Option '+(i+1):String(i+1).padStart(2,'0'),{html:'<b>'+esc(it.title)+'</b><div class="det">'+esc(it.detail)+'</div>'},typeof it.price==='number'?usd(it.price):String(it.price??'')]),null,[2])+
+      (!opt&&q.amount?`<table><tr class="tot"><td>Total</td><td class="n">${usd(q.amount)}</td></tr></table>`:'')+docFoot()+'</div>';
+    const done=/accept|won|declin|lost|expir|closed/i.test(q.status||'');const past=pd(q.valid_until)&&pd(q.valid_until)<new Date(new Date().toDateString());
+    actions=done?`<span class="pill ${/accept|won/i.test(q.status)?'good':'bad'}" style="align-self:center">${esc(q.status)}</span><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`
+      :past?`<span class="pill bad" style="align-self:center">Expired</span><button class="btn red" data-send="Request a change|${esc(q.no)}">Ask for an updated quote</button>`
+      :`<button class="btn red" data-send="Accept a quote|${esc(q.no)}">${opt?'Choose an option':'Accept this quote'}</button><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`}
+  if(t==='inv'){const i=A.invoices.find(x=>x.no===id);if(!i)return;
+    h=docHead('Invoice',i.no,i.date,i.due_date?'Due '+fd(i.due_date):'')+table(['Details','Amount'],[[{html:'<b>'+esc(i.type||'Invoice')+'</b><div class="det">'+esc(i.description)+(i.quote?' · Quote '+esc(i.quote):'')+'</div>'},usd(i.amount)]],null,[1])+`<table><tr><td>Paid so far</td><td class="n">${usd(i.paid)}</td></tr><tr class="tot"><td>Still due</td><td class="n">${usd(i.balance)}</td></tr></table>`+docFoot()+'</div>';
+    actions=+i.balance>0?`<button class="btn red" data-send="I've made a payment|${esc(i.no)}">Tell Mako II I've paid</button>`:''}
+  if(t==='rcpt'){const p=A.payments.find(x=>x.no===id);if(!p)return;
+    h=docHead('Receipt',p.no,p.date,'')+table(['Details','Amount'],[[{html:'<b>Payment received, thank you</b><div class="det">'+esc(p.method)+(p.invoice?' · for invoice '+esc(p.invoice):'')+'</div>'},(p.currency&&p.currency!=='USD'?esc(p.currency)+' '+esc(p.amount)+' = ':'')+usd(p.usd)]],null,[1])+docFoot()+'</div>'}
+  $('app').innerHTML=`<button class="btn" id="back">← Back</button>${h}<div class="bar">${actions}</div>`;
+  $('back').addEventListener('click',()=>show(view));
+  $('app').querySelectorAll('[data-send]').forEach(b=>b.addEventListener('click',()=>{const[k,ref]=b.dataset.send.split('|');sendForm(k,ref)}));
+  scrollTo({top:0});
+}
+function sendForm(kind='',ref=''){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='send'));
+  const docs=[...A.quotes.map(q=>q.no),...A.invoices.map(i=>i.no),...A.payments.map(p=>p.no)];
+  const kinds=['Accept a quote',"I've made a payment",'Ask a question','Request a change','Something else'];
+  $('app').innerHTML=`<form class="card" id="sf" novalidate style="margin:0 auto"><h1 style="font-size:26px">Send to Mako II</h1><p class="hint">This goes straight to Tinashe's email. You'll get a reply within one working day.</p>
+   <label for="sk">What is it about?</label><select id="sk">${kinds.map(k=>`<option${k===kind?' selected':''}>${esc(k)}</option>`).join('')}</select>
+   <label for="sd">Which document?</label><select id="sd"><option value="">None</option>${docs.map(d=>`<option${d===ref?' selected':''}>${esc(d)}</option>`).join('')}</select>
+   <label for="sm">Your message</label><textarea id="sm" placeholder="For a payment, include how you paid and the reference number. For a quote, say which option you'd like." required></textarea>
+   <label for="sr">How should I reply? (email or WhatsApp number)</label><input id="sr" value="${esc(A.email||A.phone||'')}">
+   <input type="checkbox" id="bot" tabindex="-1" autocomplete="off" style="display:none">
+   <div class="bar"><button class="btn red" type="submit" id="sb">Send</button></div><p class="msg" id="smsg" role="status"></p></form>`;
+  $('sf').addEventListener('submit',async e=>{e.preventDefault();if($('bot').checked)return;
+    const m=$('sm').value.trim();if(!m){$('smsg').textContent='Please write a short message.';$('smsg').className='msg err';return}
+    const sb=$('sb');if(sb.disabled)return;sb.disabled=true;$('smsg').textContent='Sending…';$('smsg').className='msg';
+    const reply=$('sr').value.trim();
+    const data={access_key:ACCESS_KEY,subject:`Client portal: ${A.name} (${A.code}) · ${$('sk').value}${$('sd').value?' · '+$('sd').value:''}`,from_name:'Mako II client portal','1. Client':A.name+(A.business?' · '+A.business:''),'2. Account':A.code,'3. About':$('sk').value,'4. Document':$('sd').value||'None','5. Message':m,'6. Reply to':reply||'Not given'};
+    if(/@/.test(reply))data.replyto=reply;
+    try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
+      $('sm').value='';$('smsg').textContent='Sent. Thank you! Tinashe will get back to you soon.';$('smsg').className='msg ok'}
+    catch{$('smsg').textContent='Sorry, that didn\'t go through. Your message is still here, so please try again in a moment, or WhatsApp @Starr_MK.';$('smsg').className='msg err'}
+    finally{sb.disabled=false}});
+  scrollTo({top:0});
+}
+}
+</script>
+</body>
+</html>
