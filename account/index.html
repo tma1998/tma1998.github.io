@@ -94,14 +94,14 @@ footer a{color:#fff}
 <main class="in" id="main">
   <form class="card" id="login" novalidate>
     <h1>Your Mako II account</h1>
-    <p class="hint">See your quotes, invoices, receipts and statement. Your account code and password are in the email that came with your first quotation.</p>
+    <p class="hint">See your quotes, invoices, receipts and statement.</p>
     <label for="code">Account code</label>
     <input id="code" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="MK-XXXX" required>
     <label for="pw">Password</label>
     <input id="pw" type="password" autocomplete="current-password" required>
     <div class="bar"><button class="btn red" type="submit" id="go">Open my account</button></div>
     <p class="msg" id="lmsg" role="status"></p>
-    <p class="hint">Lost your password? Message Mako II on WhatsApp (@Starr_MK) or email <a href="mailto:tinashemako.tm@gmail.com">tinashemako.tm@gmail.com</a>.</p>
+    <p class="hint">Forgot your details? Contact Mako II to reset them: WhatsApp @Starr_MK or <a href="mailto:tinashemako.tm@gmail.com">tinashemako.tm@gmail.com</a>.</p>
   </form>
   <div id="app" hidden></div>
 </main>
@@ -137,7 +137,7 @@ $('login').addEventListener('submit',async ev=>{
   $('go').disabled=true;$('lmsg').textContent='Opening your account…';$('lmsg').className='msg';
   try{A=await open(code,pw);try{localStorage.setItem('mk-code',code)}catch{}
     $('pw').value='';$('login').hidden=true;$('app').hidden=false;$('nav').hidden=false;$('out').hidden=false;show('home');
-  }catch{$('lmsg').textContent='That account code and password don\'t match. Check the email with your first quotation, or ask Mako II for help.';$('lmsg').className='msg err'}
+  }catch{$('lmsg').textContent='That account code and password don\'t match. Contact Mako II if you need them reset.';$('lmsg').className='msg err'}
   finally{$('go').disabled=false}
 });
 $('out').addEventListener('click',()=>{A=null;$('app').innerHTML='';$('app').hidden=true;$('nav').hidden=true;$('out').hidden=true;$('login').hidden=false});
@@ -156,7 +156,7 @@ function lines(){
 function show(v){
   view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   const app=$('app');
-  if(v==='home'){const o=owing();const openQ=A.quotes.filter(q=>/sent|open|waiting/i.test(q.status));
+  if(v==='home'){const o=owing();const openQ=A.quotes.filter(q=>/sent|open|waiting/i.test(q.status)&&!(pd(q.valid_until)&&pd(q.valid_until)<new Date(new Date().toDateString())));
     app.innerHTML=`<div class="hello"><div class="big"><div>Hello ${esc(A.name)}</div><div class="num">${usd(o)}</div><div>${o>0?'is due on your account':'Nothing to pay right now. Thank you!'}</div></div>
     <div class="facts"><div class="fact"><span>Quotes</span><b>${A.quotes.length}</b></div><div class="fact"><span>Invoices</span><b>${A.invoices.length}</b></div><div class="fact"><span>Paid so far</span><b>${usd(A.payments.reduce((s,p)=>s+(+p.usd||0),0))}</b></div></div></div>
     ${openQ.length?'<h2>Waiting for your answer</h2>'+table(['Quote','Date','For','Valid until'],openQ.map(q=>[q.no,fd(q.date),q.service,fd(q.valid_until)]),openQ.map(q=>'quote:'+q.no))+'<div style="height:24px"></div>':''}
@@ -182,7 +182,10 @@ function doc(go){
     h=docHead('Quotation',q.no,q.date,'Valid until '+fd(q.valid_until))+(q.intro?`<p>${esc(q.intro)}</p>`:'')+`<p class="det">These prices are a guide, not a fixed bill. If your budget is different, tell me and we will shape a package that fits it.</p>`+
       table(['',opt?'Option':'Item','Price'],q.items.map((it,i)=>[opt?'Option '+(i+1):String(i+1).padStart(2,'0'),{html:'<b>'+esc(it.title)+'</b><div class="det">'+esc(it.detail)+'</div>'},typeof it.price==='number'?usd(it.price):String(it.price??'')]),null,[2])+
       (!opt&&q.amount?`<table><tr class="tot"><td>Total</td><td class="n">${usd(q.amount)}</td></tr></table>`:'')+docFoot()+'</div>';
-    actions=`<button class="btn red" data-send="Accept a quote|${esc(q.no)}">${opt?'Choose an option':'Accept this quote'}</button><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`}
+    const done=/accept|won|declin|lost|expir|closed/i.test(q.status||'');const past=pd(q.valid_until)&&pd(q.valid_until)<new Date(new Date().toDateString());
+    actions=done?`<span class="pill ${/accept|won/i.test(q.status)?'good':'bad'}" style="align-self:center">${esc(q.status)}</span><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`
+      :past?`<span class="pill bad" style="align-self:center">Expired</span><button class="btn red" data-send="Request a change|${esc(q.no)}">Ask for an updated quote</button>`
+      :`<button class="btn red" data-send="Accept a quote|${esc(q.no)}">${opt?'Choose an option':'Accept this quote'}</button><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`}
   if(t==='inv'){const i=A.invoices.find(x=>x.no===id);if(!i)return;
     h=docHead('Invoice',i.no,i.date,i.due_date?'Due '+fd(i.due_date):'')+table(['Details','Amount'],[[{html:'<b>'+esc(i.type||'Invoice')+'</b><div class="det">'+esc(i.description)+(i.quote?' · Quote '+esc(i.quote):'')+'</div>'},usd(i.amount)]],null,[1])+`<table><tr><td>Paid so far</td><td class="n">${usd(i.paid)}</td></tr><tr class="tot"><td>Still due</td><td class="n">${usd(i.balance)}</td></tr></table>`+docFoot()+'</div>';
     actions=+i.balance>0?`<button class="btn red" data-send="I've made a payment|${esc(i.no)}">Tell Mako II I've paid</button>`:''}
