@@ -238,8 +238,8 @@ function sendForm(kind='Ask a question',ref=''){
       const h=$('fsh');h.innerHTML='';const add=(k,v)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;h.appendChild(i)};
       add('_subject',data.subject);add('_captcha','false');add('_template','table');if(data.replyto)add('_replyto',data.replyto);
       Object.entries(data).forEach(([k,v])=>{if(!/^(access_key|subject|from_name|replyto)$/.test(k))add(k,v)});
-      $('fsink').onload=()=>{sb.disabled=false;done()};$('sf').submit();
-      setTimeout(()=>{if(sb.disabled){sb.disabled=false;$('smsg').textContent='Still uploading… please keep this page open.';}},30000);return}
+      $('fsink').onload=()=>{clearTimeout(slow);sb.disabled=false;done()};$('smsg').textContent='Uploading your files… this can take a minute or two. Please keep this page open.';$('sf').submit();
+      const slow=setTimeout(()=>{if(sb.disabled)$('smsg').textContent='Still uploading… almost there. Please keep this page open.'},90000);return}
     try{try{await post(data)}catch(err){if(!data.replyto)throw err;delete data.replyto;await post(data)}
       done()}
     catch{$('smsg').textContent='Sorry, that didn\'t go through. Your message is still here, so please try again in a moment, or WhatsApp @Starr_MK.';$('smsg').className='msg err'}
