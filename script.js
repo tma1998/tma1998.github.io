@@ -232,7 +232,7 @@ const faqs = [
   ["Do I need to pay for hosting?", "No. I host sites on GitHub Pages, which is free. You only pay yearly for a custom domain if you want one (about $10 to $15 for a .com)."],
   ["How do I pay?", "50% to start and 50% at launch. I accept cash, EcoCash, InnBucks, bank transfer and international payments."],
   ["Where do we meet?", "Wherever you prefer. I can come to your shop or office, you can come to me, or we can meet over coffee somewhere neutral. If you're far away, a call or WhatsApp chat works just as well."],
-  ["Can I message you on WhatsApp?", "Yes. Tap Chat on WhatsApp in the contact section and a chat with me opens straight away. You can also find me on Facebook (Mako II) and TikTok (@makoii.studio)."],
+  ["Can I message you on WhatsApp?", "Yes. Tap Chat on WhatsApp in the contact section and a chat with me opens straight away. You can also find me on Facebook (Mako II), TikTok (@makoii.studio) and X (@makoiistudio)."],
   ["Do you also design logos and flyers?", "Yes. I design logos, brand colours, flyers, posters and social media graphics, on their own or together with your website so everything matches."],
   ["Can I update the site myself?", "Yes. I show you how to change text, prices and photos. Or I can handle updates for you each month."],
   ["What if no plan fits me exactly?", "Choose Bespoke. Tell me what you really want, mixed from any plan, and we agree the work and a fixed price before I start. Add more and the price goes up, leave things out and it comes down."],
@@ -610,6 +610,10 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
       return data;
     };
     if (form.botcheck.checked) return;               // a bot filled the hidden box
+    if (form.dataset.sending) return;                // already sending: a double tap must not send twice
+    form.dataset.sending = "1";
+    const sendBtn = form.querySelector('[type="submit"]');
+    if (sendBtn) sendBtn.disabled = true;
     status.textContent = "Sending…"; status.className = "";
     try {
       const r = await fetch(form.action, {
@@ -629,6 +633,9 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
         'If it keeps failing, you can <a href="#" id="viaMail">send it by email instead</a>.';
       status.className = "warn";
       $("viaMail").addEventListener("click", ev => { ev.preventDefault(); mailtoFallback(); });
+    } finally {
+      delete form.dataset.sending;
+      if (sendBtn) sendBtn.disabled = false;
     }
   });
 
