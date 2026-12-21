@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangman by Mako II</title>
+<meta name="claude:search" content="A Hangman word game drawn in pencil on a school exercise book page. The player picks a subject, guesses letters on a handwritten keyboard, and sees an interesting fact after each word. Seven wrong letters finish the drawing. Silent, with no timer.">
+<meta name="description" content="Hangman, the way you played it at the back of your exercise book. Free, silent, no sign-up.">
+<meta name="theme-color" content="#fbf8ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23111110'/%3E%3Cpath d='M15 44V21l12 14 9.5-11.5c1.5-3 4.5-4.5 7.5-4 4 .6 6.5 3.8 6 7.6-.5 3.2-3 5-6.3 5.7v4.2' fill='none' stroke='%23ff4a1c' stroke-width='5.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='43.7' cy='44' r='2.9' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; --paper: #fbf8ef; --pencil: #3b3a3d; --red: #d3261c; --print: #4c6d93; --ink: #29282b;
+  --hand: "Gochi Hand", "Comic Sans MS", cursive; --text: "Patrick Hand", "Comic Sans MS", cursive; }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html, body { height: 100%; }
+body { background: var(--paper); color: var(--ink); font: 20px/28px var(--text); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2.5px solid var(--print); outline-offset: 2px; border-radius: 8px; }
+[hidden] { display: none !important; }
+
+/* The page of the exercise book */
+.page { container-type: inline-size; position: relative; height: 100%; max-width: 480px; margin: auto; padding: 0 14px 0 36px; display: flex; flex-direction: column;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='28'%3E%3Cpath d='M1 0v28' stroke='%23ec9a96' stroke-width='1.4'/%3E%3C/svg%3E") 25px 0 repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M0 27.5h28' stroke='%23a9c6e3'/%3E%3C/svg%3E") 0 76px / 28px 28px, var(--paper); overflow: hidden auto; }
+header { display: flex; gap: 16px; padding: 18px 0 6px; font-size: 16px; color: var(--print); flex: none; }
+header > * { display: flex; align-items: baseline; gap: 8px; min-height: 44px; text-align: left; }
+header b { font: 25px/30px var(--hand); color: var(--pencil); border-bottom: 1.5px dotted var(--print); flex: 1; padding: 0 4px; white-space: nowrap; }
+#pick { flex: 1; } header b.n { min-width: 40px; text-align: center; }
+
+.game { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+#art { flex: 1 1 0; min-height: 130px; max-height: 270px; width: 100%; }
+#art .new path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .45s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+#word { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6cqw; padding: 8px 0 6px; }
+#word > span { display: flex; }
+#word i { width: var(--w); height: 44px; margin: 0; position: relative; text-align: center; font: calc(var(--w) * 1.08)/42px var(--hand); color: var(--pencil); }
+#word i::after { content: ""; position: absolute; left: 9%; right: 9%; bottom: 0; height: 2.5px; border-radius: 3px; background: var(--pencil); transform: rotate(var(--t)); }
+#word i.miss { color: var(--red); }
+.g { font-family: var(--text) !important; }
+
+.low { flex: none; display: grid; margin-top: 6px; }
+.low > * { grid-area: 1/1; }
+#keys { text-align: center; }
+#left { min-height: 28px; }
+.row { display: flex; justify-content: center; }
+.row button { width: 10%; max-width: 40px; height: clamp(44px, 7.4dvh, 60px); font: 31px/1 var(--hand); color: var(--pencil); position: relative; }
+.row button:disabled { cursor: default; }
+.row svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.row .bad { color: #97948f; }
+#hint { margin: 6px auto 0; min-height: 46px; padding: 6px 26px; border: 2px solid var(--pencil); border-radius: 10px 14px 9px 13px / 13px 9px 14px 10px; }
+#hint:disabled { border-style: dashed; opacity: .7; cursor: default; }
+
+#end { display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; gap: 4px; }
+#fact { max-width: 21em; text-wrap: balance; }
+#mark { height: 78px; max-width: 100%; }
+.go { min-height: 54px; width: 100%; max-width: 268px; border-radius: 27px; background: #111110; color: #fff; font-size: 22px; }
+.txt { min-height: 44px; padding: 0 14px; }
+
+footer { flex: none; text-align: center; font: 500 12px/1 system-ui, sans-serif; }
+footer a { color: var(--print); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 10px; }
+footer svg { width: 22px; height: 22px; }
+
+/* Choosing a subject */
+#menu { flex: 1; display: flex; flex-direction: column; padding-top: 24px; }
+h1 { font: 46px/56px var(--hand); color: var(--pencil); }
+#subs { list-style: none; padding: 0; }
+#subs button { display: flex; align-items: flex-end; width: 100%; height: 56px; padding: 0 4px 2px; text-align: left; }
+#subs b { font: 29px/34px var(--hand); color: var(--pencil); flex: 1; }
+#subs span { color: var(--print); font-size: 17px; }
+#best { min-height: 28px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (min-width: 620px) and (min-height: 620px) {
+  body { background: #ff4a1c; display: grid; place-items: center; }
+  .page { width: 430px; height: min(100% - 32px, 860px); border-radius: 14px; box-shadow: 0 24px 60px #7a1c0066; }
+}
+@media (max-height: 620px) { header { padding-top: 6px; } #mark { height: 54px; } .row button { height: 44px; } #art { min-height: 110px; } }
+@media (prefers-reduced-motion: reduce) { #art .new path { animation: none; stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section id="menu">
+    <h1>Hangman</h1>
+    <p>Seven wrong letters and the drawing is finished. Pick a subject.</p>
+    <ul id="subs"></ul>
+    <p id="best"></p>
+  </section>
+
+  <section class="game" id="game" hidden>
+    <header>
+      <button id="pick" aria-label="Change subject">Subject <b id="sub"></b></button>
+      <div>In a row <b class="n" id="streak"></b></div>
+    </header>
+    <svg id="art" viewBox="30 98 312 222" role="img" aria-label="The hangman drawing"></svg>
+    <div id="word" role="img"></div>
+    <div class="low">
+      <div id="keys"><p id="left"></p><div id="rows"></div><button id="hint"></button></div>
+      <div id="end" hidden><p id="fact"></p><svg id="mark" viewBox="60 505 270 110" role="img"></svg>
+        <button class="go" id="next">Next word</button><button class="txt" id="change">Change subject</button></div>
+    </div>
+  </section>
+  <p class="sr" aria-live="polite" id="say"></p>
+  <footer><a href="https://tma1998.github.io/" target="_blank" rel="noopener"><svg viewBox="8 12 48 40" aria-hidden="true"><path d="M15 44V21l12 14 9.5-11.5c1.5-3 4.5-4.5 7.5-4 4 .6 6.5 3.8 6 7.6-.5 3.2-3 5-6.3 5.7v4.2" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="43.7" cy="44" r="2.9" fill="currentColor"/></svg>Mako II</a></footer>
+</main>
+<script src="words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
