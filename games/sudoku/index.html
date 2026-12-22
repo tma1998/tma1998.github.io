@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku by Mako II</title>
+<meta name="claude:search" content="Sudoku on a pencilled exercise book page: easy, medium and hard, small notes, undo, and free clues that explain the next step.">
+<meta name="description" content="Sudoku on an exercise book page. Easy, medium or hard, with free clues that explain the next step. Silent, no sign-up.">
+<link rel="canonical" href="https://tma1998.github.io/games/sudoku/">
+<meta property="og:title" content="Sudoku by Mako II">
+<meta property="og:description" content="Easy, medium or hard, with free clues that explain the next step. Free, silent, no sign-up.">
+<meta property="og:image" content="https://tma1998.github.io/images/games/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf8ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23111110'/%3E%3Cpath d='M15 44V21l12 14 9.5-11.5c1.5-3 4.5-4.5 7.5-4 4 .6 6.5 3.8 6 7.6-.5 3.2-3 5-6.3 5.7v4.2' fill='none' stroke='%23ff4a1c' stroke-width='5.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='43.7' cy='44' r='2.9' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; --paper: #fbf8ef; --pencil: #3b3a3d; --red: #d3261c; --print: #4c6d93; --ink: #29282b; --them: #716e74;
+  --hand: "Gochi Hand", "Comic Sans MS", cursive; --text: "Patrick Hand", "Comic Sans MS", cursive; }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html, body { height: 100%; }
+body { background: var(--paper); color: var(--ink); font: 20px/28px var(--text); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2.5px solid var(--print); outline-offset: 2px; border-radius: 8px; }
+[hidden] { display: none !important; }
+
+/* The page of the exercise book */
+.page { container-type: inline-size; position: relative; height: 100%; max-width: 480px; margin: auto; padding: 0 14px 0 36px; display: flex; flex-direction: column;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='28'%3E%3Cpath d='M1 0v28' stroke='%23ec9a96' stroke-width='1.4'/%3E%3C/svg%3E") 25px 0 repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M0 27.5h28' stroke='%23a9c6e3'/%3E%3C/svg%3E") 0 76px / 28px 28px, var(--paper); overflow: hidden auto; }
+section { flex: 1; display: flex; flex-direction: column; }
+header { display: flex; gap: 16px; padding: 14px 0 4px; font-size: 16px; color: var(--print); flex: none; }
+header > * { display: flex; align-items: baseline; gap: 8px; min-height: 40px; }
+header button { flex: 1; text-align: left; }
+header b { font: 25px/30px var(--hand); color: var(--pencil); border-bottom: 1.5px dotted var(--print); padding: 0 4px; min-width: 48px; white-space: nowrap; }
+header button b { flex: 1; max-width: 150px; }
+.go { display: block; min-height: 54px; width: 100%; max-width: 268px; margin: 0 auto; border-radius: 27px; background: #111110; color: #fff; font-size: 22px; flex: none; }
+.txt { min-height: 44px; padding: 0 14px; align-self: center; flex: none; }
+.gap { flex: 1 1 0; }
+.pen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* Start page */
+#menu { padding-top: 24px; }
+h1 { font: 46px/56px var(--hand); color: var(--pencil); }
+#menu p { padding-bottom: 22px; }
+.level { position: relative; display: flex; justify-content: space-between; align-items: center; width: 100%; height: 62px; padding: 0 18px; margin-bottom: 22px; font-size: 17px; color: var(--print); flex: none; }
+.level b { font: 31px/40px var(--hand); color: var(--pencil); }
+#carry { margin: 18px auto 0; }
+#menu #count { padding: 18px 0 0; font-size: 18px; text-align: center; }
+
+/* Playing: the grid is a pencil drawing with 81 buttons on top */
+.grid { position: relative; width: min(100%, 55dvh); aspect-ratio: 1; margin: 10px auto 0; flex: none; background: var(--paper); display: grid; grid-template: repeat(9, 1fr) / repeat(9, 1fr); container-type: inline-size; }
+.grid button { position: relative; font: 7.6cqw/1 var(--text); color: var(--print); display: grid; place-items: center; }
+.grid .mine { font: 8cqw/1 var(--hand); color: var(--pencil); }
+.grid .near { background: #e6eef5; } .grid .same { background: #ccdcea; } .grid .shade { background: #fdeeb8; } .grid .sel { background: #ffe27a; }
+.grid .bad { color: var(--red); }
+.grid .bad svg { position: absolute; inset: 4%; width: 92%; height: 92%; overflow: visible; }
+.grid small { position: absolute; inset: 5% 4%; width: 92%; height: 90%; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; font: 3.5cqw/1 var(--text); color: var(--them); }
+.grid :focus-visible { outline-offset: -2px; z-index: 1; }
+#clue { min-height: 58px; font-size: 18px; line-height: 22px; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; flex: none; }
+#pad { display: grid; grid-template-columns: repeat(5, 1fr); flex: none; }
+#pad button { height: clamp(42px, 7.2dvh, 55px); font: 42px/1 var(--hand); color: var(--pencil); }
+#pad button.full { opacity: .22; }
+#pad [data-n="0"] { font: 18px/1 var(--text); color: var(--print); }
+#pad button:active { color: var(--red); }
+.tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; padding-top: 10px; flex: none; }
+.tools button { position: relative; min-height: 46px; font-size: 19px; }
+#notes, #help { flex: 1 1 40%; max-width: 150px; }
+#notes[aria-pressed=true] { background: #ffe27a; }
+#undo { flex: 0 0 100%; font-size: 18px; color: var(--print); }
+#undo:disabled { opacity: .45; cursor: default; }
+
+/* Solved */
+#done { text-align: center; }
+#verdict { width: 100%; height: 130px; flex: 0 1 130px; min-height: 60px; }
+#done .go { margin-top: 18px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+footer { flex: none; text-align: center; font: 500 12px/1 system-ui, sans-serif; }
+footer a { color: var(--print); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 10px; }
+footer svg { width: 22px; height: 22px; }
+
+@media (min-width: 620px) and (min-height: 620px) {
+  body { background: #ff4a1c; display: grid; place-items: center; }
+  .page { width: 430px; height: min(100% - 32px, 860px); border-radius: 14px; box-shadow: 0 24px 60px #7a1c0066; }
+}
+@media (max-height: 640px) { header { padding-top: 2px; } .go { min-height: 48px; } #menu { padding-top: 4px; } #menu p { padding-bottom: 12px; } .level { margin-bottom: 14px; height: 56px; }
+  .grid { width: min(100%, 50dvh); margin-top: 6px; } #clue { min-height: 46px; } #pad button { height: 38px; font-size: 34px; }
+  .tools { flex-wrap: nowrap; padding-top: 4px; } .tools button { min-height: 42px; font-size: 17px; } #undo { flex: 0 0 56px; } #done .go { margin-top: 6px; } #answer { width: 34dvh; } #verdict { flex-basis: 90px; } }
+@media (max-height: 540px) { #clue { font-size: 16px; line-height: 19px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section id="menu">
+    <h1>Sudoku</h1>
+    <p>Every row, every column and every box gets 1 to 9, once each.</p>
+    <div id="levels"></div>
+    <button class="go" id="carry"></button>
+    <p id="count"></p>
+  </section>
+
+  <section id="play" hidden>
+    <header><button aria-label="Back to the start page">Level <b id="level"></b></button><div>Left <b id="left"></b></div></header>
+    <div class="grid" id="grid"></div>
+    <p id="clue" aria-live="polite"></p>
+    <div id="pad"></div>
+    <div class="tools">
+      <button id="notes" aria-pressed="false">Small notes</button>
+      <button id="help"><span id="helpText">Give me a clue</span></button>
+      <button id="undo">Undo</button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <header><button aria-label="Back to the start page">Level <b id="dlevel"></b></button><div>Left <b>0</b></div></header>
+    <div class="grid" id="answer" aria-hidden="true"></div>
+    <svg id="verdict" viewBox="60 505 270 110" role="img" aria-label="Correct!"></svg>
+    <p id="sum"></p>
+    <button class="go" id="next">Next puzzle</button>
+    <button class="txt" id="change">Change the level</button>
+  </section>
+  <footer><a href="https://tma1998.github.io/games/"><svg viewBox="8 12 48 40" aria-hidden="true"><path d="M15 44V21l12 14 9.5-11.5c1.5-3 4.5-4.5 7.5-4 4 .6 6.5 3.8 6 7.6-.5 3.2-3 5-6.3 5.7v4.2" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="43.7" cy="44" r="2.9" fill="currentColor"/></svg>Mako II</a></footer>
+</main>
+<script src="puzzles.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+<!-- Cookieless visit counter -->
+<script data-goatcounter="https://makoii.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
