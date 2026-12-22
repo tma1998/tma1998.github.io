@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games · Mako II</title>
-<meta name="description" content="Free classic games to play when you're bored. Start with Hangman, drawn in pencil like the back of a school exercise book. No sound, no sign-up.">
+<meta name="description" content="Free classic games to play when you're bored. Hangman and Name, Place, Animal, Thing, drawn like a school exercise book. No sound, no sign-up.">
 <link rel="canonical" href="https://tma1998.github.io/games/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tma1998.github.io/games/">
@@ -27,6 +27,8 @@
 .game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px 56px; align-items: center; }
 .game h2 { font-size: clamp(30px, 3.4vw, 44px); margin: 44px 0 12px; padding-top: 36px; border-top: 2px solid var(--ink); }
 .game p { max-width: 32em; font-size: 17px; }
+.game + .game { margin-top: 72px; }
+.game + .game h2 { margin-top: 0; }
 .pages { display: flex; justify-content: center; }
 .pages img { width: 46%; max-width: 300px; height: auto; border-radius: 14px; box-shadow: 0 22px 44px rgba(60,10,0,.35); }
 .pages img:first-child { transform: rotate(-5deg) translate(4%, 2%); }
@@ -36,6 +38,7 @@
   .games { padding: 104px 0 56px; display: block; }
   .game { grid-template-columns: minmax(0, 1fr); }
   .game h2 { margin-top: 28px; padding-top: 28px; }
+  .game + .game { margin-top: 56px; }
 }
 </style>
 </head>
@@ -74,11 +77,22 @@
           <h2>Hangman</h2>
           <p>Straight from the back of your exercise book. Read the clue, guess the letters, and save the man before the drawing is finished.</p>
           <a class="btn black" href="hangman/">Play Hangman <span aria-hidden="true">→</span></a>
-          <p class="more">More games are on the way.</p>
         </div>
         <div class="pages">
           <img src="../images/games/hangman-play.png" width="740" height="1400" alt="Hangman in the middle of a game, drawn in pencil on a ruled exercise book page">
           <img src="../images/games/hangman-win.png" width="740" height="1400" alt="A solved word with the man standing free and a red tick from the teacher">
+        </div>
+      </article>
+      <article class="game">
+        <div>
+          <h2>Name, Place, Animal, Thing</h2>
+          <p>One letter, four words. Play the computer, or pass the phone to a friend. Every word is checked in the dictionary, so there is nothing to argue about.</p>
+          <a class="btn black" href="name-place-animal-thing/">Play Name, Place, Animal, Thing <span aria-hidden="true">→</span></a>
+          <p class="more">More games are on the way.</p>
+        </div>
+        <div class="pages">
+          <img src="../images/games/npat-play.png" width="740" height="1400" loading="lazy" alt="The letter M and four lines to fill in: name, place, animal and thing">
+          <img src="../images/games/npat-marks.png" width="740" height="1400" loading="lazy" alt="A marked page with the points for each word in red pen">
         </div>
       </article>
     </div>
