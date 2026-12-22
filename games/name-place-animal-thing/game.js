@@ -31,6 +31,54 @@ function knows(kind, w) {
   return false;
 }
 
+/* ---------- Online dictionary, for words the lists do not have ----------
+   Things: FreeDictionaryAPI.com, which serves Wiktionary. Names and places: Wikidata. Animals: both.
+   Only the word itself is sent. */
+const LANGS = ['en', 'sn', 'nd', 'zu', 'xh']; // English, Shona, Ndebele, Zulu, Xhosa
+const BEAST = /^(?:[\w'-]+,? ){0,6}(?:mammal|marsupial|primate|monkey|ape|rodent|antelope|deer|dog|cat|horse|cattle|cow|goat|sheep|pig|bird|fowl|fish|shark|reptile|snake|lizard|tortoise|turtle|frog|toad|amphibian|insect|beetle|moth|butterfly|ant|bee|wasp|fly|spider|scorpion|worm|snail|mollus[ck]|crustacean|crab|dinosaur|animal)s?\b/i;
+const TAXON = /^(?:[\w'-]+,? ){0,3}(?:species|genus|family|breed|subspecies|order) of (?:[\w'-]+,? ){0,4}(?:mammal|marsupial|primate|monkey|rodent|antelope|bird|fish|shark|reptile|snake|lizard|turtle|frog|amphibian|insect|beetle|moth|butterfly|ant|bee|fly|arachnid|spider|worm|mollus[ck]|gastropod|crustacean|animal|dog|cat|horse|cattle|goat|sheep|pig)s?\b/i;
+const SPOT = /^(?:[\w'-]+,? ){0,5}(?:town|city|village|hamlet|suburb|township|neighbou?rhood|settlement|municipality|commune|locality|community|ward|parish|district|province|state|county|region|country|nation|territory|continent|capital|island|islands|archipelago|river|stream|lake|dam|reservoir|waterfall|sea|bay|ocean|mountain|mountains|hill|volcano|valley|desert|peninsula|national park|airport)\b/i;
+const WORK = /\b(?:film|album|song|single|episode|novel|book|painting|game|series|band|magazine|newspaper|character|company|ship|club|team|racehorse|gene|journal|article)\b/i;
+const CALLED = /\b(?:given|first|family|last|male|female|unisex) name\b|\bsurname\b/i;
+const PERSON = /\((?:born |died |\d{4})|\b(?:footballer|player|cricketer|athlete|runner|swimmer|boxer|politician|actor|actress|singer|musician|rapper|writer|author|poet|journalist|artist|researcher|scientist|lawyer|model|coach|minister|activist)\b/i;
+
+async function ask(url) {
+  const r = await fetch(url, { referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(7000) });
+  if (!r.ok) throw r.status;
+  return r.json();
+}
+const wiktionary = async w => (await ask(`https://freedictionaryapi.com/api/v1/entries/all/${w}`)).entries
+  .filter(e => e.partOfSpeech === 'noun' && LANGS.includes(e.language.code) && e.senses.length)
+  .map(e => ({ en: e.language.code === 'en', text: e.senses[0].definition.replace(/^(?:\([^)]*\) *)+/, '') }));
+const wikidata = async w => (await ask(`https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=en&type=item&limit=30&search=${w}`)).search
+  .map(e => ({ exact: norm(e.match.text) === w, first: norm(e.match.text.split(' ')[0]) === w, text: e.description || '' }));
+const beast = d => {
+  const [, one] = d.text.match(/^plural of (\w+)/) || [];
+  return one ? KNOWN[2].has(norm(one)) : BEAST.test(d.text) || !d.en && KNOWN[2].has(norm(d.text.split(/[,;(]/)[0]));
+};
+async function lookUp(kind, w) {
+  if (kind === 3) return (await wiktionary(w)).some(d => !beast(d));
+  if (kind === 2 && (await wiktionary(w)).some(beast)) return true;
+  const found = (await wikidata(w)).filter(e => !WORK.test(e.text));
+  if (kind === 0) return found.some(e => e.exact && CALLED.test(e.text) || e.first && !e.exact && PERSON.test(e.text));
+  return found.some(e => e.exact && (kind === 1 ? SPOT : TAXON).test(e.text) || kind === 2 && e.exact && BEAST.test(e.text));
+}
+let looking = false;
+async function check() { // settles every 'look' into 'yes', 'no', or 'off' when the dictionary cannot be reached
+  if (looking || !G) return;
+  looking = true;
+  const game = G;
+  for (const r of game.rows) for (const p of [0, 1]) for (const k of [0, 1, 2, 3]) {
+    if (r.ok[p][k] !== 'look') continue;
+    const twin = p && same(r, k) && r.ok[0][k];
+    r.ok[p][k] = twin || await lookUp(k, norm(r.words[p][k])).then(y => y ? 'yes' : 'no', () => 'off');
+    if (G === game && G.open !== false && G.step === 'marks') show();
+    else save();
+  }
+  looking = false;
+  if (G !== game) check();
+}
+
 /* ---------- Saved progress (stays on this phone) ---------- */
 const KEY = 'mako-npat';
 let S = { duo: false, clock: false, bag: [], game: null };
@@ -89,10 +137,11 @@ function done() { // "Stop!"
   });
   r.words.forEach((ws, p) => ws.forEach((w, k) => {
     const n = norm(w);
-    r.ok[p][k] = !n ? 'blank' : n[0].toUpperCase() !== r.letter ? 'wrong' : knows(k, n) ? 'yes' : 'no';
+    r.ok[p][k] = !n ? 'blank' : n[0].toUpperCase() !== r.letter ? 'wrong' : knows(k, n) ? 'yes' : n.length < 2 ? 'no' : 'look';
   }));
   G.step = 'marks';
   show();
+  check();
 }
 const same = (r, k) => norm(r.words[0][k]) === norm(r.words[1][k]);
 const mark = (r, p, k) => r.ok[p][k] !== 'yes' ? 0 : same(r, k) && r.ok[1 - p][k] === 'yes' ? 5 : 10;
@@ -163,18 +212,20 @@ function drawMarks() {
   $('mround').textContent = `${G.round + 1} of ${ROUNDS}`;
   $('mside').textContent = G.duo ? 'Points so far' : 'Points';
   $('mpoints').textContent = G.duo ? `${total(0)} – ${total(1)}` : total(0);
-  const score = (p, k) => `<em>${mark(r, p, k)}</em>`;
-  const word = (p, k) => { const w = tidy(r.words[p][k]); return `<i class="${p ? 'them' : ''} ${['wrong', 'no'].includes(r.ok[p][k]) ? 'no' : ''}" style="--n:${longest(w)}">${w || '–'}</i>`; };
+  const score = (p, k) => `<em>${r.ok[p][k] === 'look' ? '…' : mark(r, p, k)}</em>`;
+  const word = (p, k) => { const w = tidy(r.words[p][k]); return `<i class="${p ? 'them' : ''} ${['wrong', 'no', 'off'].includes(r.ok[p][k]) ? 'no' : ''}" style="--n:${longest(w)}">${w || '–'}</i>`; };
   $('marking').className = G.duo ? 'duo' : 'solo';
   $('marking').innerHTML = `<div class="who"><b${r.letter === 'G' ? ' style="font-family:var(--text)"' : ''}>${r.letter}</b><span>${me()}</span><span>${other()}</span></div>`
     + KINDS.map((k, i) => `<div class="mark"><span>${k}</span>${word(0, i)}${score(0, i)}${word(1, i)}${G.duo ? score(1, i) : '<span></span>'}</div>`).join('');
 
-  const notes = [], odd = [];
-  r.ok.forEach((o, p) => o.forEach((x, k) => { if (x === 'no') odd.push(tidy(r.words[p][k])); }));
-  if (odd.length) notes.push(odd.length > 1 ? `Not in the dictionary: ${[...new Set(odd)].join(', ')}.` : `${odd[0]} is not in the dictionary.`);
+  const notes = [], those = ok => [...new Set(r.ok.flatMap((o, p) => KINDS.map((_, k) => o[k] === ok && tidy(r.words[p][k])).filter(Boolean)))];
+  const look = those('look'), odd = those('no'), off = those('off');
+  if (look.length) notes.push(`Looking up ${look.join(', ')}…`);
+  if (odd.length) notes.push(odd.length > 1 ? `Not in the dictionary: ${odd.join(', ')}.` : `I could not find ${odd[0]} in the dictionary.`);
+  if (off.length) notes.push(`I need the internet to look up ${off.join(', ')}.`);
   const twin = KINDS.findIndex((_, k) => same(r, k) && r.ok[0][k] === 'yes');
   if (twin >= 0) notes.push(`You both said ${tidy(r.words[0][twin])}, so 5 points each.`);
-  const gap = KINDS.findIndex((_, k) => r.ok.some((o, p) => (G.duo || !p) && ['blank', 'wrong', 'no'].includes(o[k])));
+  const gap = KINDS.findIndex((_, k) => r.ok.some((o, p) => (G.duo || !p) && ['blank', 'wrong', 'no', 'off'].includes(o[k])));
   if (gap >= 0 && notes.length < 2) {
     const used = r.words.map(ws => norm(ws[gap])), ideas = BOOK[r.letter][gap].map(e => e.word).filter(w => !used.includes(norm(w))).slice(0, 3).map(w => gap > 1 ? w.toLowerCase() : w);
     if (ideas.length) notes.push(`For ${KINDS[gap]}, try ${ideas.length > 1 ? ideas.slice(0, -1).join(', ') + ' or ' + ideas.at(-1) : ideas[0]}.`);
@@ -231,5 +282,6 @@ addEventListener('resize', () => { if (!$('final').hidden) drawFinal(); });
 if (G && G.step === 'final') G = S.game = null;
 if (G) G.open = false; // an unfinished game waits behind "Carry on"
 show();
+check();
 document.fonts?.ready.then(() => { if (!$('final').hidden) drawFinal(); });
 }
