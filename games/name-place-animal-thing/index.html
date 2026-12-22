@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name, Place, Animal, Thing by Mako II</title>
+<meta name="claude:search" content="The school word game Name, Place, Animal, Thing, also known as Stop, Scattergories or Categories, on a pencilled exercise book page. The player gets a letter, writes four words that start with it, and is marked against the computer or a friend on the same phone. Five letters a game.">
+<meta name="description" content="Name, Place, Animal, Thing, the way you played it at school. Against the computer or a friend. Free, silent, no sign-up.">
+<link rel="canonical" href="https://tma1998.github.io/games/name-place-animal-thing/">
+<meta property="og:title" content="Name, Place, Animal, Thing by Mako II">
+<meta property="og:description" content="One letter, four words. Play the computer or a friend. Free, silent, no sign-up.">
+<meta property="og:image" content="https://tma1998.github.io/images/games/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf8ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23111110'/%3E%3Cpath d='M15 44V21l12 14 9.5-11.5c1.5-3 4.5-4.5 7.5-4 4 .6 6.5 3.8 6 7.6-.5 3.2-3 5-6.3 5.7v4.2' fill='none' stroke='%23ff4a1c' stroke-width='5.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='43.7' cy='44' r='2.9' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; --paper: #fbf8ef; --pencil: #3b3a3d; --red: #d3261c; --print: #4c6d93; --ink: #29282b; --them: #716e74;
+  --hand: "Gochi Hand", "Comic Sans MS", cursive; --text: "Patrick Hand", "Comic Sans MS", cursive; }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html, body { height: 100%; }
+body { background: var(--paper); color: var(--ink); font: 20px/28px var(--text); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2.5px solid var(--print); outline-offset: 2px; border-radius: 8px; }
+[hidden] { display: none !important; }
+
+/* The page of the exercise book */
+.page { container-type: inline-size; position: relative; height: 100%; max-width: 480px; margin: auto; padding: 0 14px 0 36px; display: flex; flex-direction: column;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='28'%3E%3Cpath d='M1 0v28' stroke='%23ec9a96' stroke-width='1.4'/%3E%3C/svg%3E") 25px 0 repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M0 27.5h28' stroke='%23a9c6e3'/%3E%3C/svg%3E") 0 76px / 28px 28px, var(--paper); overflow: hidden auto; }
+section { flex: 1; display: flex; flex-direction: column; }
+header { display: flex; gap: 16px; padding: 14px 0 4px; font-size: 16px; color: var(--print); flex: none; }
+header > * { display: flex; align-items: baseline; gap: 8px; min-height: 40px; }
+header button { flex: 1; text-align: left; }
+header b { font: 25px/30px var(--hand); color: var(--pencil); border-bottom: 1.5px dotted var(--print); padding: 0 4px; min-width: 48px; white-space: nowrap; }
+header button b { flex: 1; max-width: 150px; }
+.go { display: block; min-height: 54px; width: 100%; max-width: 268px; margin: 0 auto; border-radius: 27px; background: #111110; color: #fff; font-size: 22px; flex: none; }
+.txt { min-height: 44px; padding: 0 14px; align-self: center; flex: none; }
+.gap { flex: 1 1 0; }
+.pen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* Start page */
+#menu { padding-top: 24px; }
+h1 { font: 44px/56px var(--hand); color: var(--pencil); }
+#menu h1 { font-size: clamp(38px, 12cqw, 46px); }
+#menu p { padding: 0 0 28px; }
+#menu .go { margin-bottom: 14px; }
+#menu .txt { display: flex; align-items: center; gap: 8px; }
+#menu .by { padding: 12px 0 0; font-size: 15px; line-height: 20px; text-align: center; color: var(--them); text-wrap: balance; } .by a { color: inherit; }
+#clock b { font: 24px/28px var(--hand); color: var(--pencil); }
+
+/* Playing */
+#big { display: flex; justify-content: center; align-items: center; gap: 22px; flex: 1 1 0; min-height: 64px; max-height: 140px; font-size: 23px; }
+#big b { position: relative; height: 100%; aspect-ratio: 1.12; display: grid; place-items: center; font: min(92px, 11.5dvh)/1 var(--hand); color: var(--pencil); }
+#lines { flex: none; }
+#lines button { display: flex; align-items: flex-end; width: 100%; height: clamp(40px, 6.8dvh, 56px); text-align: left; }
+#lines span { width: 76px; flex: none; color: var(--print); padding-bottom: 2px; }
+#lines b { flex: 1; font: 31px/38px var(--hand); color: var(--pencil); border-bottom: 2px solid var(--pencil); height: 40px; padding: 0 8px; white-space: nowrap; overflow: hidden; }
+#lines [aria-pressed=true] b { border-bottom-width: 3.5px; }
+#lines [aria-pressed=true] b::after { content: ""; display: inline-block; width: 2.5px; height: 26px; margin-left: 3px; vertical-align: -3px; background: var(--red); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+#clue { min-height: 50px; line-height: 24px; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; flex: none; }
+.row { display: flex; justify-content: center; }
+.row button { width: 10%; max-width: 40px; height: clamp(42px, 6.4dvh, 54px); font: 30px/1 var(--hand); color: var(--pencil); }
+.row .del { width: 15%; max-width: 60px; font: 18px/1 var(--text); color: var(--print); }
+.row button:active { color: var(--red); }
+.row .g { font-family: var(--text); }
+#rows { margin-bottom: 8px; flex: none; }
+
+/* Handing the phone over */
+#pass { justify-content: center; text-align: center; gap: 20px; }
+
+/* Marking */
+.who, .mark { display: grid; grid-template-columns: 58px minmax(0, 1fr) 46px minmax(0, 1fr) 0; gap: 0 4px; align-items: end; }
+.duo .who, .duo .mark { grid-template-columns: 54px minmax(0, 1fr) 38px minmax(0, 1fr) 38px; }
+.who { color: var(--print); padding-top: 10px; }
+.who b { font: 42px/44px var(--hand); color: var(--pencil); }
+.who span:nth-child(2) { grid-column: 2 / 4; }
+.mark { min-height: clamp(48px, 8.4dvh, 66px); border-bottom: 2px solid var(--pencil); padding-bottom: 3px; }
+.mark > span { color: var(--print); font-size: 18px; }
+.mark i { font: min(27px, 57cqw / var(--n))/1.12 var(--hand); color: var(--pencil); padding-bottom: 3px; }
+.duo .mark i { font-size: min(27px, 49cqw / var(--n)); }
+.mark i.them { color: var(--them); }
+.solo .mark i.them { padding-left: 8px; } .solo .who span:last-child { padding-left: 8px; }
+.mark i.no { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2.5px; }
+.mark em { font: 28px/32px var(--hand); color: var(--red); text-align: center; transform: rotate(-6deg); }
+#notes { padding: 10px 0; text-align: center; min-height: 76px; text-wrap: balance; }
+#total { display: flex; justify-content: center; align-items: center; gap: 26px; color: var(--red); padding: 4px 0 14px; }
+#total > div { display: flex; align-items: center; gap: 12px; } #total small { font-size: 18px; line-height: 20px; }
+#total b { position: relative; width: 88px; height: 70px; display: grid; place-items: center; font: 44px/1 var(--hand); transform: rotate(-6deg); }
+
+/* Final score */
+#final h1 { font-size: 30px; padding-top: 14px; }
+#sheet { position: relative; flex: none; margin-top: 6px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
+th { height: 32px; font-weight: 400; font-size: 16px; color: var(--print); }
+td { height: clamp(36px, 6.2dvh, 52px); line-height: 1; overflow: hidden; }
+th:first-child, td:first-child { width: 10%; font: 26px/1 var(--hand); color: var(--pencil); }
+th:last-child, td:last-child { width: 12%; font: 23px/1 var(--hand); color: var(--red); }
+td.no { color: var(--red); text-decoration: line-through; }
+#sums { display: flex; justify-content: space-around; padding-top: 10px; }
+#sums button { display: grid; min-width: 120px; color: var(--print); border-radius: 10px; }
+#sums b { font: 46px/48px var(--hand); color: var(--pencil); }
+#sums [aria-pressed=true] span { text-decoration: underline; text-underline-offset: 4px; }
+#verdict { height: 92px; flex: 0 1 92px; min-height: 56px; width: 100%; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+footer { flex: none; text-align: center; font: 500 12px/1 system-ui, sans-serif; }
+footer a { color: var(--print); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 10px; }
+footer svg { width: 22px; height: 22px; }
+
+@media (min-width: 620px) and (min-height: 620px) {
+  body { background: #ff4a1c; display: grid; place-items: center; }
+  .page { width: 430px; height: min(100% - 32px, 860px); border-radius: 14px; box-shadow: 0 24px 60px #7a1c0066; }
+}
+@media (max-height: 620px) { #menu { padding-top: 8px; } #menu p { padding-bottom: 16px; } #menu .by { padding-top: 4px; } header { padding-top: 4px; } #clue { min-height: 48px; } #total b { height: 54px; } .go { min-height: 48px; }
+  .row button { height: 38px; } #lines button { height: 36px; } #lines b { height: 36px; line-height: 34px; font-size: 28px; }
+  .mark { min-height: 42px; } .who { padding-top: 0; } #notes { min-height: 60px; padding: 6px 0; } #total { padding: 0 0 8px; }
+  #final h1 { padding-top: 2px; line-height: 44px; } td { height: 32px; } #sums { padding-top: 4px; } #sums b { font-size: 38px; line-height: 38px; } }
+@media (prefers-reduced-motion: reduce) { #lines b::after { animation: none !important; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section id="menu">
+    <h1>Name, Place, Animal, Thing</h1>
+    <p>You get a letter. Write a name, a place, an animal and a thing that start with it. Five letters and the marks are added up.</p>
+    <button class="go" id="carry">Carry on</button>
+    <button class="go" id="solo">Play the computer</button>
+    <button class="go" id="duo">Play a friend</button>
+    <button class="txt" id="clock"></button>
+    <div class="gap"></div>
+    <p class="by">Words are checked with <a href="https://freedictionaryapi.com">FreeDictionaryAPI.com</a>, <a href="https://en.wiktionary.org">Wiktionary</a> and <a href="https://www.wikidata.org">Wikidata</a>.</p>
+  </section>
+
+  <section id="play" hidden>
+    <header><button aria-label="Back to the start page">Round <b id="round"></b></button><div><span id="side"></span> <b id="points"></b></div></header>
+    <div id="big"><span id="turn">Your letter is</span><b><span id="letter"></span><svg class="pen" id="ring" viewBox="0 0 120 106" preserveAspectRatio="none" aria-hidden="true"></svg></b></div>
+    <div id="lines"></div>
+    <p id="clue" aria-live="polite"></p>
+    <div id="rows"></div>
+    <button class="go" id="stop">Stop! I am done</button>
+    <button class="txt" id="help">Give me a clue</button>
+  </section>
+
+  <section id="pass" hidden>
+    <h1 id="passTo"></h1><p>No peeking at the other answers.</p>
+    <button class="go" id="ready">I have the phone</button>
+  </section>
+
+  <section id="marks" hidden>
+    <header><button aria-label="Back to the start page">Round <b id="mround"></b></button><div><span id="mside"></span> <b id="mpoints"></b></div></header>
+    <div id="marking"></div>
+    <p id="notes"></p>
+    <div class="gap"></div>
+    <div id="total"></div>
+    <button class="go" id="next"></button>
+    <div style="height:14px;flex:none"></div>
+  </section>
+
+  <section id="final" hidden>
+    <h1>Final score</h1>
+    <div id="sheet"></div>
+    <div id="sums"></div>
+    <svg id="verdict" viewBox="60 505 270 110" role="img"></svg>
+    <div class="gap"></div>
+    <button class="go" id="again">Play again</button>
+    <button class="txt" id="home">Change how you play</button>
+  </section>
+  <footer><a href="https://tma1998.github.io/games/"><svg viewBox="8 12 48 40" aria-hidden="true"><path d="M15 44V21l12 14 9.5-11.5c1.5-3 4.5-4.5 7.5-4 4 .6 6.5 3.8 6 7.6-.5 3.2-3 5-6.3 5.7v4.2" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="43.7" cy="44" r="2.9" fill="currentColor"/></svg>Mako II</a></footer>
+</main>
+<script src="words.js"></script>
+<script src="lists.js"></script>
+<script src="game.js"></script>
+<!-- Cookieless visit counter -->
+<script data-goatcounter="https://makoii.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
