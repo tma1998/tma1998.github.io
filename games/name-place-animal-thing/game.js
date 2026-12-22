@@ -21,7 +21,7 @@ function knows(kind, w) {
   const K = KNOWN[kind], tries = [w];
   if (/s$/.test(w)) tries.push(w.slice(0, -1), w.replace(/es$/, ''), w.replace(/ies$/, 'y'), w.replace(/ves$/, 'f'), w.replace(/ves$/, 'fe'));
   if (tries.some(t => K.has(t))) return true;
-  if (w.length < 6) return false;
+  if (w.length < 6 || KNOWN.some(o => o.has(w))) return false;
   // a long word may have one letter missing, extra, wrong or swapped, but not the first one
   for (let i = 1; i <= w.length; i++) {
     const a = w.slice(0, i), b = w.slice(i);
@@ -42,8 +42,13 @@ const WORK = /\b(?:film|album|song|single|episode|novel|book|painting|game|serie
 const CALLED = /\b(?:given|first|family|last|male|female|unisex) name\b|\bsurname\b/i;
 const PERSON = /\((?:born |died |\d{4})|\b(?:footballer|player|cricketer|athlete|runner|swimmer|boxer|politician|actor|actress|singer|musician|rapper|writer|author|poet|journalist|artist|researcher|scientist|lawyer|model|coach|minister|activist)\b/i;
 
-async function ask(url) {
-  const r = await fetch(url, { referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(7000) });
+async function ask(url, again = true) {
+  const r = await fetch(url, { signal: AbortSignal.timeout(7000) });
+  if (r.status === 429 && again) { // asked too quickly, so wait as long as they say
+    const wait = Math.min(+r.headers.get('Retry-After') || 5, 15);
+    await new Promise(f => setTimeout(f, wait * 1000));
+    return ask(url, false);
+  }
   if (!r.ok) throw r.status;
   return r.json();
 }
@@ -57,7 +62,7 @@ const beast = d => {
   return one ? KNOWN[2].has(norm(one)) : BEAST.test(d.text) || !d.en && KNOWN[2].has(norm(d.text.split(/[,;(]/)[0]));
 };
 async function lookUp(kind, w) {
-  if (kind === 3) return (await wiktionary(w)).some(d => !beast(d));
+  if (kind === 3) return !KNOWN[2].has(w) && (await wiktionary(w)).some(d => !beast(d));
   if (kind === 2 && (await wiktionary(w)).some(beast)) return true;
   const found = (await wikidata(w)).filter(e => !WORK.test(e.text));
   if (kind === 0) return found.some(e => e.exact && CALLED.test(e.text) || e.first && !e.exact && PERSON.test(e.text));
