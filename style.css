@@ -52,6 +52,7 @@ p { margin: 0 0 1em; }
 .nav nav a:not(.pill) { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .25s; padding: 4px 0; }
 .nav nav a:not(.pill):hover { background-size: 100% 2px; }
 .pill { background: var(--ink); color: #fff; padding: 11px 20px; border-radius: 999px; }
+@media (max-width: 920px) { .nav nav { gap: 14px; font-size: 15px; } .nav nav .pill { padding: 11px 14px; white-space: nowrap; } }
 .menu { display: none; align-items: center; gap: 10px; background: none; border: 0; font: 600 16px var(--body); color: var(--ink); min-height: 44px; cursor: pointer; }
 .menu span, .menu span::before { display: block; width: 22px; height: 2px; background: currentColor; position: relative; transition: transform .25s; }
 .menu span { box-shadow: 0 -7px 0 currentColor; }
