@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hangman by Mako II</title>
-<meta name="claude:search" content="A Hangman word game drawn in pencil on a school exercise book page. The player picks a subject, guesses letters on a handwritten keyboard, and sees an interesting fact after each word. Seven wrong letters finish the drawing. Silent, with no timer.">
+<meta name="claude:search" content="A Hangman word game drawn in pencil on a school exercise book page. The player picks a subject, reads a clue, guesses letters on a handwritten keyboard, and sees an interesting fact after each word. Seven wrong letters finish the drawing. Silent, with no timer.">
 <meta name="description" content="Hangman, the way you played it at the back of your exercise book. Free, silent, no sign-up.">
 <meta name="theme-color" content="#fbf8ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23111110'/%3E%3Cpath d='M15 44V21l12 14 9.5-11.5c1.5-3 4.5-4.5 7.5-4 4 .6 6.5 3.8 6 7.6-.5 3.2-3 5-6.3 5.7v4.2' fill='none' stroke='%23ff4a1c' stroke-width='5.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='43.7' cy='44' r='2.9' fill='%23fff'/%3E%3C/svg%3E">
@@ -43,13 +43,14 @@ header b { font: 25px/30px var(--hand); color: var(--pencil); border-bottom: 1.5
 .low { flex: none; display: grid; margin-top: 6px; }
 .low > * { grid-area: 1/1; }
 #keys { text-align: center; }
-#left { min-height: 28px; }
+#clue { font-size: 22px; text-wrap: balance; }
+#left { min-height: 28px; font-size: 17px; color: var(--print); }
 .row { display: flex; justify-content: center; }
 .row button { width: 10%; max-width: 40px; height: clamp(44px, 7.4dvh, 60px); font: 31px/1 var(--hand); color: var(--pencil); position: relative; }
 .row button:disabled { cursor: default; }
 .row svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .row .bad { color: #97948f; }
-#hint { margin: 6px auto 0; min-height: 46px; padding: 6px 26px; border: 2px solid var(--pencil); border-radius: 10px 14px 9px 13px / 13px 9px 14px 10px; }
+#hint { margin: 6px auto 0; min-height: 46px; padding: 6px 14px; white-space: nowrap; border: 2px solid var(--pencil); border-radius: 10px 14px 9px 13px / 13px 9px 14px 10px; }
 #hint:disabled { border-style: dashed; opacity: .7; cursor: default; }
 
 #end { display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; gap: 4px; }
@@ -76,7 +77,7 @@ h1 { font: 46px/56px var(--hand); color: var(--pencil); }
   body { background: #ff4a1c; display: grid; place-items: center; }
   .page { width: 430px; height: min(100% - 32px, 860px); border-radius: 14px; box-shadow: 0 24px 60px #7a1c0066; }
 }
-@media (max-height: 620px) { header { padding-top: 6px; } #mark { height: 54px; } .row button { height: 44px; } #art { min-height: 110px; } }
+@media (max-height: 620px) { header { padding-top: 6px; } #mark { height: 54px; } .row button { height: 44px; } #art { min-height: 70px; } }
 @media (prefers-reduced-motion: reduce) { #art .new path { animation: none; stroke-dashoffset: 0; } }
 </style>
 </head>
@@ -97,7 +98,7 @@ h1 { font: 46px/56px var(--hand); color: var(--pencil); }
     <svg id="art" viewBox="30 98 312 222" role="img" aria-label="The hangman drawing"></svg>
     <div id="word" role="img"></div>
     <div class="low">
-      <div id="keys"><p id="left"></p><div id="rows"></div><button id="hint"></button></div>
+      <div id="keys"><p id="clue"></p><p id="left"></p><div id="rows"></div><button id="hint"></button></div>
       <div id="end" hidden><p id="fact"></p><svg id="mark" viewBox="60 505 270 110" role="img"></svg>
         <button class="go" id="next">Next word</button><button class="txt" id="change">Change subject</button></div>
     </div>

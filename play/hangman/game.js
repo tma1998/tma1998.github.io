@@ -4,8 +4,8 @@ const MAX = 7, ANY = 'Anything';
 
 /* ---------- Words ---------- */
 const LIST = Object.entries(WORDS).flatMap(([sub, text]) => text.trim().split('\n').map(l => {
-  const [lvl, word, fact] = l.split('|');
-  return { sub, lvl: +lvl, word, fact };
+  const [lvl, word, clue, fact] = l.split('|');
+  return { sub, lvl: +lvl, word, clue, fact };
 }));
 const BY = Object.fromEntries(LIST.map(w => [w.word, w]));
 const inSub = sub => sub === ANY ? LIST : LIST.filter(w => w.sub === sub);
@@ -123,6 +123,7 @@ function play(sub) {
   save();
   $('menu').hidden = true; $('game').hidden = false;
   render();
+  $('say').textContent = `Clue: ${BY[C.word].clue}`;
   if (again) $('left').textContent = 'You have seen every word here. Starting again.';
 }
 
@@ -136,6 +137,7 @@ function render(fresh) {
   $('word').innerHTML = parts.map((p, k) => `<span>${[...p].map((l, i) => `<i style="--t:${(i * 7 + k) % 5 * .8 - 1.6}deg" class="${got(l) ? '' : 'miss'} ${l === 'G' ? 'g' : ''}">${got(l) || over ? l : ''}</i>`).join('')}</span>`).join('');
   $('word').setAttribute('aria-label', over ? C.word : [...C.word].map(l => l === ' ' ? 'space' : got(l) ? l : 'blank').join(', '));
 
+  $('clue').textContent = BY[C.word].clue;
   $('keys').hidden = over; $('end').hidden = !over;
   if (over) {
     $('fact').textContent = BY[C.word].fact;
@@ -145,7 +147,7 @@ function render(fresh) {
   const more = MAX - n;
   $('left').textContent = more === 1 ? 'Last chance!' : `${more} wrong guesses left`;
   $('hint').disabled = C.hint || more === 1;
-  $('hint').textContent = C.hint ? 'Hint used' : more === 1 ? 'Too late for a hint' : 'Hint (costs one wrong)';
+  $('hint').textContent = C.hint ? 'Letter used' : more === 1 ? 'Too late to show a letter' : 'Show a letter (costs one wrong)';
   document.querySelectorAll('#rows button').forEach((b, i) => {
     const l = b.dataset.l, hit = C.word.includes(l) && got(l), miss = C.tried.includes(l) && !hit;
     b.disabled = hit || miss; b.className = (miss ? 'bad ' : '') + (l === 'G' ? 'g' : '');
