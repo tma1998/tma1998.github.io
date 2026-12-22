@@ -89,7 +89,7 @@ function done() { // "Stop!"
   });
   r.words.forEach((ws, p) => ws.forEach((w, k) => {
     const n = norm(w);
-    r.ok[p][k] = !n ? 'blank' : n[0].toUpperCase() !== r.letter ? 'wrong' : knows(k, n) ? 'yes' : 'ask';
+    r.ok[p][k] = !n ? 'blank' : n[0].toUpperCase() !== r.letter ? 'wrong' : knows(k, n) ? 'yes' : 'no';
   }));
   G.step = 'marks';
   show();
@@ -163,17 +163,18 @@ function drawMarks() {
   $('mround').textContent = `${G.round + 1} of ${ROUNDS}`;
   $('mside').textContent = G.duo ? 'Points so far' : 'Points';
   $('mpoints').textContent = G.duo ? `${total(0)} – ${total(1)}` : total(0);
-  const score = (p, k) => r.ok[p][k] === 'ask' ? `<button class="ask" data-p="${p}" data-k="${k}" aria-label="${tidy(r.words[p][k])}: tap if it is right">Right?</button>` : `<em>${mark(r, p, k)}</em>`;
-  const word = (p, k) => { const w = tidy(r.words[p][k]); return `<i class="${p ? 'them' : ''} ${r.ok[p][k] === 'wrong' ? 'no' : ''}" style="--n:${longest(w)}">${w || '–'}</i>`; };
+  const score = (p, k) => `<em>${mark(r, p, k)}</em>`;
+  const word = (p, k) => { const w = tidy(r.words[p][k]); return `<i class="${p ? 'them' : ''} ${['wrong', 'no'].includes(r.ok[p][k]) ? 'no' : ''}" style="--n:${longest(w)}">${w || '–'}</i>`; };
   $('marking').className = G.duo ? 'duo' : 'solo';
   $('marking').innerHTML = `<div class="who"><b${r.letter === 'G' ? ' style="font-family:var(--text)"' : ''}>${r.letter}</b><span>${me()}</span><span>${other()}</span></div>`
     + KINDS.map((k, i) => `<div class="mark"><span>${k}</span>${word(0, i)}${score(0, i)}${word(1, i)}${G.duo ? score(1, i) : '<span></span>'}</div>`).join('');
 
-  const notes = [], asked = r.ok.flat().includes('ask');
-  if (asked) notes.push('I do not know every word. Tap "Right?" if yours is right.');
+  const notes = [], odd = [];
+  r.ok.forEach((o, p) => o.forEach((x, k) => { if (x === 'no') odd.push(tidy(r.words[p][k])); }));
+  if (odd.length) notes.push(odd.length > 1 ? `Not in the dictionary: ${[...new Set(odd)].join(', ')}.` : `${odd[0]} is not in the dictionary.`);
   const twin = KINDS.findIndex((_, k) => same(r, k) && r.ok[0][k] === 'yes');
   if (twin >= 0) notes.push(`You both said ${tidy(r.words[0][twin])}, so 5 points each.`);
-  const gap = KINDS.findIndex((_, k) => r.ok.some((o, p) => (G.duo || !p) && ['blank', 'wrong'].includes(o[k])));
+  const gap = KINDS.findIndex((_, k) => r.ok.some((o, p) => (G.duo || !p) && ['blank', 'wrong', 'no'].includes(o[k])));
   if (gap >= 0 && notes.length < 2) {
     const used = r.words.map(ws => norm(ws[gap])), ideas = BOOK[r.letter][gap].map(e => e.word).filter(w => !used.includes(norm(w))).slice(0, 3).map(w => gap > 1 ? w.toLowerCase() : w);
     if (ideas.length) notes.push(`For ${KINDS[gap]}, try ${ideas.length > 1 ? ideas.slice(0, -1).join(', ') + ' or ' + ideas.at(-1) : ideas[0]}.`);
@@ -210,7 +211,6 @@ on('lines', d => select(+d.i));
 on('help', help);
 on('stop', done);
 on('ready', () => { G.step = 'play'; show(); });
-on('marking', d => { if (d.k) { row().ok[d.p][d.k] = 'yes'; show(); } });
 on('next', () => { if (G.round < ROUNDS - 1) return nextRound(); G.step = 'final'; page = 0; show(); });
 on('sums', d => { page = +d.p; drawFinal(); });
 on('again', () => start(G.duo));
