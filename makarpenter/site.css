@@ -51,7 +51,7 @@ input[type=range]::-webkit-slider-runnable-track { height: 2px; background: curr
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -12px; border-radius: 50%; background: var(--yellow); border: 0 } input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); border: 0 }
 
 .play { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--pale); cursor: pointer } .play video { width: 100% } .pic .play, .pic .play video { height: 100% } .pic .play video { object-fit: cover }
-.play i { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px; border-radius: 50%; background: #fff; transition: opacity .2s } .play i::after { content: ''; position: absolute; left: 26px; top: 21px; border: solid transparent; border-width: 11px 0 11px 17px; border-left-color: var(--red) } .play.on i { opacity: 0 }
+.play i { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px; border-radius: 50%; background: #fff; box-shadow: 0 2px 18px #0003; transition: opacity .2s } .play i::after { content: ''; position: absolute; left: 26px; top: 21px; border: solid transparent; border-width: 11px 0 11px 17px; border-left-color: var(--red) } .play.on i { opacity: 0 }
 section.s { padding-block: var(--gap) }
 .top { padding-block: clamp(40px, 6vw, 88px) clamp(40px, 5vw, 72px) } .top .lead { margin-top: 22px; color: var(--soft) }
 .intro { display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: clamp(36px, 5vw, 72px) }
@@ -112,3 +112,13 @@ dialog .ctl { grid-template-columns: 1fr auto auto; gap: 20px 40px; padding: 24p
 @media (max-width: 900px) { .open main, .cap { grid-template-columns: minmax(0, 1fr) } .open > img { object-position: 34% 50% } .wide img { height: 72vw } .grid.cards { grid-template-columns: minmax(0, 1fr); gap: 34px } .show { background: #fff; padding-bottom: 66px } .show img { max-height: none } .x:not(.prev):not(.next) { top: 10px; right: 10px } dialog .ctl .btn { width: 100% } }
 .three.gapd { margin-bottom: clamp(56px, 7vw, 112px) } footer small { font-size: 15px; opacity: .75; width: 100% }
 @media (max-width: 700px) { .open::before { background: linear-gradient(180deg, #1a100bb8 0, #1a100b33 22%, #1a100b59 40%, #1a100bc2 60%, #1a100bea 100%) } }
+
+/* questions, videos, latest posts */
+.qa { border-top: 1px solid var(--line) } .qa details { border-bottom: 1px solid var(--line) } .qa summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 24px; cursor: pointer; list-style: none } .qa summary::-webkit-details-marker { display: none } .qa h2 { font-size: clamp(20px, 1.9vw, 25px); letter-spacing: -.01em; line-height: 1.25 }
+.qa summary::after { content: ''; flex: none; width: 11px; height: 11px; margin-right: 6px; border: solid var(--red); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform .2s } .qa [open] summary::after { transform: translateY(3px) rotate(225deg) } .qa summary:hover h2 { color: var(--red) } .qa p { max-width: 40em; padding-bottom: 28px }
+#quote { align-items: start } .ways { list-style: none; margin-top: 12px } .ways li { border-top: 1px solid var(--line); padding-block: 13px } .ways li:last-child { border-bottom: 1px solid var(--line) }
+.reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px } .reels .play video, .one .play video { aspect-ratio: 9 / 16 } .reels figcaption { font: 400 21px/1.2 Outfit, sans-serif; margin-top: 16px } .one { width: 100%; max-width: 400px; margin-inline: auto }
+.feeds { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start } .feed { background: #fff; min-height: 220px; display: grid; place-items: center; padding: 24px } .feed iframe { border: 0; max-width: 100% } .feed.on { display: block; padding: 0 }
+@media (min-width: 901px) and (max-width: 1180px) { .head, .head nav { gap: 20px } .head .logo img { height: 38px } }
+@media (max-width: 900px) { .feeds { grid-template-columns: minmax(0, 1fr) } .reels { grid-template-columns: repeat(3, 72vw); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px } .reels figure { scroll-snap-align: start } }
+@media (min-width: 600px) and (max-width: 900px) { .reels { grid-template-columns: repeat(3, 40vw) } }
