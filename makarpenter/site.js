@@ -27,7 +27,7 @@ for (const b of $$('[data-feed]')) b.onclick = () => {
 
 for (const a of $$('[data-social]')) { const u = LINKS[a.dataset.social]; if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; } else if (a.classList.contains('btn')) { a.textContent = 'Opening soon'; a.setAttribute('aria-disabled', 'true'); } }
 
-for (const b of $$('.play')) { const m = $('video', b); b.onclick = () => (m.paused ? m.play() : m.pause()); for (const n of ['play', 'pause']) m.addEventListener(n, () => { b.classList.toggle('on', !m.paused); b.setAttribute('aria-label', (m.paused ? 'Play the video: ' : 'Pause the video: ') + b.dataset.name); }); }
+for (const b of $$('.play')) { const m = $('video', b); b.onclick = () => { if (!m.paused) { m.pause(); return; } for (const o of $$('.play video')) if (o !== m) o.pause(); m.play(); }; for (const n of ['play', 'pause']) m.addEventListener(n, () => { b.classList.toggle('on', !m.paused); b.setAttribute('aria-label', (m.paused ? 'Play the video: ' : 'Pause the video: ') + b.dataset.name); }); }
 
 // the designs page: a wall of pictures, and one large picture that opens over it
 { const view = $('#view');
