@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account | Mak'arpenter</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Outfit;src:url(../fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--red:#b3161d;--ink:#1d1f22;--soft:#eff0f1;--muted:#5a5f66;--line:#dcdee1;--ok:#11734b;--warn:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+header{border-bottom:1px solid var(--line)}
+.in{max-width:960px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.top{display:flex;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap}
+.top a.logo{display:flex;gap:10px;align-items:center;text-decoration:none;margin-inline-end:auto}
+.top img{height:42px;width:auto}
+.btn{min-height:44px;padding:0 18px;border-radius:3px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,tr.row:focus-visible{outline:3px solid #f5b014;outline-offset:2px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;color:var(--muted);padding:12px 14px;font-weight:600;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--ink);border-color:var(--red)}
+main.in{padding-top:28px;padding-bottom:64px}
+.card{max-width:440px;margin:6vh auto;background:var(--soft);border-radius:3px;padding:28px}
+.card h1{font-size:30px;margin-bottom:8px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #cfccc6;border-radius:3px;background:#fff;font-size:16px}
+textarea{min-height:120px}
+.msg{margin-top:12px;font-size:15px}.msg.err{color:var(--warn)}.msg.ok{color:var(--ok)}
+.hello{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;margin-bottom:28px}
+@media(max-width:720px){.hello{grid-template-columns:minmax(0,1fr)}}
+.big{background:var(--red);color:#fff;border-radius:3px;padding:24px}
+.big .num{font:400 clamp(40px,8vw,60px)/1 Outfit,sans-serif;margin:8px 0}
+.facts{display:grid;gap:10px}
+.fact{background:var(--soft);border-radius:3px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px}
+.fact b{font:400 20px Outfit,sans-serif}
+h2{font-size:24px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-size:13px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:end;white-space:nowrap}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--soft)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--soft);white-space:nowrap}
+.pill.good{color:var(--ok)}.pill.bad{color:var(--warn)}
+.empty{color:var(--muted)}
+.hint{color:var(--muted);font-size:14px}
+.doc{border:1px solid var(--line);border-radius:3px;padding:clamp(18px,4vw,40px);margin-top:12px}
+.doc .dh{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:4px solid var(--red);padding-bottom:14px;margin-bottom:18px}
+.doc .dh a{display:flex;gap:10px;align-items:center;text-decoration:none}
+.doc .dh img{height:46px;width:auto}
+.doc .meta{text-align:end;color:var(--muted);font-size:14px}.doc .meta b{display:block;color:var(--ink);font:400 20px Outfit,sans-serif}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font-size:14px;margin-bottom:18px}
+.two h3{font:600 13px Figtree;color:var(--muted);margin-bottom:4px}
+.det{font-size:13px;color:var(--muted)}
+.tot td{font-weight:700;font-size:17px;border-bottom:0}
+.foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer{background:var(--ink);color:#c9c7c2;padding:18px 0;font-size:14px}
+footer .in{display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:12px}.stack td:empty{display:none}.two{grid-template-columns:minmax(0,1fr)}.doc .meta{text-align:start}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="in top">
+    <a class="logo" href="../index.html"><img src="../img/logo.svg" width="196" height="42" alt="Mak'arpenter, home"></a>
+    <button class="btn" id="out" hidden>Sign out</button>
+  </div>
+  <div class="in"><nav id="nav" hidden>
+    <button data-v="home" class="on">Overview</button><button data-v="quotes">Quotes</button><button data-v="invoices">Invoices</button><button data-v="receipts">Receipts</button><button data-v="statement">Statement</button><button data-v="send">Send us a message</button>
+  </nav></div>
+</header>
+
+<main class="in" id="main">
+  <form class="card" id="login" novalidate>
+    <h1>Your account</h1>
+    <p class="hint">See your quotes, invoices, receipts and statement.</p>
+    <label for="code">Account code</label>
+    <input id="code" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="MA-XXXX" required>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <div class="bar"><button class="btn red" type="submit" id="go">Open my account</button></div>
+    <p class="msg" id="lmsg" role="status"></p>
+    <p class="hint">Forgot your details, or no account yet? Ask us on <a href="https://wa.me/263774759835?text=Hello%20Mak%27arpenter%2C%20it%20is%20about%20my%20account." target="_blank" rel="noopener">WhatsApp</a> or by <a href="mailto:tinashemako.tm@gmail.com?subject=My%20account">email</a>.</p>
+  </form>
+  <div id="app" hidden></div>
+</main>
+
+<footer><div class="in"><a href="../index.html">Back to the site</a><a href="https://wa.me/263774759835?text=Hello%20Mak%27arpenter%2C%20it%20is%20about%20my%20account." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:tinashemako.tm@gmail.com">Email</a><a href="tel:+263774759835">Call</a></div></footer>
+
+<script>
+{
+const ACCESS_KEY='a3eb4270-8989-492d-9fc3-cbc304f82dcc';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=n=>'$'+(Math.round((+n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:(n%1)?2:0,maximumFractionDigits:2});
+const pd=s=>{const m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const fd=s=>{const d=pd(s);return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):esc(s)};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const norm=s=>String(s||'').trim().toUpperCase().replace(/\s+/g,'');
+let A=null,view='home';
+const MK=()=>{try{return JSON.parse(localStorage.getItem('mkp-sent-'+A.code)||'{}')}catch{return{}}};
+const mark=(no,t)=>{try{const m=MK();m[no]=t;localStorage.setItem('mkp-sent-'+A.code,JSON.stringify(m))}catch{}};
+
+async function sha(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function open(code,pw){
+  const r=await fetch('data/'+(await sha(code))+'.json',{cache:'no-store'});
+  if(!r.ok)throw new Error('nf');
+  const e=await r.json();
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.salt),iterations:e.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv)},key,b64(e.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+try{const c=new URLSearchParams(location.search).get('c')||localStorage.getItem('mkp-code');if(c)$('code').value=c}catch{}
+$('login').addEventListener('submit',async ev=>{
+  ev.preventDefault();const code=norm($('code').value),pw=$('pw').value.trim();
+  if(!code||!pw){$('lmsg').textContent='Please type your account code and password.';$('lmsg').className='msg err';return}
+  $('go').disabled=true;$('lmsg').textContent='Opening your account…';$('lmsg').className='msg';
+  try{A=await open(code,pw);try{localStorage.setItem('mkp-code',code)}catch{}
+    $('pw').value='';$('login').hidden=true;$('app').hidden=false;$('nav').hidden=false;$('out').hidden=false;show('home');
+  }catch{$('lmsg').textContent='That account code and password don\'t match. Ask us on WhatsApp if you need them reset.';$('lmsg').className='msg err'}
+  finally{$('go').disabled=false}
+});
+$('out').addEventListener('click',()=>{A=null;$('app').innerHTML='';$('app').hidden=true;$('nav').hidden=true;$('out').hidden=true;$('login').hidden=false});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+
+function table(h,rows,go,numCols=[]){
+  if(!rows.length)return'<p class="empty">Nothing here yet.</p>';
+  return`<table class="stack"><thead><tr>${h.map((x,i)=>`<th class="${numCols.includes(i)?'n':''}">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${go?` class="row" tabindex="0" data-go="${esc(go[ri])}"`:''}>${r.map((c,i)=>`<td data-l="${esc(h[i])}" class="${numCols.includes(i)?'n':''}">${c&&c.html?c.html:esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+const pill=(s,no)=>{const m=no&&MK()[no];const open=/sent|open|waiting/i.test(s||'');return{html:m&&open?`<span class="pill good">${esc(m)}</span>`:`<span class="pill ${/paid|accept/i.test(s)?'good':/overdue|expired/i.test(s)?'bad':''}">${esc(s)}</span>`}};
+function owing(){return A.invoices.reduce((s,i)=>s+(+i.balance||0),0)}
+function lines(){
+  const L=[...A.invoices.map(i=>({d:i.date,ref:i.no,what:(i.type?i.type+': ':'')+(i.description||'Invoice'),dr:+i.amount||0,cr:0,go:'inv:'+i.no})),...A.payments.map(p=>({d:p.date,ref:p.no,what:'Payment, '+(p.method||''),dr:0,cr:+p.usd||0,go:'rcpt:'+p.no}))].sort((a,b)=>(pd(a.d)||0)-(pd(b.d)||0));
+  let bal=0;L.forEach(l=>{bal+=l.dr-l.cr;l.bal=bal});return L;
+}
+function show(v){
+  view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  const app=$('app');
+  if(v==='home'){const o=owing();const openQ=A.quotes.filter(q=>/sent|open|waiting/i.test(q.status)&&!MK()[q.no]&&!(pd(q.valid_until)&&pd(q.valid_until)<new Date(new Date().toDateString())));
+    app.innerHTML=`<div class="hello"><div class="big"><div>Hello ${esc(A.name)}</div><div class="num">${usd(o)}</div><div>${o>0?'is due on your account':'Nothing to pay right now. Thank you!'}</div></div>
+    <div class="facts"><div class="fact"><span>Quotes</span><b>${A.quotes.length}</b></div><div class="fact"><span>Invoices</span><b>${A.invoices.length}</b></div><div class="fact"><span>Paid so far</span><b>${usd(A.payments.reduce((s,p)=>s+(+p.usd||0),0))}</b></div></div></div>
+    ${openQ.length?'<h2>Waiting for your answer</h2>'+table(['Quote','Date','For','Valid until'],openQ.map(q=>[q.no,fd(q.date),q.service,fd(q.valid_until)]),openQ.map(q=>'quote:'+q.no))+'<div style="height:24px"></div>':''}
+    <h2>Statement</h2>${stmt()}<p class="hint">Updated ${fd(A.updated)}. Tap any line to open it.</p>`}
+  if(v==='quotes')app.innerHTML='<h2>Your quotes</h2>'+table(['Quote','Date','For','Status'],A.quotes.map(q=>[q.no,fd(q.date),q.service,pill(q.status,q.no)]),A.quotes.map(q=>'quote:'+q.no));
+  if(v==='invoices')app.innerHTML='<h2>Your invoices</h2>'+table(['Invoice','Date','For','Amount','Still due'],A.invoices.map(i=>[i.no,fd(i.date),i.type||i.description,usd(i.amount),{html:(+i.balance>0?usd(i.balance):'<span class="pill good">Paid</span>')}]),A.invoices.map(i=>'inv:'+i.no),[3,4]);
+  if(v==='receipts')app.innerHTML='<h2>Your receipts</h2>'+table(['Receipt','Date','Paid by','Amount'],A.payments.map(p=>[p.no,fd(p.date),p.method,(p.currency&&p.currency!=='USD'?p.currency+' '+p.amount+' = ':'')+usd(p.usd)]),A.payments.map(p=>'rcpt:'+p.no),[3]);
+  if(v==='statement'){app.innerHTML=docHead('Statement','Account '+A.code,A.updated,'')+'<p class="hint">Tap a line to open that invoice or receipt.</p>'+stmt()+`<table><tr class="tot"><td>Balance due</td><td class="n">${usd(Math.max(0,owing()))}</td></tr></table>`+docFoot()+'</div>'}
+  if(v==='send')sendForm();
+  app.querySelectorAll('[data-go]').forEach(r=>{const f=()=>doc(r.dataset.go);r.addEventListener('click',f);r.addEventListener('keydown',e=>{if(e.key==='Enter')f()})});
+  scrollTo({top:0});
+}
+function stmt(){const L=lines();return table(['Date','Ref','Details','Charged','Paid','Balance'],L.map(l=>[fd(l.d),l.ref,l.what,l.dr?usd(l.dr):'',l.cr?usd(l.cr):'',usd(l.bal)]),L.map(l=>l.go),[3,4,5])}
+const B={url:'https://tma1998.github.io/makarpenter/',email:'tinashemako.tm@gmail.com',tel:'+263774759835'};
+function docHead(title,no,date,extra){
+  return`<div class="doc"><div class="dh"><a href="${B.url}"><img src="../img/logo.svg" width="215" height="46" alt="Mak\'arpenter"></a><div class="meta"><b>${esc(title)}</b>${esc(no)}<br>${fd(date)}${extra?'<br>'+extra:''}</div></div>
+  <div class="two"><div><h3>From</h3>Mak'arpenter<br>Woodwork design, Harare, Zimbabwe<br><a href="mailto:${B.email}">${B.email}</a><br><a href="${B.url}">tma1998.github.io/makarpenter</a></div><div><h3>For</h3><b>${esc(A.name)}</b>${A.business?'<br>'+esc(A.business):''}${A.location?'<br>'+esc(A.location):''}<br>Account ${esc(A.code)}</div></div>`;
+}
+function docFoot(){return`<div class="foot">Cash, EcoCash, InnBucks, bank transfer or international payment. Prices in US dollars. <a href="${B.url}">tma1998.github.io/makarpenter</a></div>`}
+function doc(go){
+  const[t,...r]=go.split(':');const id=r.join(':');let h='',actions='';
+  if(t==='quote'){const q=A.quotes.find(x=>x.no===id);if(!q)return;const opt=/option/i.test(q.mode);
+    h=docHead('Quotation',q.no,q.date,'Valid until '+fd(q.valid_until))+(q.intro?`<p>${esc(q.intro)}</p>`:'')+`<p class="det">If something here does not suit you, tell us and we will change it.</p>`+
+      table(['',opt?'Option':'Item','Price'],q.items.map((it,i)=>[opt?'Option '+(i+1):String(i+1).padStart(2,'0'),{html:'<b>'+esc(it.title)+'</b><div class="det">'+esc(it.detail)+'</div>'},typeof it.price==='number'?usd(it.price):String(it.price??'')]),null,[2])+
+      (!opt&&q.amount?`<table><tr class="tot"><td>Total</td><td class="n">${usd(q.amount)}</td></tr></table>`:'')+docFoot()+'</div>';
+    const done=/accept|won|declin|lost|expir|closed/i.test(q.status||'');const past=pd(q.valid_until)&&pd(q.valid_until)<new Date(new Date().toDateString());
+    actions=done?`<span class="pill ${/accept|won/i.test(q.status)?'good':'bad'}" style="align-self:center">${esc(q.status)}</span><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`
+      :past?`<span class="pill bad" style="align-self:center">Expired</span><button class="btn red" data-send="Request a change|${esc(q.no)}">Ask for an updated quote</button>`
+      :MK()[q.no]?`<span class="pill good" style="align-self:center">${esc(MK()[q.no])}: we will confirm</span><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`
+      :`<button class="btn red" data-send="Accept a quote|${esc(q.no)}">${opt?'Choose an option':'Accept this quote'}</button><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`}
+  if(t==='inv'){const i=A.invoices.find(x=>x.no===id);if(!i)return;
+    h=docHead('Invoice',i.no,i.date,i.due_date?'Due '+fd(i.due_date):'')+table(['Details','Amount'],[[{html:'<b>'+esc(i.type||'Invoice')+'</b><div class="det">'+esc(i.description)+(i.quote?' · Quote '+esc(i.quote):'')+'</div>'},usd(i.amount)]],null,[1])+`<table><tr><td>Paid so far</td><td class="n">${usd(i.paid)}</td></tr><tr class="tot"><td>Still due</td><td class="n">${usd(i.balance)}</td></tr></table>`+docFoot()+'</div>';
+    actions=+i.balance>0?`<button class="btn red" data-send="I've made a payment|${esc(i.no)}">Tell us I've paid</button>`:''}
+  if(t==='rcpt'){const p=A.payments.find(x=>x.no===id);if(!p)return;
+    h=docHead('Receipt',p.no,p.date,'')+table(['Details','Amount'],[[{html:'<b>Payment received, thank you</b><div class="det">'+esc(p.method)+(p.invoice?' · for invoice '+esc(p.invoice):'')+'</div>'},(p.currency&&p.currency!=='USD'?esc(p.currency)+' '+esc(p.amount)+' = ':'')+usd(p.usd)]],null,[1])+docFoot()+'</div>'}
+  $('app').innerHTML=`<button class="btn" id="back">← Back</button>${h}<div class="bar">${actions}</div>`;
+  $('back').addEventListener('click',()=>show(view));
+  $('app').querySelectorAll('[data-send]').forEach(b=>b.addEventListener('click',()=>{const[k,ref]=b.dataset.send.split('|');sendForm(k,ref)}));
+  scrollTo({top:0});
+}
+function sendForm(kind='Ask a question',ref=''){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='send'));
+  const docs=[...A.quotes.map(q=>q.no),...A.invoices.map(i=>i.no),...A.payments.map(p=>p.no)];
+  const kinds=['Accept a quote',"I've made a payment",'My space and sizes','Ask a question','Request a change','Something else'];
+  const DET=[['d_what','What is the space for?',''],['d_width','Width of the space',''],['d_height','Height',''],['d_must','What must fit in it?',''],['d_look','Wood, colours or a design you like',''],['d_where','Where is it?',A.location||'']];
+  const subj=encodeURIComponent(`Files for my account ${A.code} (${A.name})`);
+  const body=encodeURIComponent(`Hello Mak\'arpenter,\n\nHere are my files (photos, sketches or documents).\n\nAccount: ${A.code}\nName: ${A.name}\n`);
+  $('app').innerHTML=`<iframe name="fsink" id="fsink" title="Upload" hidden></iframe><form class="card" id="sf" novalidate style="margin:0 auto" method="POST" enctype="multipart/form-data" action="https://formsubmit.co/${B.email}" target="fsink"><div id="fsh"></div><h1 style="font-size:26px">Send us a message</h1><p class="hint">This goes straight to our email.</p>
+   <label for="sk">What is it about?</label><select id="sk">${kinds.map(k=>`<option${k===kind?' selected':''}>${esc(k)}</option>`).join('')}</select>
+   <div id="detf" hidden>${DET.map(([id,l,v])=>`<label for="${id}">${esc(l)}</label><input id="${id}" value="${esc(v)}">`).join('')}</div>
+   <div id="docf"><label for="sd">Which document?</label><select id="sd"><option value="">None</option>${docs.map(d=>`<option${d===ref?' selected':''}>${esc(d)}</option>`).join('')}</select></div>
+   <label for="sm" id="sml">Your message</label><textarea id="sm" placeholder="For a payment, include how you paid and the reference number. For a quote, say which option you'd like."></textarea>
+   <label for="sf1">Attach pictures or documents (optional, up to 10 MB in total)</label><input type="file" id="sf1" name="attachment" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip">
+   <p class="hint" id="fsz"></p>
+   <label for="sr">How should we answer you? (email or WhatsApp number)</label><input id="sr" value="${esc(A.email||A.phone||'')}">
+   <input type="checkbox" id="bot" tabindex="-1" autocomplete="off" style="display:none">
+   <div class="bar"><button class="btn red" type="submit" id="sb">Send</button></div><p class="msg" id="smsg" role="status"></p></form>
+   <p class="hint" style="max-width:440px;margin:16px auto 0;text-align:center">Files too big? <a href="mailto:${B.email}?subject=${subj}&body=${body}">Email them</a> to ${B.email} with your account code ${esc(A.code)} in the subject, or send them on <a href="https://wa.me/263774759835?text=Hello%20Mak%27arpenter%2C%20it%20is%20about%20my%20account." target="_blank" rel="noopener">WhatsApp</a>.</p>`;
+  const sync=()=>{const det=$('sk').value==='My space and sizes';$('detf').hidden=!det;$('docf').hidden=det;$('sml').textContent=det?'Anything else we should know?':'Your message';$('sm').placeholder=det?'For example: a sink, a plug, a window or a beam that must stay where it is.':"For a payment, include how you paid and the reference number. For a quote, say which option you'd like."};
+  $('sk').addEventListener('change',sync);sync();
+  const fsize=()=>[...$('sf1').files].reduce((t,f)=>t+f.size,0);
+  $('sf1').addEventListener('change',()=>{const n=$('sf1').files.length,mb=fsize()/1048576;$('fsz').textContent=n?`${n} file${n>1?'s':''}, ${mb.toFixed(1)} MB${mb>10?', too big, please remove some or email them':''}`:'';$('fsz').style.color=mb>10?'var(--warn)':''});
+  $('sf').addEventListener('submit',async e=>{e.preventDefault();if($('bot').checked)return;
+    const det=$('sk').value==='My space and sizes';const m=$('sm').value.trim();
+    if(!m&&!(det&&DET.some(([id])=>$(id).value.trim()))){$('smsg').textContent='Please write a short message.';$('smsg').className='msg err';return}
+    const sb=$('sb');if(sb.disabled)return;sb.disabled=true;$('smsg').textContent='Sending…';$('smsg').className='msg';
+    const reply=$('sr').value.trim();
+    const data={access_key:ACCESS_KEY,subject:`Mak'arpenter account: ${A.name} (${A.code}) · ${$('sk').value}${!det&&$('sd').value?' · '+$('sd').value:''}`,from_name:"Mak'arpenter accounts",'1. Client':A.name+(A.business?' · '+A.business:''),'2. Account':A.code,'3. About':$('sk').value};
+    if(det)DET.forEach(([id,l],i)=>{data[`${4+i}. ${l}`]=$(id).value.trim()||'Not given'});else data['4. Document']=$('sd').value||'None';
+    data[det?'12. Anything else':'5. Message']=m||'Not given';data[det?'13. Reply to':'6. Reply to']=reply||'Not given';
+    const post=d=>fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'failed')});
+    if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(reply))data.replyto=reply;
+    const done=()=>{if($('sk').value==='Accept a quote'&&$('sd').value)mark($('sd').value,'Acceptance sent');if($('sk').value==="I've made a payment"&&$('sd').value)mark($('sd').value,'Payment reported');
+      $('sf').querySelectorAll('textarea,#detf input').forEach(x=>x.value='');$('sf1').value='';$('fsz').textContent='';$('smsg').textContent='Sent. Thank you! We will check it and confirm.';$('smsg').className='msg ok'};
+    if($('sf1').files.length){
+      if(fsize()>10485760){$('smsg').textContent='Your files are over 10 MB. Please remove some, or email them.';$('smsg').className='msg err';sb.disabled=false;return}
+      const h=$('fsh');h.innerHTML='';const add=(k,v)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;h.appendChild(i)};
+      add('_subject',data.subject);add('_captcha','false');add('_template','table');if(data.replyto)add('_replyto',data.replyto);
+      Object.entries(data).forEach(([k,v])=>{if(!/^(access_key|subject|from_name|replyto)$/.test(k))add(k,v)});
+      $('fsink').onload=()=>{clearTimeout(slow);sb.disabled=false;done()};$('smsg').textContent='Uploading your files… this can take a minute or two. Please keep this page open.';$('sf').submit();
+      const slow=setTimeout(()=>{if(sb.disabled)$('smsg').textContent='Still uploading… almost there. Please keep this page open.'},90000);return}
+    try{try{await post(data)}catch(err){if(!data.replyto)throw err;delete data.replyto;await post(data)}
+      done()}
+    catch{$('smsg').textContent='Sorry, that didn\'t go through. Your message is still here, so please try again in a moment, or use WhatsApp.';$('smsg').className='msg err'}
+    finally{sb.disabled=false}});
+  scrollTo({top:0});
+}
+}
+</script>
+</body>
+</html>

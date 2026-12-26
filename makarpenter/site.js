@@ -4,12 +4,30 @@ const TEL = '263774759835', MAIL = 'tinashemako.tm@gmail.com';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// visits are counted without cookies (GoatCounter); these are the taps worth knowing about
+const count = (name) => { try { window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) { /* counter blocked or not loaded */ } };
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a, .play'); if (!a) return;
+  if (a.matches('.play')) { if (!$('video', a).paused) count('video-' + $('video', a).getAttribute('src').replace(/^v\/|\.mp4$/g, '')); return; }
+  const u = a.href || '';
+  if (a.id === 'by-wa') { if (!e.defaultPrevented) count('design-request-whatsapp'); }
+  else if (u.includes('wa.me')) count('tap-whatsapp'); else if (u.startsWith('tel:')) count('tap-call'); else if (u.startsWith('mailto:')) count('tap-email');
+  else if (u.includes('tiktok.com')) count('tap-tiktok'); else if (u.includes('facebook.com')) count('tap-facebook');
+});
+
+// the latest posts load only when somebody asks for them
+for (const b of $$('[data-feed]')) b.onclick = () => {
+  const box = b.parentNode, w = Math.min(500, Math.floor(box.clientWidth)); box.classList.add('on'); count('show-posts-' + b.dataset.feed);
+  if (b.dataset.feed === 'facebook') box.innerHTML = `<iframe title="Mak'arpenter on Facebook" width="${w}" height="640" allow="encrypted-media" src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(LINKS.facebook)}&tabs=timeline&width=${w}&height=640&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false"></iframe>`;
+  else { box.innerHTML = `<blockquote class="tiktok-embed" cite="${LINKS.tiktok}" data-unique-id="makarpenter" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0"><section><a class="btn" target="_blank" rel="noopener" href="${LINKS.tiktok}">Open @makarpenter on TikTok</a></section></blockquote>`; const t = document.createElement('script'); t.async = true; t.src = 'https://www.tiktok.com/embed.js'; document.body.append(t); }
+};
+
 { const h = $('.head'), b = $('.menu'); b.onclick = () => { const o = h.classList.toggle('open'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Close' : 'Menu'; };
   h.addEventListener('keydown', (e) => { if (e.key === 'Escape' && h.classList.contains('open')) { b.click(); b.focus(); } }); }
 
 for (const a of $$('[data-social]')) { const u = LINKS[a.dataset.social]; if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; } else if (a.classList.contains('btn')) { a.textContent = 'Opening soon'; a.setAttribute('aria-disabled', 'true'); } }
 
-for (const b of $$('.play')) { const m = $('video', b); b.onclick = () => (m.paused ? m.play() : m.pause()); for (const n of ['play', 'pause']) m.addEventListener(n, () => { b.classList.toggle('on', !m.paused); b.setAttribute('aria-label', m.paused ? 'Play the video of the drinks cabinet opening' : 'Pause the video'); }); }
+for (const b of $$('.play')) { const m = $('video', b); b.onclick = () => { if (!m.paused) { m.pause(); return; } for (const o of $$('.play video')) if (o !== m) o.pause(); m.play(); }; for (const n of ['play', 'pause']) m.addEventListener(n, () => { b.classList.toggle('on', !m.paused); b.setAttribute('aria-label', (m.paused ? 'Play the video: ' : 'Pause the video: ') + b.dataset.name); }); }
 
 // the designs page: a wall of pictures, and one large picture that opens over it
 { const view = $('#view');
@@ -51,9 +69,10 @@ for (const b of $$('.play')) { const m = $('video', b); b.onclick = () => (m.pau
     const check = (mail) => { $('#reply-err').textContent = ''; const bad = [need('name', 'Please write your name.'), mail && need('reply', 'Please write a WhatsApp number or an email, so we can answer you.')].filter(Boolean); if (bad[0]) bad[0].focus(); return !bad[0]; };
     $('#by-wa').onclick = (e) => { if (!check(false)) return e.preventDefault(); e.currentTarget.href = `https://wa.me/${TEL}?text=${encodeURIComponent(text())}`; };
     f.onsubmit = async (e) => { e.preventDefault(); if (!check(true)) return; const b = $('#by-mail'); b.disabled = true; say.textContent = 'Sending…';
-      try { const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: 'a3eb4270-8989-492d-9fc3-cbc304f82dcc', subject: "Mak'arpenter: new design request", from_name: "Mak'arpenter website", botcheck: val('botcheck'), message: text() }) }), j = await r.json(); if (!r.ok || !j.success) throw 0; const to = val('reply'); f.reset(); say.textContent = `Sent. Thank you. We will answer you at ${to}.`; }
+      try { const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: 'a3eb4270-8989-492d-9fc3-cbc304f82dcc', subject: "Mak'arpenter: new design request", from_name: "Mak'arpenter website", botcheck: val('botcheck'), message: text() }) }), j = await r.json(); if (!r.ok || !j.success) throw 0; const to = val('reply'); f.reset(); count('design-request-sent'); say.textContent = `Sent. Thank you. We will answer you at ${to}.`; }
       catch { say.textContent = 'That did not send. '; const a = document.createElement('a'); a.href = `mailto:${MAIL}?subject=${encodeURIComponent('Design request')}&body=${encodeURIComponent(text())}`; a.textContent = 'Send it from your own email instead.'; say.append(a); }
       b.disabled = false; };
     const h = location.hash.slice(1), like = h.startsWith('like-') && window.NAMES && NAMES[h.slice(5)], k = like ? like[1] : h, r = k && $(`[name=for][data-k="${CSS.escape(k)}"]`); if (r) r.checked = true;
+    if (h === 'quote') $('#more').value = 'Please send me a quote. ';
     if (like) $('#more').value = `Something like your example "${like[0]}". `;
   } }
