@@ -15,14 +15,19 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tma1998.github.io/makarpenter/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="bar.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="start.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<div class="top" id="top"><div class="bar w"><a class="logo" href="index.html"><img src="img/logo-white.svg" width="215" height="46" alt="Mak'arpenter, home"></a>
-<nav aria-label="Help"><a href="what-you-get.html">What you get</a><a href="questions.html">Questions</a><a href="account/">Your account</a></nav><a class="btn y" href="index.html#designs">Shop the designs</a></div>
-<nav class="dep" aria-label="Shop by room"><a href="index.html#designs">All designs</a><a href="index.html#kitchen">Kitchens</a><a href="index.html#bedroom">Bedrooms and bathrooms</a><a href="index.html#living">Living rooms</a><a href="index.html#tables">Tables</a><a href="index.html#office">Offices</a><a href="index.html#shop">Shops</a><a href="index.html#mall">Mall kiosks</a><a href="index.html#places">Restaurants and bars</a><a href="index.html#outdoor">Gazebos and outdoors</a></nav></div>
+<div class="top" id="top">
+  <div class="bar w"><a class="logo" href="index.html"><img src="img/logo-white.svg" width="215" height="46" alt="Mak'arpenter, home"></a>
+    <form class="find" id="find" role="search" action="index.html"><label class="skip" for="q">Search the designs</label><input id="q" name="q" type="search" placeholder="Search: wardrobe, walnut, office" autocomplete="off"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></form>
+    <nav aria-label="Help"><a href="start.html" aria-current=page>Start a design</a><a href="what-you-get.html">What you get</a><a href="questions.html">Questions</a><a href="account/">Your account</a></nav>
+    <a class="btn y" id="to-list" href="index.html#list">Your list <b id="n">0</b></a></div>
+  <nav class="dep" id="dep" aria-label="Shop by room"><a href="index.html#designs">All designs</a><a href="index.html#kitchen">Kitchens</a><a href="index.html#bedroom">Bedrooms and bathrooms</a><a href="index.html#living">Living rooms</a><a href="index.html#tables">Tables</a><a href="index.html#office">Offices</a><a href="index.html#shop">Shops</a><a href="index.html#mall">Mall kiosks</a><a href="index.html#places">Restaurants and bars</a><a href="index.html#outdoor">Gazebos and outdoors</a><a class="m" href="start.html" aria-current=page>Start a design</a><a class="m" href="what-you-get.html">What you get</a><a class="m" href="questions.html">Questions</a><a class="m" href="account/">Your account</a></nav>
+</div>
 <main id="main">
 <form id="f" novalidate>
 <div class="w lead"><div><h1>Start a design</h1><p>Choose what we are designing, then fill in what you know. Tap a colour and the room changes with you. Leave any box empty and we will advise you.</p></div><p class="refno">Brief reference<b id="ref"></b></p></div>
@@ -53,8 +58,8 @@
 </div>
 <div class="see"><div class="stick"><canvas id="pic" width="1200" height="960" role="img"></canvas><div id="chosen"></div><div id="sofar" hidden><h3></h3><ul></ul></div><p id="cap"></p><p class="how">You see one picture here. You may receive two with your quotation, and you will receive three or more of your own room once you have paid.</p></div></div>
 </div></form></main>
-<footer><div class="w"><a class="logo" href="index.html"><img src="img/logo-white.svg" width="215" height="46" alt="Mak'arpenter, home"></a><nav aria-label="More"><a href="designs.html">Designs</a><a href="what-you-get.html">What you get</a><a href="about.html">About</a><a href="questions.html">Questions</a><a href="coming-soon.html">Coming soon</a><a href="follow.html">Follow us</a><a href="start.html">Start a design</a><a href="account/">Your account</a><a href="privacy.html">Privacy and cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Cancellations and refunds</a></nav><small>Room pictures are our own example designs.</small></div></footer>
-<script src="brief.js"></script><script src="fronts.js"></script><script src="start.js"></script>
+<footer><div class="w"><a class="logo" href="index.html"><img src="img/logo-white.svg" width="215" height="46" alt="Mak'arpenter, home"></a><nav aria-label="More"><a href="index.html#designs">Designs</a><a href="what-you-get.html">What you get</a><a href="about.html">About</a><a href="questions.html">Questions</a><a href="coming-soon.html">Coming soon</a><a href="follow.html">Follow us</a><a href="start.html" aria-current=page>Start a design</a><a href="account/">Your account</a><a href="privacy.html">Privacy and cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Cancellations and refunds</a></nav><small>Room pictures are our own example designs.</small></div></footer>
+<script src="bar.js"></script><script src="brief.js"></script><script src="fronts.js"></script><script src="start.js"></script>
 <script data-goatcounter="https://makarpenter.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

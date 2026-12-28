@@ -51,17 +51,16 @@ const by = (id) => P.find((p) => p[0] === id), src = (id) => (PIECE.includes(id)
 let dep = 'all', word = '', every = false, now = '', qty = 1, list = [];
 try { list = JSON.parse(localStorage.getItem('makarpenter-list') || '[]'); } catch (e) { /* private window */ }
 
-$('#dep').innerHTML = DEP.map(([k, n]) => `<a href="#${k === 'all' ? 'designs' : k}" data-k="${k}">${n}</a>`).join('');
 const show = () => {
   const q = word.toLowerCase(), hit = P.filter((p) => (dep === 'all' || p[2].split(' ').includes(dep)) && (!q || (p[1] + ' ' + (p[4] || A[p[0]]) + ' ' + p[2]).toLowerCase().includes(q))), cut = dep === 'all' && !q && !every ? hit.slice(0, 12) : hit;
   $('#dname').textContent = q ? `Designs with "${word}"` : DEP.find((d) => d[0] === dep)[1]; $('#count').textContent = hit.length + (hit.length === 1 ? ' design' : ' designs'); $('#all').parentNode.hidden = cut.length === hit.length;
   $('#grid').innerHTML = cut.map(([id, n, , s]) => `<li${PIECE.includes(id) ? '' : ' class="wide"'}><button class="card" type="button" data-open="${id}"><span class="im"><img src="${src(id)}" loading="lazy" decoding="async" alt="${esc(n)}, example design"></span><strong>${esc(n)}</strong><span class="p">${s ? `${mm(s[0])} mm wide` : 'Drawn to your room'}<i>Get a quotation</i></span></button></li>`).join('') || '<li class="none">No matching designs. Try another word, or start a design from your own sizes.</li>';
-  for (const a of document.querySelectorAll('#dep a')) { const on = a.dataset.k === dep && !q; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); if (on) { const d = $('#dep'); d.scrollLeft = a.offsetLeft - d.clientWidth / 2 + a.offsetWidth / 2; } } };
+  for (const a of document.querySelectorAll('#dep a[data-k]')) { const on = a.dataset.k === dep && !q; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); if (on) { const d = $('#dep'); d.scrollLeft = a.offsetLeft - d.clientWidth / 2 + a.offsetWidth / 2; } } };
 const toShop = () => $('#designs').scrollIntoView();
-$('#dep').onclick = (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); dep = a.dataset.k; word = $('#q').value = ''; show(); toShop(); try { history.replaceState(null, '', '#' + (dep === 'all' ? 'designs' : dep)); } catch (x) { /* preview */ } };
+$('#dep').onclick = (e) => { const a = e.target.closest('a[data-k]'); if (!a) return; e.preventDefault(); dep = a.dataset.k; word = $('#q').value = ''; show(); toShop(); try { history.replaceState(null, '', '#' + (dep === 'all' ? 'designs' : dep)); } catch (x) { /* preview */ } };
 $('#find').onsubmit = (e) => { e.preventDefault(); word = $('#q').value.trim(); dep = 'all'; show(); toShop(); };
 $('#all').onclick = () => { every = true; show(); };
-{ const h = location.hash.slice(1); if (DEP.some((d) => d[0] === h)) dep = h; show(); if (dep !== 'all' || h === 'designs') toShop(); }
+show();
 
 // one design, with its size and finish
 const item = $('#item'), drawer = $('#list');
@@ -81,3 +80,11 @@ const send = () => { const t = ["Hello Mak'arpenter, I would like a quotation fo
 function add(r) { list.push(r); rows(); drawer.showModal(); }
 $('#rows').onclick = (e) => { const b = e.target.closest('[data-out]'); if (b) { list.splice(+b.dataset.out, 1); rows(); } };
 $('#who').oninput = send; $('#ask').onchange = (e) => { if (e.target.value === 'A carpenter' && !picked('need')) $('[name=need]').checked = true; send(); }; $('#ask').onsubmit = (e) => e.preventDefault(); $('#open-list').onclick = () => drawer.showModal(); rows();
+$('#by-wa').addEventListener('click', () => { try { window.goatcounter.count({ path: 'design-request-whatsapp', title: 'design-request-whatsapp', event: true }); } catch (e) { /* counter blocked */ } });
+
+// addresses: #kitchen shows a room, #ksage opens one design, #list opens the list, #q-walnut (or ?q=walnut) searches
+const route = () => { const h = location.hash.slice(1), q = h.startsWith('q-') ? decodeURIComponent(h.slice(2)) : h ? '' : new URLSearchParams(location.search).get('q');
+  if (DEP.some((d) => d[0] === h) || h === 'designs') { dep = h === 'designs' ? 'all' : h; word = $('#q').value = ''; show(); toShop(); }
+  else if (by(h)) { toShop(); open(h); } else if (h === 'list') { if (!drawer.open) drawer.showModal(); }
+  else if (q) { word = $('#q').value = q.trim(); dep = 'all'; show(); toShop(); } };
+addEventListener('hashchange', route); route();
