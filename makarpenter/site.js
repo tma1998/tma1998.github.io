@@ -50,7 +50,7 @@ for (const b of $$('.play')) { const m = $('video', b); b.onclick = () => { if (
     };
     const here = (k) => { try { history.replaceState(null, '', k === 'all' ? location.pathname : '#' + k); } catch (e) { /* some previews do not allow it */ } };
     const go = (d) => { const id = near(d); here(id); show(id); };
-    const route = () => { const h = location.hash.slice(1); if (ids.includes(h)) { show(h); return; } if (view.open) view.close(); filter(cats.includes(h) ? h : cat); };
+    const route = () => { const h = location.hash.slice(1); if (h.startsWith('room-') && cats.includes(h.slice(5))) { if (view.open) view.close(); filter(h.slice(5)); return; } if (ids.includes(h)) { show(h); return; } if (view.open) view.close(); filter(cats.includes(h) ? h : cat); };
     view.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (ids.includes(location.hash.slice(1))) here(cat); const c = cards.find((q) => q.dataset.id === now); if (c && !c.hidden) c.focus({ preventScroll: true }); now = ''; });
     view.addEventListener('click', (e) => { if (e.target === view) view.close(); });
     view.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
