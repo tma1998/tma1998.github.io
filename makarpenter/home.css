@@ -110,3 +110,6 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;max-width:none;max-he
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
 @media(max-width:600px){.foot .link{display:none}}
+
+.pick{border:0;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.pick legend{padding:0;margin-bottom:8px;font-weight:500}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0}.pick span{display:block;border:1px solid #858b93;border-radius:2px;padding:9px 14px;font-size:15px;font-weight:500}.pick input:checked+span{background:#1d1f22;border-color:#1d1f22;color:#fff}.pick input:focus-visible+span{outline:3px solid #f5b014;outline-offset:2px}
+.hero h1 span{display:inline-block}#ask .note{margin-top:14px}
