@@ -14,6 +14,15 @@ const caseMoves = [
   ["A reason to return", "Cleaning tips, quizzes and games that keep the brand in front of customers between bookings."]
 ];
 
+/* Mak'arpenter, my own business: the key decisions behind the site */
+const ownMoves = [
+  ["Written for carpenters", "Carpenters win the job and need a design to show their client, so the site speaks to them first."],
+  ["See it before you ask", "Pick a shape or a colour and the example room changes straight away, so nobody has to imagine it."],
+  ["Questions that fit the furniture", "A kitchen asks different things from a wardrobe. Each of the 12 kinds has its own shapes and choices."],
+  ["No measuring stress", "Rough sizes are enough to begin, and any box left empty means \"advise me\"."],
+  ["One brief, ready to send", "Every answer is gathered into one message for WhatsApp or email, so a quotation can start from it."]
+];
+
 const services = [
   { title: "Business websites", text: "A professional home for your business: services, prices, location and a WhatsApp button, so customers can find you and trust you.", tags: ["Up to 6 pages", "Google Maps", "SEO setup"] },
   { title: "Logos & brand identity", text: "A logo with meaning behind it, plus the colours, fonts and rules that make everything you put out look like one business.", tags: ["Logo", "Colours & fonts", "Vector files"] },
@@ -321,6 +330,7 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
 
   /* ---------- Case study ---------- */
   $("moves").innerHTML = caseMoves.map(m => `<li class="rv"><b>${m[0]}</b>${m[1]}</li>`).join("");
+  $("ownMoves").innerHTML = ownMoves.map(m => `<li class="rv"><b>${m[0]}</b>${m[1]}</li>`).join("");
 
   /* ---------- Hero sky: a constellation that draws itself and follows the pointer ---------- */
   const sky = $("sky");
