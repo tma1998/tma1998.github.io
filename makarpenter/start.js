@@ -6,7 +6,7 @@ const LIKE = { redkitchen: ['Red kitchen', 'Kitchen', 2], kitchen: ['Walnut kitc
 const OLD = { kitchen: 'Kitchen', wardrobe: 'Wardrobe', bedroom: 'Bedroom', living: 'Living room', tables: 'Table', office: 'Office', shop: 'Shop', mall: 'Shop', places: 'Restaurant', outdoor: 'Outdoor', other: 'Other' };
 
 const KEY = 'makarpenter-brief';
-let S = { cat: '', cats: {}, unit: 1, like: '', ref: '', name: '', phone: '', place: '', by: '', more: '' }, sur = 0;
+let S = { cat: '', cats: {}, unit: 1, like: '', ref: '', name: '', phone: '', place: '', by: '', more: '', who: '', need: '' }, sur = 0;
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && (!o.cat || BR.CATS[o.cat])) S = { ...S, ...o }; } catch (e) { /* first visit or private window */ }
 { const h = location.hash.slice(1), l = h.startsWith('like-') && LIKE[h.slice(5)], c = l ? l[1] : OLD[h]; if (c) { const s = cats(c); S.cat = c; if (l && S.like !== l[0]) { S.like = l[0]; s.col = [...mixes(c)[l[2]][1]]; if (l[3]) s.shape = l[3]; } } }
 if (!S.ref) { const d = new Date(), p = (n) => String(n).padStart(2, '0'); S.ref = `DB-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${Array.from({ length: 3 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('')}`; }
@@ -224,4 +224,8 @@ f.onsubmit = async (e) => {
   b.disabled = false;
 };
 for (const k of ['name', 'phone', 'place', 'by', 'more']) $('#' + k).value = S[k];
+// a carpenter usually needs the materials list too, so that is chosen until they say otherwise
+const who = () => $$('#who .chip').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.who ? S.who : S.need) === (b.dataset.who || b.dataset.need)));
+$('#who').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; const { who: w, need: n } = b.dataset; if (w) { S.who = S.who === w ? '' : w; if (S.who === 'A carpenter' && !S.need) S.need = 'Design and BOQ'; } else S.need = S.need === n ? '' : n; who(); save(); if (S.cat) see(); });
+who();
 build();

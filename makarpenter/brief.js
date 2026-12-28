@@ -170,7 +170,7 @@
     part('STYLE', () => { answers(styleOf(c)); own('style'); });
     part(c.fitName.toUpperCase(), () => { for (const f of c.fit) { const v = s.fit[f.k]; if (v && v.on) put(f.n, [v.size || 'yes', v.w && `${v.w} mm wide`, v.h && `${v.h} mm high`, v.d && `${v.d} mm deep`, (v.note || '').trim()].filter(Boolean).join(', ')); } own('fit'); });
     part(c.useName.toUpperCase(), () => { answers(c.use); own('use'); });
-    head('CLIENT'); put('Client', S.name); put('Phone or email', S.phone); put('Site address', S.place); put('Required by', S.by); put('Notes', S.more.trim());
+    head('CLIENT'); put('Client', S.name); put('Sent by', S.who); put('Needs', S.need); put('Phone or email', S.phone); put('Site address', S.place); put('Required by', S.by); put('Notes', S.more.trim());
     return L.join('\n');
   }
   root.BR = { C, OFFER, MIXES, OUTMIX, CATS, M, S, WALLS, THINGS, COLLINE, styleOf, shape, turned, boxes, blankCat, remarks, text, near, hexOf, light, family, suggest, advice };
