@@ -175,19 +175,19 @@ function stmt(){const L=lines();return table(['Date','Ref','Details','Charged','
 const B={url:'https://tma1998.github.io/',email:'tinashemako.tm@gmail.com',tel:'+263774759835',phone:'+263 77 475 9835'};
 function docHead(title,no,date,extra){
   return`<div class="doc"><div class="dh"><a href="${B.url}"><svg aria-hidden="true"><use href="#mark"/></svg><span><b style="font:800 26px Syne">Mako II</b><br><span class="det">Your what if, built.</span></span></a><div class="meta"><b>${esc(title)}</b>${esc(no)}<br>${fd(date)}${extra?'<br>'+extra:''}</div></div>
-  <div class="two"><div><h3>From</h3>Tinashe Mako<br>Web &amp; brand designer, Harare, Zimbabwe<br><a href="mailto:${B.email}">${B.email}</a><br>WhatsApp @Starr_MK · <a href="tel:${B.tel}">${B.phone}</a><br><a href="${B.url}">tma1998.github.io</a></div><div><h3>For</h3><b>${esc(A.name)}</b>${A.business?'<br>'+esc(A.business):''}${A.location?'<br>'+esc(A.location):''}<br>Account ${esc(A.code)}</div></div>`;
+  <div class="two"><div><h3>From</h3><b>Mako II</b><br>Tinashe Mako<br>Web &amp; brand design studio, Harare, Zimbabwe<br><a href="mailto:${B.email}">${B.email}</a><br>WhatsApp @Starr_MK · <a href="tel:${B.tel}">${B.phone}</a><br><a href="${B.url}">tma1998.github.io</a></div><div><h3>For</h3><b>${esc(A.name)}</b>${A.business?'<br>'+esc(A.business):''}${A.location?'<br>'+esc(A.location):''}<br>Account ${esc(A.code)}</div></div>`;
 }
 function docFoot(){return`<div class="foot">50% to start, 50% at launch. Cash, EcoCash, InnBucks, bank transfer or international payment. Prices in US dollars. <a href="${B.url}">tma1998.github.io</a></div>`}
 function doc(go){
   const[t,...r]=go.split(':');const id=r.join(':');let h='',actions='';
   if(t==='quote'){const q=A.quotes.find(x=>x.no===id);if(!q)return;const opt=/option/i.test(q.mode);
-    h=docHead('Quotation',q.no,q.date,'Valid until '+fd(q.valid_until))+(q.intro?`<p>${esc(q.intro)}</p>`:'')+`<p class="det">These prices are a guide, not a fixed bill. If your budget is different, tell me and we will shape a package that fits it.</p>`+
+    h=docHead('Quotation',q.no,q.date,'Valid until '+fd(q.valid_until))+(q.intro?`<p>${esc(q.intro)}</p>`:'')+`<p class="det">These prices are a guide, not a fixed bill. If your budget is different, tell us and we will shape a package that fits it.</p>`+
       table(['',opt?'Option':'Item','Price'],q.items.map((it,i)=>[opt?'Option '+(i+1):String(i+1).padStart(2,'0'),{html:'<b>'+esc(it.title)+'</b><div class="det">'+esc(it.detail)+'</div>'},typeof it.price==='number'?usd(it.price):String(it.price??'')]),null,[2])+
       (!opt&&q.amount?`<table><tr class="tot"><td>Total</td><td class="n">${usd(q.amount)}</td></tr></table>`:'')+docFoot()+'</div>';
     const done=/accept|won|declin|lost|expir|closed/i.test(q.status||'');const past=pd(q.valid_until)&&pd(q.valid_until)<new Date(new Date().toDateString());
     actions=done?`<span class="pill ${/accept|won/i.test(q.status)?'good':'bad'}" style="align-self:center">${esc(q.status)}</span><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`
       :past?`<span class="pill bad" style="align-self:center">Expired</span><button class="btn red" data-send="Request a change|${esc(q.no)}">Ask for an updated quote</button>`
-      :MK()[q.no]?`<span class="pill good" style="align-self:center">${esc(MK()[q.no])}: Tinashe will confirm</span><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`
+      :MK()[q.no]?`<span class="pill good" style="align-self:center">${esc(MK()[q.no])}: we will confirm</span><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`
       :`<button class="btn red" data-send="Accept a quote|${esc(q.no)}">${opt?'Choose an option':'Accept this quote'}</button><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`}
   if(t==='inv'){const i=A.invoices.find(x=>x.no===id);if(!i)return;
     h=docHead('Invoice',i.no,i.date,i.due_date?'Due '+fd(i.due_date):'')+table(['Details','Amount'],[[{html:'<b>'+esc(i.type||'Invoice')+'</b><div class="det">'+esc(i.description)+(i.quote?' · Quote '+esc(i.quote):'')+'</div>'},usd(i.amount)]],null,[1])+`<table><tr><td>Paid so far</td><td class="n">${usd(i.paid)}</td></tr><tr class="tot"><td>Still due</td><td class="n">${usd(i.balance)}</td></tr></table>`+docFoot()+'</div>';
@@ -205,19 +205,19 @@ function sendForm(kind='Ask a question',ref=''){
   const kinds=['Accept a quote',"I've made a payment",'My business details','Ask a question','Request a change','Something else'];
   const DET=[['d_name','Business name',A.business||''],['d_what','What you do or sell',''],['d_where','Address or area you serve',A.location||''],['d_phone','Phone or WhatsApp to show customers',''],['d_email','Email to show customers',''],['d_hours','Opening hours',''],['d_social','Facebook, TikTok or other pages',''],['d_style','Colours, style or websites you like','']];
   const subj=encodeURIComponent(`Files for my account ${A.code} (${A.name})`);
-  const body=encodeURIComponent(`Hi Tinashe,\n\nHere are my files (photos, logo or documents).\n\nAccount: ${A.code}\nName: ${A.name}\n`);
-  $('app').innerHTML=`<iframe name="fsink" id="fsink" title="Upload" hidden></iframe><form class="card" id="sf" novalidate style="margin:0 auto" method="POST" enctype="multipart/form-data" action="https://formsubmit.co/${B.email}" target="fsink"><div id="fsh"></div><h1 style="font-size:26px">Send to Mako II</h1><p class="hint">This goes straight to Tinashe's email. You'll get a reply within one working day.</p>
+  const body=encodeURIComponent(`Hi Mako II,\n\nHere are my files (photos, logo or documents).\n\nAccount: ${A.code}\nName: ${A.name}\n`);
+  $('app').innerHTML=`<iframe name="fsink" id="fsink" title="Upload" hidden></iframe><form class="card" id="sf" novalidate style="margin:0 auto" method="POST" enctype="multipart/form-data" action="https://formsubmit.co/${B.email}" target="fsink"><div id="fsh"></div><h1 style="font-size:26px">Send to Mako II</h1><p class="hint">This goes straight to our email. You'll get a reply within one working day.</p>
    <label for="sk">What is it about?</label><select id="sk">${kinds.map(k=>`<option${k===kind?' selected':''}>${esc(k)}</option>`).join('')}</select>
    <div id="detf" hidden>${DET.map(([id,l,v])=>`<label for="${id}">${esc(l)}</label><input id="${id}" value="${esc(v)}">`).join('')}</div>
    <div id="docf"><label for="sd">Which document?</label><select id="sd"><option value="">None</option>${docs.map(d=>`<option${d===ref?' selected':''}>${esc(d)}</option>`).join('')}</select></div>
    <label for="sm" id="sml">Your message</label><textarea id="sm" placeholder="For a payment, include how you paid and the reference number. For a quote, say which option you'd like."></textarea>
    <label for="sf1">Attach pictures or documents (optional, up to 10 MB in total)</label><input type="file" id="sf1" name="attachment" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip">
    <p class="hint" id="fsz"></p>
-   <label for="sr">How should I reply? (email or WhatsApp number)</label><input id="sr" value="${esc(A.email||A.phone||'')}">
+   <label for="sr">How should we reply? (email or WhatsApp number)</label><input id="sr" value="${esc(A.email||A.phone||'')}">
    <input type="checkbox" id="bot" tabindex="-1" autocomplete="off" style="display:none">
    <div class="bar"><button class="btn red" type="submit" id="sb">Send</button></div><p class="msg" id="smsg" role="status"></p></form>
    <p class="hint" style="max-width:440px;margin:16px auto 0;text-align:center">Files too big? <a href="mailto:${B.email}?subject=${subj}&body=${body}">Email them</a> to ${B.email} with your account code ${esc(A.code)} in the subject, or WhatsApp @Starr_MK.</p>`;
-  const sync=()=>{const det=$('sk').value==='My business details';$('detf').hidden=!det;$('docf').hidden=det;$('sml').textContent=det?'Anything else I should know?':'Your message';$('sm').placeholder=det?'For example: your story, prices, or what makes you different.':"For a payment, include how you paid and the reference number. For a quote, say which option you'd like."};
+  const sync=()=>{const det=$('sk').value==='My business details';$('detf').hidden=!det;$('docf').hidden=det;$('sml').textContent=det?'Anything else we should know?':'Your message';$('sm').placeholder=det?'For example: your story, prices, or what makes you different.':"For a payment, include how you paid and the reference number. For a quote, say which option you'd like."};
   $('sk').addEventListener('change',sync);sync();
   const fsize=()=>[...$('sf1').files].reduce((t,f)=>t+f.size,0);
   $('sf1').addEventListener('change',()=>{const n=$('sf1').files.length,mb=fsize()/1048576;$('fsz').textContent=n?`${n} file${n>1?'s':''}, ${mb.toFixed(1)} MB${mb>10?' — too big, please remove some or email them':''}`:'';$('fsz').style.color=mb>10?'var(--warn)':''});
@@ -232,7 +232,7 @@ function sendForm(kind='Ask a question',ref=''){
     const post=d=>fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'failed')});
     if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(reply))data.replyto=reply;
     const done=()=>{if($('sk').value==='Accept a quote'&&$('sd').value)mark($('sd').value,'Acceptance sent');if($('sk').value==="I've made a payment"&&$('sd').value)mark($('sd').value,'Payment reported');
-      $('sf').querySelectorAll('textarea,#detf input').forEach(x=>x.value='');$('sf1').value='';$('fsz').textContent='';$('smsg').textContent='Sent. Thank you! Tinashe will check it and confirm.';$('smsg').className='msg ok'};
+      $('sf').querySelectorAll('textarea,#detf input').forEach(x=>x.value='');$('sf1').value='';$('fsz').textContent='';$('smsg').textContent='Sent. Thank you! We will check it and confirm.';$('smsg').className='msg ok'};
     if($('sf1').files.length){
       if(fsize()>10485760){$('smsg').textContent='Your files are over 10 MB. Please remove some, or email them.';$('smsg').className='msg err';sb.disabled=false;return}
       const h=$('fsh');h.innerHTML='';const add=(k,v)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;h.appendChild(i)};

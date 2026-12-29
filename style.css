@@ -336,7 +336,7 @@ footer { background: var(--red); }
 .hint { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 .hint::before { content: "✦ "; color: var(--red); }
 .opt { font-weight: 400; color: var(--muted); }
-/* "How can I reach you?" group: email, WhatsApp, call */
+/* "How can we reach you?" group: email, WhatsApp, call */
 .reach { margin: 6px 0 8px; }
 .reach legend { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .reach legend .opt { font-size: 13px; }
