@@ -7,7 +7,7 @@ const tickerWords = ["Websites", "Logos", "Flyers", "Online shops", "Brand ident
 
 /* Case study: the key decisions behind Sparkle & Shine */
 const caseMoves = [
-  ["A brand from a conversation", "The client told us what the business was about. We made the logo, the sparkle style, the pictures and every line of copy from that one chat."],
+  ["A brand from a conversation", "The client told us what the business was about. We made the logo, the sparkle style, the pictures and every line of copy from that one conversation."],
   ["WhatsApp first", "Booking happens on WhatsApp, because that's where Harare families already are. Every section ends with a one-tap button."],
   ["Written for real lives", "Six short stories (busy parents, visitors on Saturday, Zimbabweans abroad booking for Mhamha) so each customer sees themselves."],
   ["Trust built in", "Clear promises up front: cleaning with your own products, service in four named areas, any day that suits you."],
@@ -60,8 +60,8 @@ const projects = [
 
 /* Process: "from" and "to" are days in a 7-day week */
 const steps = [
-  { title: "Chat", text: "We meet where you prefer: your place, ours, or over coffee somewhere neutral. A call works too. We talk about your business and what the site must do.", from: 1, to: 1 },
-  { title: "Design", text: "We send a full design preview. You give feedback and we refine it until it feels right.", from: 2, to: 3 },
+  { title: "Chat", text: "We meet where it suits you: at your place, at ours, or over coffee. A call works too. We talk about your business and what the site must do.", from: 1, to: 1 },
+  { title: "Design", text: "We send a full design preview. You give feedback and we refine it with you before we build.", from: 2, to: 3 },
   { title: "Build", text: "We build the real site, add your words and photos, and test it on phones, tablets and computers.", from: 4, to: 6 },
   { title: "Launch", text: "Your site goes live. We show you how to update it and stay on hand for questions.", from: 7, to: 7 }
 ];
@@ -71,12 +71,12 @@ const steps = [
    and what comes free. The comparison table below the cards reads from `comparison`. */
 const plans = [
   { id: "three-page", name: "Three-page", price: "$40", per: "one-off · live in 3 to 5 days",
-    who: "For a small business or side hustle that needs an honest, professional home online, fast.",
+    who: "For a small business or side hustle that needs a professional website quickly.",
     items: [
       ["3 pages: Home, Services and Contact", "Home says what you do in one line. Services lists what you offer. Contact shows how to reach you."],
       ["Looks right on every phone", "Built for phones first, then tablets and computers. Pages open fast, even on small data bundles."],
       ["WhatsApp button and contact form", "Visitors tap once to chat with you on WhatsApp, or send a message that lands in your email."],
-      ["Links to your socials", "Buttons to your Facebook, TikTok and Instagram, so people can follow you."],
+      ["Links to your social media", "Buttons to your Facebook, TikTok and Instagram, so people can follow you."],
       ["1 round of changes", "You review the finished site and send us one list of changes. We make them all."]
     ],
     free: ["Hosting, forever", "Secure padlock (https)", "Google-ready setup", "7 days of fixes after launch"],
@@ -99,7 +99,7 @@ const plans = [
     items: [
       ["Everything in Starter", ""],
       ["Up to 8 pages", "Enough for every service, a team or story page, FAQs and more."],
-      ["Your latest posts on your site", "Your newest Facebook and TikTok posts show up on your website by themselves, so it never looks out of date."],
+      ["Your latest posts on your site", "Your newest Facebook and TikTok posts show up on your website automatically, so it never looks out of date."],
       ["Google Business Profile", "We set up or tidy your free Google listing, so you show on Google Maps and Search with your hours and photos."],
       ["Search basics", "Page titles, descriptions and wording chosen so the right people find you on Google."],
       ["Launch flyer and 3 social posts", "A flyer for print and status, plus three posts to announce your new site."],
@@ -122,7 +122,7 @@ const plans = [
     cta: "Choose Brand + Web", need: "Logo / brand", budget: "$200 to $300" },
 
   { id: "shop", name: "Shop", price: "$280+", per: "one-off · live in 2 to 3 weeks",
-    who: "For anyone selling products who wants customers to browse, choose and order without a long chat.",
+    who: "For anyone selling products who wants customers to browse, choose and order without a long exchange of messages.",
     items: [
       ["Everything in Business", ""],
       ["Catalogue of up to 30 products", "Each product with photos, price, sizes or colours. More products cost a little more, which is the +."],
@@ -137,8 +137,8 @@ const plans = [
 /* Bespoke: a blend of any plans and extras, priced around what the client really wants */
 const bespoke = {
   title: "Bespoke: <em>your own blend</em>",
-  text: "Not every business fits a box. Maybe you want the Three-page site with a logo, or a shop without the posts. Tell us what you really want and we'll build a package around it together. We agree the work and a fixed price before we start, so there are no surprises. The price moves with what you choose: add more and it goes up, leave things out and it comes down.",
-  points: ["Mix anything from any plan", "Talk it through: in person, WhatsApp or a call", "A fixed price agreed before we start", "Pay in parts if that helps"],
+  text: "You can combine parts of any plan, such as the Three-page site with a logo, or a shop without the posts. Tell us what your business needs and we will put a package together. We agree the work and a fixed price before we start. The price follows what you choose: add more and it goes up, leave things out and it comes down.",
+  points: ["Mix anything from any plan", "Discuss it in person, on WhatsApp or by phone", "A fixed price agreed before we start", "Pay in parts if that helps"],
   cta: "Build my blend", need: "Website", budget: "Bespoke / let's talk"
 };
 
@@ -148,7 +148,7 @@ const comparison = [
   ["Pages", ["3", "Up to 5", "Up to 8", "Up to 8", "Shop + 8"]],
   ["Works on phones, tablets and computers", [true, true, true, true, true]],
   ["WhatsApp button and contact form", [true, true, true, true, true]],
-  ["Links to your socials", [true, true, true, true, true]],
+  ["Links to your social media", [true, true, true, true, true]],
   ["Free hosting and secure padlock", [true, true, true, true, true]],
   ["Google-ready setup", [true, true, true, true, true]],
   ["Photo gallery or menu", [false, true, true, true, true]],
@@ -240,11 +240,11 @@ const faqs = [
   ["How long does a website take?", "Most sites go live in about 7 days once we have your words and photos. Shops with many products take 2 to 3 weeks."],
   ["Do I need to pay for hosting?", "No. We host sites on GitHub Pages, which is free. You only pay yearly for a custom domain if you want one (about $10 to $15 for a .com)."],
   ["How do I pay?", "50% to start and 50% at launch. We accept cash, EcoCash, InnBucks, bank transfer and international payments."],
-  ["Where do we meet?", "Wherever you prefer. We can come to your shop or office, you can come to us, or we can meet over coffee somewhere neutral. If you're far away, a call or WhatsApp chat works just as well."],
+  ["Where do we meet?", "Wherever suits you. We can come to your shop or office, you can come to us, or we can meet over coffee. If you are far away, a call or WhatsApp chat works just as well."],
   ["Can I message you on WhatsApp?", "Yes. Tap Chat on WhatsApp in the contact section and a chat with us opens straight away. You can also find us on Facebook (Mako II), TikTok (@makoii.studio) and X (@makoiistudio)."],
   ["Do you also design logos and flyers?", "Yes. We design logos, brand colours, flyers, posters and social media graphics, on their own or together with your website so everything matches."],
   ["Can I update the site myself?", "Yes. We show you how to change text, prices and photos. Or we can handle updates for you each month."],
-  ["What if no plan fits me exactly?", "Choose Bespoke. Tell us what you really want, mixed from any plan, and we agree the work and a fixed price before we start. Add more and the price goes up, leave things out and it comes down."],
+  ["What if no plan fits me exactly?", "Choose Bespoke. Tell us what you need, from any plan, and we agree the work and a fixed price before we start. Add more and the price goes up, leave things out and it comes down."],
   ["What's free, and what costs extra?", "Hosting, the secure padlock, Google setup, help connecting your own domain and fixes after launch are free with every website. The only extra cost you might have is your own domain name, which you pay to the domain company each year."],
   ["Who qualifies for a free website?", "Schools, churches, NGOs and youth or community groups. Send an enquiry and choose Free community site."]
 ];

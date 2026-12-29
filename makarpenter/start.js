@@ -146,7 +146,7 @@ function build() {
   for (const e of $$('.after')) e.hidden = !on; if (!on) return; const c = cat();
   $$('[data-unit]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.unit === S.unit));
   shapes(); sizes(); colours(); $('#colour-say').innerHTML = saybox('colour', 'Explain the colours in your own words', 'For example: like the inside of a coffee shop, or to match my grey sofa');
-  $('#style-tip').textContent = BR.styleOf(c).some((q) => q.k === 'grip') ? 'Door style, handles and surface change the picture. Choose a feeling and we fill in the three for you, until you choose your own.' : 'The surface changes the picture.'; $('#style').innerHTML = questions(BR.styleOf(c)) + saybox('style', 'Describe a room or a photograph you love', 'For example: a hotel in Cape Town with dark wood and soft lights');
+  $('#style-tip').textContent = BR.styleOf(c).some((q) => q.k === 'grip') ? 'Door style, handles and surface change the picture. Choose a feeling and we fill in the three for you, until you choose your own.' : 'The surface changes the picture.'; $('#style').innerHTML = questions(BR.styleOf(c)) + saybox('style', 'Describe a room or a photograph you like', 'For example: a hotel in Cape Town with dark wood and soft lights');
   $('#h-fit').textContent = c.fitName; $('#fit-tip').textContent = `${c.fitTip} Each one is added to your design and to the list beside the picture. The example picture keeps its own furniture.`; fits(); $('#fit-say').innerHTML = saybox('fit', 'Anything else it must hold?', 'For example: a chest freezer, 1 100 wide');
   $('#h-use').textContent = c.useName; $('#use-list').innerHTML = questions(c.use) + saybox('use', c.sayUse);
   see();
