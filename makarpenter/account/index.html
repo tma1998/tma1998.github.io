@@ -69,16 +69,16 @@ tr.row{cursor:pointer}tr.row:hover td{background:var(--soft)}
     <form class="find" id="find" role="search" action="../index.html"><label class="skip" for="q">Search the designs</label><input id="q" name="q" type="search" placeholder="Search: wardrobe, walnut, office" autocomplete="off"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></form>
     <nav aria-label="Help"><a href="../start.html">Start a design</a><a href="../what-you-get.html">What you get</a><a href="../questions.html">Questions</a><a href="./" aria-current=page>Your account</a></nav>
     <a class="btn y" id="to-list" href="../index.html#list">Your list <b id="n">0</b></a></div>
-  <nav class="dep" id="dep" aria-label="Shop by room"><a href="../index.html#designs">All designs</a><a href="../index.html#kitchen">Kitchens</a><a href="../index.html#bedroom">Bedrooms and bathrooms</a><a href="../index.html#living">Living rooms</a><a href="../index.html#tables">Tables</a><a href="../index.html#office">Offices</a><a href="../index.html#shop">Shops</a><a href="../index.html#mall">Mall kiosks</a><a href="../index.html#places">Restaurants and bars</a><a href="../index.html#outdoor">Gazebos and outdoors</a><a class="m" href="../start.html">Start a design</a><a class="m" href="../what-you-get.html">What you get</a><a class="m" href="../questions.html">Questions</a><a class="m" href="./" aria-current=page>Your account</a></nav>
+  <nav class="dep" id="dep" aria-label="Shop by room"><a href="../index.html#designs">All designs</a><a href="../index.html#kitchen">Kitchens</a><a href="../index.html#bedroom">Bedrooms and bathrooms</a><a href="../index.html#living">Living rooms</a><a href="../index.html#tables">Tables</a><a href="../index.html#small">Small pieces</a><a href="../index.html#office">Offices</a><a href="../index.html#shop">Shops</a><a href="../index.html#mall">Mall kiosks</a><a href="../index.html#places">Restaurants and bars</a><a href="../index.html#outdoor">Gazebos and outdoors</a><a class="m" href="../start.html">Start a design</a><a class="m" href="../what-you-get.html">What you get</a><a class="m" href="../questions.html">Questions</a><a class="m" href="./" aria-current=page>Your account</a></nav>
 </div>
 <div class="tabs"><div class="in"><nav id="nav" hidden>
-    <button data-v="home" class="on">Overview</button><button data-v="quotes">Quotes</button><button data-v="invoices">Invoices</button><button data-v="receipts">Receipts</button><button data-v="statement">Statement</button><button data-v="send">Send us a message</button>
+    <button data-v="home" class="on">Overview</button><button data-v="quotes">Quotations</button><button data-v="invoices">Invoices</button><button data-v="receipts">Receipts</button><button data-v="statement">Statement</button><button data-v="send">Send us a message</button>
   </nav><button class="btn" id="out" hidden>Sign out</button></div></div>
 
 <main class="in" id="main">
   <form class="card" id="login" novalidate>
     <h1>Your account</h1>
-    <p class="hint">See your quotes, invoices, receipts and statement.</p>
+    <p class="hint">See your quotations, invoices, receipts and statement.</p>
     <label for="code">Account code</label>
     <input id="code" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="MA-XXXX" required>
     <label for="pw">Password</label>
@@ -145,10 +145,10 @@ function show(v){
   const app=$('app');
   if(v==='home'){const o=owing();const openQ=A.quotes.filter(q=>/sent|open|waiting/i.test(q.status)&&!MK()[q.no]&&!(pd(q.valid_until)&&pd(q.valid_until)<new Date(new Date().toDateString())));
     app.innerHTML=`<div class="hello"><div class="big"><div>Hello ${esc(A.name)}</div><div class="num">${usd(o)}</div><div>${o>0?'is due on your account':'Nothing to pay right now. Thank you!'}</div></div>
-    <div class="facts"><div class="fact"><span>Quotes</span><b>${A.quotes.length}</b></div><div class="fact"><span>Invoices</span><b>${A.invoices.length}</b></div><div class="fact"><span>Paid so far</span><b>${usd(A.payments.reduce((s,p)=>s+(+p.usd||0),0))}</b></div></div></div>
-    ${openQ.length?'<h2>Waiting for your answer</h2>'+table(['Quote','Date','For','Valid until'],openQ.map(q=>[q.no,fd(q.date),q.service,fd(q.valid_until)]),openQ.map(q=>'quote:'+q.no))+'<div style="height:24px"></div>':''}
+    <div class="facts"><div class="fact"><span>Quotations</span><b>${A.quotes.length}</b></div><div class="fact"><span>Invoices</span><b>${A.invoices.length}</b></div><div class="fact"><span>Paid so far</span><b>${usd(A.payments.reduce((s,p)=>s+(+p.usd||0),0))}</b></div></div></div>
+    ${openQ.length?'<h2>Waiting for your answer</h2>'+table(['Quotation','Date','For','Valid until'],openQ.map(q=>[q.no,fd(q.date),q.service,fd(q.valid_until)]),openQ.map(q=>'quote:'+q.no))+'<div style="height:24px"></div>':''}
     <h2>Statement</h2>${stmt()}<p class="hint">Updated ${fd(A.updated)}. Tap any line to open it.</p>`}
-  if(v==='quotes')app.innerHTML='<h2>Your quotes</h2>'+table(['Quote','Date','For','Status'],A.quotes.map(q=>[q.no,fd(q.date),q.service,pill(q.status,q.no)]),A.quotes.map(q=>'quote:'+q.no));
+  if(v==='quotes')app.innerHTML='<h2>Your quotations</h2>'+table(['Quotation','Date','For','Status'],A.quotes.map(q=>[q.no,fd(q.date),q.service,pill(q.status,q.no)]),A.quotes.map(q=>'quote:'+q.no));
   if(v==='invoices')app.innerHTML='<h2>Your invoices</h2>'+table(['Invoice','Date','For','Amount','Still due'],A.invoices.map(i=>[i.no,fd(i.date),i.type||i.description,usd(i.amount),{html:(+i.balance>0?usd(i.balance):'<span class="pill good">Paid</span>')}]),A.invoices.map(i=>'inv:'+i.no),[3,4]);
   if(v==='receipts')app.innerHTML='<h2>Your receipts</h2>'+table(['Receipt','Date','Paid by','Amount'],A.payments.map(p=>[p.no,fd(p.date),p.method,(p.currency&&p.currency!=='USD'?p.currency+' '+p.amount+' = ':'')+usd(p.usd)]),A.payments.map(p=>'rcpt:'+p.no),[3]);
   if(v==='statement'){app.innerHTML=docHead('Statement','Account '+A.code,A.updated,'')+'<p class="hint">Tap a line to open that invoice or receipt.</p>'+stmt()+`<table><tr class="tot"><td>Balance due</td><td class="n">${usd(Math.max(0,owing()))}</td></tr></table>`+docFoot()+'</div>'}
@@ -170,12 +170,12 @@ function doc(go){
       table(['',opt?'Option':'Item','Price'],q.items.map((it,i)=>[opt?'Option '+(i+1):String(i+1).padStart(2,'0'),{html:'<b>'+esc(it.title)+'</b><div class="det">'+esc(it.detail)+'</div>'},typeof it.price==='number'?usd(it.price):String(it.price??'')]),null,[2])+
       (!opt&&q.amount?`<table><tr class="tot"><td>Total</td><td class="n">${usd(q.amount)}</td></tr></table>`:'')+docFoot()+'</div>';
     const done=/accept|won|declin|lost|expir|closed/i.test(q.status||'');const past=pd(q.valid_until)&&pd(q.valid_until)<new Date(new Date().toDateString());
-    actions=done?`<span class="pill ${/accept|won/i.test(q.status)?'good':'bad'}" style="align-self:center">${esc(q.status)}</span><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`
-      :past?`<span class="pill bad" style="align-self:center">Expired</span><button class="btn red" data-send="Request a change|${esc(q.no)}">Ask for an updated quote</button>`
-      :MK()[q.no]?`<span class="pill good" style="align-self:center">${esc(MK()[q.no])}: we will confirm</span><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`
-      :`<button class="btn red" data-send="Accept a quote|${esc(q.no)}">${opt?'Choose an option':'Accept this quote'}</button><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quote</button>`}
+    actions=done?`<span class="pill ${/accept|won/i.test(q.status)?'good':'bad'}" style="align-self:center">${esc(q.status)}</span><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quotation</button>`
+      :past?`<span class="pill bad" style="align-self:center">Expired</span><button class="btn red" data-send="Request a change|${esc(q.no)}">Ask for an updated quotation</button>`
+      :MK()[q.no]?`<span class="pill good" style="align-self:center">${esc(MK()[q.no])}: we will confirm</span><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quotation</button>`
+      :`<button class="btn red" data-send="Accept a quotation|${esc(q.no)}">${opt?'Choose an option':'Accept this quotation'}</button><button class="btn" data-send="Ask a question|${esc(q.no)}">Ask about this quotation</button>`}
   if(t==='inv'){const i=A.invoices.find(x=>x.no===id);if(!i)return;
-    h=docHead('Invoice',i.no,i.date,i.due_date?'Due '+fd(i.due_date):'')+table(['Details','Amount'],[[{html:'<b>'+esc(i.type||'Invoice')+'</b><div class="det">'+esc(i.description)+(i.quote?' · Quote '+esc(i.quote):'')+'</div>'},usd(i.amount)]],null,[1])+`<table><tr><td>Paid so far</td><td class="n">${usd(i.paid)}</td></tr><tr class="tot"><td>Still due</td><td class="n">${usd(i.balance)}</td></tr></table>`+docFoot()+'</div>';
+    h=docHead('Invoice',i.no,i.date,i.due_date?'Due '+fd(i.due_date):'')+table(['Details','Amount'],[[{html:'<b>'+esc(i.type||'Invoice')+'</b><div class="det">'+esc(i.description)+(i.quote?' · Quotation '+esc(i.quote):'')+'</div>'},usd(i.amount)]],null,[1])+`<table><tr><td>Paid so far</td><td class="n">${usd(i.paid)}</td></tr><tr class="tot"><td>Still due</td><td class="n">${usd(i.balance)}</td></tr></table>`+docFoot()+'</div>';
     actions=+i.balance>0?`<button class="btn red" data-send="I've made a payment|${esc(i.no)}">Tell us I've paid</button>`:''}
   if(t==='rcpt'){const p=A.payments.find(x=>x.no===id);if(!p)return;
     h=docHead('Receipt',p.no,p.date,'')+table(['Details','Amount'],[[{html:'<b>Payment received, thank you</b><div class="det">'+esc(p.method)+(p.invoice?' · for invoice '+esc(p.invoice):'')+'</div>'},(p.currency&&p.currency!=='USD'?esc(p.currency)+' '+esc(p.amount)+' = ':'')+usd(p.usd)]],null,[1])+docFoot()+'</div>'}
@@ -187,7 +187,7 @@ function doc(go){
 function sendForm(kind='Ask a question',ref=''){
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='send'));
   const docs=[...A.quotes.map(q=>q.no),...A.invoices.map(i=>i.no),...A.payments.map(p=>p.no)];
-  const kinds=['Accept a quote',"I've made a payment",'My space and sizes','Ask a question','Request a change','Something else'];
+  const kinds=['Accept a quotation',"I've made a payment",'My space and sizes','Ask a question','Request a change','Something else'];
   const DET=[['d_what','What is the space for?',''],['d_width','Width of the space',''],['d_height','Height',''],['d_must','What must fit in it?',''],['d_look','Wood, colours or a design you like',''],['d_where','Where is it?',A.location||'']];
   const subj=encodeURIComponent(`Files for my account ${A.code} (${A.name})`);
   const body=encodeURIComponent(`Hello Mak\'arpenter,\n\nHere are my files (photos, sketches or documents).\n\nAccount: ${A.code}\nName: ${A.name}\n`);
@@ -195,14 +195,14 @@ function sendForm(kind='Ask a question',ref=''){
    <label for="sk">What is it about?</label><select id="sk">${kinds.map(k=>`<option${k===kind?' selected':''}>${esc(k)}</option>`).join('')}</select>
    <div id="detf" hidden>${DET.map(([id,l,v])=>`<label for="${id}">${esc(l)}</label><input id="${id}" value="${esc(v)}">`).join('')}</div>
    <div id="docf"><label for="sd">Which document?</label><select id="sd"><option value="">None</option>${docs.map(d=>`<option${d===ref?' selected':''}>${esc(d)}</option>`).join('')}</select></div>
-   <label for="sm" id="sml">Your message</label><textarea id="sm" placeholder="For a payment, include how you paid and the reference number. For a quote, say which option you'd like."></textarea>
+   <label for="sm" id="sml">Your message</label><textarea id="sm" placeholder="For a payment, include how you paid and the reference number. For a quotation, say which option you'd like."></textarea>
    <label for="sf1">Attach pictures or documents (optional, up to 10 MB in total)</label><input type="file" id="sf1" name="attachment" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip">
    <p class="hint" id="fsz"></p>
    <label for="sr">How should we answer you? (email or WhatsApp number)</label><input id="sr" value="${esc(A.email||A.phone||'')}">
    <input type="checkbox" id="bot" tabindex="-1" autocomplete="off" style="display:none">
    <div class="bar"><button class="btn red" type="submit" id="sb">Send</button></div><p class="msg" id="smsg" role="status"></p></form>
    <p class="hint" style="max-width:440px;margin:16px auto 0;text-align:center">Files too big? <a href="mailto:${B.email}?subject=${subj}&body=${body}">Email them</a> to ${B.email} with your account code ${esc(A.code)} in the subject, or send them on <a href="https://wa.me/263774759835?text=Hello%20Mak%27arpenter%2C%20it%20is%20about%20my%20account." target="_blank" rel="noopener">WhatsApp</a>.</p>`;
-  const sync=()=>{const det=$('sk').value==='My space and sizes';$('detf').hidden=!det;$('docf').hidden=det;$('sml').textContent=det?'Anything else we should know?':'Your message';$('sm').placeholder=det?'For example: a sink, a plug, a window or a beam that must stay where it is.':"For a payment, include how you paid and the reference number. For a quote, say which option you'd like."};
+  const sync=()=>{const det=$('sk').value==='My space and sizes';$('detf').hidden=!det;$('docf').hidden=det;$('sml').textContent=det?'Anything else we should know?':'Your message';$('sm').placeholder=det?'For example: a sink, a plug, a window or a beam that must stay where it is.':"For a payment, include how you paid and the reference number. For a quotation, say which option you'd like."};
   $('sk').addEventListener('change',sync);sync();
   const fsize=()=>[...$('sf1').files].reduce((t,f)=>t+f.size,0);
   $('sf1').addEventListener('change',()=>{const n=$('sf1').files.length,mb=fsize()/1048576;$('fsz').textContent=n?`${n} file${n>1?'s':''}, ${mb.toFixed(1)} MB${mb>10?', too big, please remove some or email them':''}`:'';$('fsz').style.color=mb>10?'var(--warn)':''});
@@ -216,7 +216,7 @@ function sendForm(kind='Ask a question',ref=''){
     data[det?'12. Anything else':'5. Message']=m||'Not given';data[det?'13. Reply to':'6. Reply to']=reply||'Not given';
     const post=d=>fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'failed')});
     if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(reply))data.replyto=reply;
-    const done=()=>{if($('sk').value==='Accept a quote'&&$('sd').value)mark($('sd').value,'Acceptance sent');if($('sk').value==="I've made a payment"&&$('sd').value)mark($('sd').value,'Payment reported');
+    const done=()=>{if($('sk').value==='Accept a quotation'&&$('sd').value)mark($('sd').value,'Acceptance sent');if($('sk').value==="I've made a payment"&&$('sd').value)mark($('sd').value,'Payment reported');
       $('sf').querySelectorAll('textarea,#detf input').forEach(x=>x.value='');$('sf1').value='';$('fsz').textContent='';$('smsg').textContent='Sent. Thank you! We will check it and confirm.';$('smsg').className='msg ok'};
     if($('sf1').files.length){
       if(fsize()>10485760){$('smsg').textContent='Your files are over 10 MB. Please remove some, or email them.';$('smsg').className='msg err';sb.disabled=false;return}
@@ -224,7 +224,7 @@ function sendForm(kind='Ask a question',ref=''){
       add('_subject',data.subject);add('_captcha','false');add('_template','table');if(data.replyto)add('_replyto',data.replyto);
       Object.entries(data).forEach(([k,v])=>{if(!/^(access_key|subject|from_name|replyto)$/.test(k))add(k,v)});
       $('fsink').onload=()=>{clearTimeout(slow);sb.disabled=false;done()};$('smsg').textContent='Uploading your files… this can take a minute or two. Please keep this page open.';$('sf').submit();
-      const slow=setTimeout(()=>{if(sb.disabled)$('smsg').textContent='Still uploading… almost there. Please keep this page open.'},90000);return}
+      const slow=setTimeout(()=>{if(sb.disabled)$('smsg').textContent='Still uploading. Please keep this page open.'},90000);return}
     try{try{await post(data)}catch(err){if(!data.replyto)throw err;delete data.replyto;await post(data)}
       done()}
     catch{$('smsg').textContent='Sorry, that didn\'t go through. Your message is still here, so please try again in a moment, or use WhatsApp.';$('smsg').className='msg err'}

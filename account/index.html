@@ -220,7 +220,7 @@ function sendForm(kind='Ask a question',ref=''){
   const sync=()=>{const det=$('sk').value==='My business details';$('detf').hidden=!det;$('docf').hidden=det;$('sml').textContent=det?'Anything else we should know?':'Your message';$('sm').placeholder=det?'For example: your story, prices, or what makes you different.':"For a payment, include how you paid and the reference number. For a quote, say which option you'd like."};
   $('sk').addEventListener('change',sync);sync();
   const fsize=()=>[...$('sf1').files].reduce((t,f)=>t+f.size,0);
-  $('sf1').addEventListener('change',()=>{const n=$('sf1').files.length,mb=fsize()/1048576;$('fsz').textContent=n?`${n} file${n>1?'s':''}, ${mb.toFixed(1)} MB${mb>10?' — too big, please remove some or email them':''}`:'';$('fsz').style.color=mb>10?'var(--warn)':''});
+  $('sf1').addEventListener('change',()=>{const n=$('sf1').files.length,mb=fsize()/1048576;$('fsz').textContent=n?`${n} file${n>1?'s':''}, ${mb.toFixed(1)} MB${mb>10?'. Too big: please remove some or email them':''}`:'';$('fsz').style.color=mb>10?'var(--warn)':''});
   $('sf').addEventListener('submit',async e=>{e.preventDefault();if($('bot').checked)return;
     const det=$('sk').value==='My business details';const m=$('sm').value.trim();
     if(!m&&!(det&&DET.some(([id])=>$(id).value.trim()))){$('smsg').textContent='Please write a short message.';$('smsg').className='msg err';return}
@@ -239,7 +239,7 @@ function sendForm(kind='Ask a question',ref=''){
       add('_subject',data.subject);add('_captcha','false');add('_template','table');if(data.replyto)add('_replyto',data.replyto);
       Object.entries(data).forEach(([k,v])=>{if(!/^(access_key|subject|from_name|replyto)$/.test(k))add(k,v)});
       $('fsink').onload=()=>{clearTimeout(slow);sb.disabled=false;done()};$('smsg').textContent='Uploading your files… this can take a minute or two. Please keep this page open.';$('sf').submit();
-      const slow=setTimeout(()=>{if(sb.disabled)$('smsg').textContent='Still uploading… almost there. Please keep this page open.'},90000);return}
+      const slow=setTimeout(()=>{if(sb.disabled)$('smsg').textContent='Still uploading. Please keep this page open.'},90000);return}
     try{try{await post(data)}catch(err){if(!data.replyto)throw err;delete data.replyto;await post(data)}
       done()}
     catch{$('smsg').textContent='Sorry, that didn\'t go through. Your message is still here, so please try again in a moment, or WhatsApp @Starr_MK.';$('smsg').className='msg err'}
