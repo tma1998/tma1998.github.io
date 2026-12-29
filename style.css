@@ -527,7 +527,7 @@ footer .socials a, footer .socials .off { border-color: rgba(17,17,16,.25); }
 .cmp-head h3 span { display: block; font: 400 16px var(--body); color: var(--muted); margin-top: 10px; letter-spacing: 0; }
 .diff { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; cursor: pointer; min-height: 44px; }
 .diff input { width: 20px; height: 20px; accent-color: var(--red); }
-.cmp-scroll { overflow-x: auto; border: 2px solid var(--ink); border-radius: 22px; }
+.cmp-scroll { position: relative; overflow-x: auto; border: 2px solid var(--ink); border-radius: 22px; }
 .cmp table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px; }
 .cmp th, .cmp td { padding: 12px 14px; text-align: center; border-bottom: 1px solid var(--line); }
 .cmp tbody th { text-align: left; font-weight: 500; position: sticky; left: 0; background: #fff; z-index: 1; min-width: 200px; }
