@@ -7,14 +7,14 @@ const tickerWords = ["Websites", "Logos", "Flyers", "Online shops", "Brand ident
 
 /* Case study: the key decisions behind Sparkle & Shine */
 const caseMoves = [
-  ["A brand from a conversation", "The client told me what the business was about. I made the logo, the sparkle style, the pictures and every line of copy from that one chat."],
+  ["A brand from a conversation", "The client told us what the business was about. We made the logo, the sparkle style, the pictures and every line of copy from that one chat."],
   ["WhatsApp first", "Booking happens on WhatsApp, because that's where Harare families already are. Every section ends with a one-tap button."],
   ["Written for real lives", "Six short stories (busy parents, visitors on Saturday, Zimbabweans abroad booking for Mhamha) so each customer sees themselves."],
   ["Trust built in", "Clear promises up front: cleaning with your own products, service in four named areas, any day that suits you."],
   ["A reason to return", "Cleaning tips, quizzes and games that keep the brand in front of customers between bookings."]
 ];
 
-/* Mak'arpenter, my own business: the key decisions behind the site */
+/* Mak'arpenter, our own business: the key decisions behind the site */
 const ownMoves = [
   ["Written for carpenters", "Carpenters win the job and need a design to show their client, so the site speaks to them first."],
   ["See it before you ask", "Pick a shape or a colour and the example room changes straight away, so nobody has to imagine it."],
@@ -28,7 +28,7 @@ const services = [
   { title: "Logos & brand identity", text: "A logo with meaning behind it, plus the colours, fonts and rules that make everything you put out look like one business.", tags: ["Logo", "Colours & fonts", "Vector files"] },
   { title: "Flyers & social graphics", text: "Flyers, posters, WhatsApp status and social media posts that match your brand and make people stop scrolling.", tags: ["Print-ready", "Social posts", "Status designs"] },
   { title: "Online shops", text: "Show your products beautifully and take orders by WhatsApp, EcoCash or card. Simple for you to update, easy for customers to buy.", tags: ["Product catalogue", "Order buttons", "Payments"] },
-  { title: "Words & pictures", text: "Can't find the words or the photos? I write the copy and create the imagery, so you only need to tell me about your business.", tags: ["Copywriting", "Imagery", "Tone of voice"] },
+  { title: "Words & pictures", text: "Can't find the words or the photos? We write the copy and create the imagery, so you only need to tell us about your business.", tags: ["Copywriting", "Imagery", "Tone of voice"] },
   { title: "Portfolios & landing pages", text: "Image-first sites for creatives, and focused one-page sites for launches, events and campaigns.", tags: ["Galleries", "Sign-up forms", "Fast"] },
   { title: "Free community sites", text: "Schools, churches, NGOs and youth groups can apply for a free one-page website. A few places open every month.", tags: ["Free", "1 page", "Apply below"] }
 ];
@@ -60,10 +60,10 @@ const projects = [
 
 /* Process: "from" and "to" are days in a 7-day week */
 const steps = [
-  { title: "Chat", text: "We meet where you prefer: your place, mine, or over coffee somewhere neutral. A call works too. We talk about your business and what the site must do.", from: 1, to: 1 },
-  { title: "Design", text: "I send a full design preview. You give feedback and we refine it until it feels right.", from: 2, to: 3 },
-  { title: "Build", text: "I build the real site, add your words and photos, and test it on phones, tablets and computers.", from: 4, to: 6 },
-  { title: "Launch", text: "Your site goes live. I show you how to update it and stay on hand for questions.", from: 7, to: 7 }
+  { title: "Chat", text: "We meet where you prefer: your place, ours, or over coffee somewhere neutral. A call works too. We talk about your business and what the site must do.", from: 1, to: 1 },
+  { title: "Design", text: "We send a full design preview. You give feedback and we refine it until it feels right.", from: 2, to: 3 },
+  { title: "Build", text: "We build the real site, add your words and photos, and test it on phones, tablets and computers.", from: 4, to: 6 },
+  { title: "Launch", text: "Your site goes live. We show you how to update it and stay on hand for questions.", from: 7, to: 7 }
 ];
 
 /* PRICING
@@ -77,7 +77,7 @@ const plans = [
       ["Looks right on every phone", "Built for phones first, then tablets and computers. Pages open fast, even on small data bundles."],
       ["WhatsApp button and contact form", "Visitors tap once to chat with you on WhatsApp, or send a message that lands in your email."],
       ["Links to your socials", "Buttons to your Facebook, TikTok and Instagram, so people can follow you."],
-      ["1 round of changes", "You review the finished site and send me one list of changes. I make them all."]
+      ["1 round of changes", "You review the finished site and send us one list of changes. We make them all."]
     ],
     free: ["Hosting, forever", "Secure padlock (https)", "Google-ready setup", "7 days of fixes after launch"],
     cta: "Choose Three-page", need: "Website", budget: "Under $50" },
@@ -100,7 +100,7 @@ const plans = [
       ["Everything in Starter", ""],
       ["Up to 8 pages", "Enough for every service, a team or story page, FAQs and more."],
       ["Your latest posts on your site", "Your newest Facebook and TikTok posts show up on your website by themselves, so it never looks out of date."],
-      ["Google Business Profile", "I set up or tidy your free Google listing, so you show on Google Maps and Search with your hours and photos."],
+      ["Google Business Profile", "We set up or tidy your free Google listing, so you show on Google Maps and Search with your hours and photos."],
       ["Search basics", "Page titles, descriptions and wording chosen so the right people find you on Google."],
       ["Launch flyer and 3 social posts", "A flyer for print and status, plus three posts to announce your new site."],
       ["3 rounds of changes", ""]
@@ -127,7 +127,7 @@ const plans = [
       ["Everything in Business", ""],
       ["Catalogue of up to 30 products", "Each product with photos, price, sizes or colours. More products cost a little more, which is the +."],
       ["Order by WhatsApp or pay online", "Customers tap Order and their choice arrives in your WhatsApp, or they pay with a payment link."],
-      ["Product photos tidied", "I crop, brighten and size your photos so the shop looks consistent."],
+      ["Product photos tidied", "We crop, brighten and size your photos so the shop looks consistent."],
       ["Training video", "A short video showing you how to add products and change prices yourself."]
     ],
     free: ["Everything free in Business", "Easy stock and price updates", "1 month of support after launch"],
@@ -137,8 +137,8 @@ const plans = [
 /* Bespoke: a blend of any plans and extras, priced around what the client really wants */
 const bespoke = {
   title: "Bespoke: <em>your own blend</em>",
-  text: "Not every business fits a box. Maybe you want the Three-page site with a logo, or a shop without the posts. Tell me what you really want and we'll build a package around it together. We agree the work and a fixed price before I start, so there are no surprises. The price moves with what you choose: add more and it goes up, leave things out and it comes down.",
-  points: ["Mix anything from any plan", "Talk it through: in person, WhatsApp or a call", "A fixed price agreed before I start", "Pay in parts if that helps"],
+  text: "Not every business fits a box. Maybe you want the Three-page site with a logo, or a shop without the posts. Tell us what you really want and we'll build a package around it together. We agree the work and a fixed price before we start, so there are no surprises. The price moves with what you choose: add more and it goes up, leave things out and it comes down.",
+  points: ["Mix anything from any plan", "Talk it through: in person, WhatsApp or a call", "A fixed price agreed before we start", "Pay in parts if that helps"],
   cta: "Build my blend", need: "Website", budget: "Bespoke / let's talk"
 };
 
@@ -173,9 +173,9 @@ const comparison = [
 const freebies = [
   ["Hosting", "Your site lives on GitHub Pages, which is free. No monthly hosting bill, ever."],
   ["Secure padlock", "Every site runs on https, so browsers show it as safe."],
-  ["Google-ready", "I tell Google your site exists and send it a map of your pages."],
-  ["Domain help", "If you buy your own .com or .co.zw, I connect it for you at no charge."],
-  ["Fixes after launch", "If something I built doesn't work as agreed, I fix it free."]
+  ["Google-ready", "We tell Google your site exists and send it a map of your pages."],
+  ["Domain help", "If you buy your own .com or .co.zw, we connect it for you at no charge."],
+  ["Fixes after launch", "If something we built doesn't work as agreed, we fix it free."]
 ];
 
 /* Community: free sites for schools, churches, NGOs and youth groups */
@@ -237,14 +237,14 @@ const tenets = [
 ];
 
 const faqs = [
-  ["How long does a website take?", "Most sites go live in about 7 days once I have your words and photos. Shops with many products take 2 to 3 weeks."],
-  ["Do I need to pay for hosting?", "No. I host sites on GitHub Pages, which is free. You only pay yearly for a custom domain if you want one (about $10 to $15 for a .com)."],
-  ["How do I pay?", "50% to start and 50% at launch. I accept cash, EcoCash, InnBucks, bank transfer and international payments."],
-  ["Where do we meet?", "Wherever you prefer. I can come to your shop or office, you can come to me, or we can meet over coffee somewhere neutral. If you're far away, a call or WhatsApp chat works just as well."],
-  ["Can I message you on WhatsApp?", "Yes. Tap Chat on WhatsApp in the contact section and a chat with me opens straight away. You can also find me on Facebook (Mako II), TikTok (@makoii.studio) and X (@makoiistudio)."],
-  ["Do you also design logos and flyers?", "Yes. I design logos, brand colours, flyers, posters and social media graphics, on their own or together with your website so everything matches."],
-  ["Can I update the site myself?", "Yes. I show you how to change text, prices and photos. Or I can handle updates for you each month."],
-  ["What if no plan fits me exactly?", "Choose Bespoke. Tell me what you really want, mixed from any plan, and we agree the work and a fixed price before I start. Add more and the price goes up, leave things out and it comes down."],
+  ["How long does a website take?", "Most sites go live in about 7 days once we have your words and photos. Shops with many products take 2 to 3 weeks."],
+  ["Do I need to pay for hosting?", "No. We host sites on GitHub Pages, which is free. You only pay yearly for a custom domain if you want one (about $10 to $15 for a .com)."],
+  ["How do I pay?", "50% to start and 50% at launch. We accept cash, EcoCash, InnBucks, bank transfer and international payments."],
+  ["Where do we meet?", "Wherever you prefer. We can come to your shop or office, you can come to us, or we can meet over coffee somewhere neutral. If you're far away, a call or WhatsApp chat works just as well."],
+  ["Can I message you on WhatsApp?", "Yes. Tap Chat on WhatsApp in the contact section and a chat with us opens straight away. You can also find us on Facebook (Mako II), TikTok (@makoii.studio) and X (@makoiistudio)."],
+  ["Do you also design logos and flyers?", "Yes. We design logos, brand colours, flyers, posters and social media graphics, on their own or together with your website so everything matches."],
+  ["Can I update the site myself?", "Yes. We show you how to change text, prices and photos. Or we can handle updates for you each month."],
+  ["What if no plan fits me exactly?", "Choose Bespoke. Tell us what you really want, mixed from any plan, and we agree the work and a fixed price before we start. Add more and the price goes up, leave things out and it comes down."],
   ["What's free, and what costs extra?", "Hosting, the secure padlock, Google setup, help connecting your own domain and fixes after launch are free with every website. The only extra cost you might have is your own domain name, which you pay to the domain company each year."],
   ["Who qualifies for a free website?", "Schools, churches, NGOs and youth or community groups. Send an enquiry and choose Free community site."]
 ];
@@ -308,7 +308,7 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
   };
 
   /* ---------- Hero compare slider ---------- */
-  // Hero: a real site I built (Sparkle & Shine), with its wireframe drawn on the same layout
+  // Hero: a real site we built (Sparkle & Shine), with its wireframe drawn on the same layout
   $("siteDone").innerHTML = '<img src="images/sparkle-home.jpg" width="790" height="502" alt="The finished Sparkle &amp; Shine home page: A cleaner home, a happier you, with a Book on WhatsApp button and a photo of a relaxed client">';
   $("siteWire").innerHTML = "<svg viewBox=\"0 0 790 502\" preserveAspectRatio=\"none\" class=\"wf\"><rect class=\"bg\" width=\"790\" height=\"502\"/><line x1=\"0\" y1=\"56\" x2=\"790\" y2=\"56\" class=\"l\"/><rect class=\"d\" x=\"22\" y=\"12\" width=\"130\" height=\"32\" rx=\"6\"/><rect x=\"205\" y=\"24\" width=\"24\" height=\"8\" rx=\"4\"/><rect x=\"266\" y=\"24\" width=\"34\" height=\"8\" rx=\"4\"/><rect x=\"338\" y=\"24\" width=\"36\" height=\"8\" rx=\"4\"/><rect x=\"411\" y=\"24\" width=\"52\" height=\"8\" rx=\"4\"/><rect x=\"501\" y=\"24\" width=\"32\" height=\"8\" rx=\"4\"/><rect class=\"d\" x=\"671\" y=\"13\" width=\"97\" height=\"29\" rx=\"4\"/><rect x=\"48\" y=\"127\" width=\"169\" height=\"7\" rx=\"3\"/><rect x=\"48\" y=\"158\" width=\"378\" height=\"38\" rx=\"8\"/><rect x=\"48\" y=\"204\" width=\"265\" height=\"38\" rx=\"8\"/><rect x=\"48\" y=\"259\" width=\"408\" height=\"8\" rx=\"4\"/><rect x=\"48\" y=\"275\" width=\"408\" height=\"8\" rx=\"4\"/><rect x=\"48\" y=\"291\" width=\"56\" height=\"8\" rx=\"4\"/><rect class=\"d\" x=\"48\" y=\"327\" width=\"133\" height=\"28\" rx=\"14\"/><rect class=\"d\" x=\"188\" y=\"327\" width=\"145\" height=\"28\" rx=\"14\"/><rect class=\"d\" x=\"532\" y=\"107\" width=\"258\" height=\"258\" rx=\"14\"/><path class=\"l\" d=\"M532 107L790 365M790 107L532 365\"/><line x1=\"0\" y1=\"426\" x2=\"790\" y2=\"426\" class=\"l\"/><circle class=\"d\" cx=\"53\" cy=\"463\" r=\"5\"/><rect x=\"65\" y=\"458\" width=\"150\" height=\"9\" rx=\"4\"/><rect x=\"65\" y=\"475\" width=\"118\" height=\"6\" rx=\"3\"/><circle class=\"d\" cx=\"293\" cy=\"463\" r=\"5\"/><rect x=\"305\" y=\"458\" width=\"150\" height=\"9\" rx=\"4\"/><rect x=\"305\" y=\"475\" width=\"118\" height=\"6\" rx=\"3\"/><circle class=\"d\" cx=\"532\" cy=\"463\" r=\"5\"/><rect x=\"544\" y=\"458\" width=\"150\" height=\"9\" rx=\"4\"/><rect x=\"544\" y=\"475\" width=\"118\" height=\"6\" rx=\"3\"/></svg>";
   const compare = $("compare"), slider = $("slider");
@@ -526,7 +526,7 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
   const setHint = () => {
     hint.hidden = !shown && live;
     hint.innerHTML = live
-      ? "I started it for you, and it updates as you fill in the form. Replace each [bracket] with your details."
+      ? "We started it for you, and it updates as you fill in the form. Replace each [bracket] with your details."
       : 'You\'re writing your own message. <button type="button" id="again">Use the suggestion again</button>';
     $("again")?.addEventListener("click", () => { live = true; refresh(true); msg.focus(); });
   };
@@ -575,7 +575,7 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
     const zw = x => { let d = digits(x); if (d.startsWith("00")) d = d.slice(2); if (d.startsWith("0")) d = "263" + d.slice(1); return /^263\d{7,9}$/.test(d) ? d : ""; };
     const intl = x => { let d = digits(x); if (d.startsWith("00")) d = d.slice(2); if (d.startsWith("0")) d = "263" + d.slice(1); return /^\d{8,15}$/.test(d) ? d : ""; };
     let problem = "";
-    if (!v("email") && !v("wa") && !v("call")) problem = "Please give me at least one way to reach you: email, WhatsApp, or a Zimbabwe number for calls or texts.";
+    if (!v("email") && !v("wa") && !v("call")) problem = "Please give us at least one way to reach you: email, WhatsApp, or a Zimbabwe number for calls or texts.";
     else if (v("email") && !$("email").checkValidity()) problem = "That email address doesn't look right. Please check it.";
     else if (v("wa") && !intl(v("wa"))) problem = "That WhatsApp number doesn't look right. Include the country code, e.g. +263 77 123 4567.";
     else if (v("call") && !zw(v("call"))) problem = "Calls and texts are for Zimbabwe lines only, e.g. 077 123 4567 or +263 77 123 4567. For other countries, use WhatsApp or email.";
@@ -635,7 +635,7 @@ const needs = ["Website", "Logo / brand", "Flyers / graphics", "Online shop", "R
       if (!r.ok || j.success === false) throw new Error(j.message || "failed");
       track("generate_lead", { budget: $("budget").value, needs: picked });
       form.reset(); shown = ""; tpl = ""; live = true; filled = {}; hint.hidden = true;
-      status.textContent = "Thank you! Your enquiry is in. I'll reply within one working day.";
+      status.textContent = "Thank you! Your enquiry is in. We'll reply within one working day.";
       status.className = "ok";
     } catch {
       // Never open the visitor's email app by surprise: explain, keep their message, offer choices

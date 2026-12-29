@@ -226,8 +226,8 @@ function drawMarks() {
   const notes = [], those = ok => [...new Set(r.ok.flatMap((o, p) => KINDS.map((_, k) => o[k] === ok && tidy(r.words[p][k])).filter(Boolean)))];
   const look = those('look'), odd = those('no'), off = those('off');
   if (look.length) notes.push(`Looking up ${look.join(', ')}…`);
-  if (odd.length) notes.push(odd.length > 1 ? `Not in the dictionary: ${odd.join(', ')}.` : `I could not find ${odd[0]} in the dictionary.`);
-  if (off.length) notes.push(`I need the internet to look up ${off.join(', ')}.`);
+  if (odd.length) notes.push(odd.length > 1 ? `Not in the dictionary: ${odd.join(', ')}.` : `We could not find ${odd[0]} in the dictionary.`);
+  if (off.length) notes.push(`We need the internet to look up ${off.join(', ')}.`);
   const twin = KINDS.findIndex((_, k) => same(r, k) && r.ok[0][k] === 'yes');
   if (twin >= 0) notes.push(`You both said ${tidy(r.words[0][twin])}, so 5 points each.`);
   const gap = KINDS.findIndex((_, k) => r.ok.some((o, p) => (G.duo || !p) && ['blank', 'wrong', 'no', 'off'].includes(o[k])));
